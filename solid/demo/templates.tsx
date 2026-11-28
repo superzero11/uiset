@@ -3,6 +3,7 @@ import { Toaster } from "../src/toast"
 import { CheckoutTemplate } from "../src/templates/checkout"
 import { InvoiceTemplate } from "../src/templates/invoice"
 import { PricingTemplate } from "../src/templates/pricing"
+import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
 // The templates in Solid, each on its own page (solid/<id>.html) and rendered on the server
@@ -25,6 +26,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Pricing in Solid",
     description: "The pricing template in Solid 2: a monthly or yearly switch every price follows, plans with one recommended, a comparison table a screen reader can read, and questions, as on the React template page.",
     render: () => <PricingTemplate />,
+  },
+  auth: {
+    title: "Auth in Solid",
+    description: "The auth template in Solid 2: sign in, sign up with a password strength meter, forgot and reset password, and a one-time code, each checking itself and focusing the first problem, as on the React template page. Try \u201cwrong\u201d as the password, or 000000 as the code.",
+    render: () => <AuthDemo />,
   },
 }
 

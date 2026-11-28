@@ -8,6 +8,7 @@ import { ChatAppTemplate } from "@/registry/uiset/ui/templates/chat-app"
 import { DashboardTemplate } from "@/registry/uiset/ui/templates/dashboard"
 import { InboxTemplate } from "@/registry/uiset/ui/templates/inbox"
 import { PricingTemplate } from "@/registry/uiset/ui/templates/pricing"
+import { SignInForm } from "@/registry/uiset/ui/templates/auth"
 import { ProjectBoardTemplate } from "@/registry/uiset/ui/templates/project-board"
 import { SettingsTemplate } from "@/registry/uiset/ui/templates/settings"
 import { Toaster, toast } from "@/registry/uiset/ui/toast"
@@ -223,4 +224,28 @@ test("agents move issues and add events by the names people see", async () => {
   result = await bridge.run("My calendar", "addEvent", "Thursday", "14:00", "15:00", "Pairing")
   expect(result.ok, result.error?.message).toBe(true)
   expect(event(/^Pairing, Thursday, November 19, 2:00 PM to 3:00 PM/)).toBeTruthy()
+})
+
+// Auth had browser tests only; these two came with the Solid port (2026-11-29).
+const form = (name: string) => screen.getByRole("form", { name })
+
+test("auth: a second press while signing in calls the handler once; the email field carries its hints", async () => {
+  let calls = 0
+  await open(
+    <SignInForm
+      onSignIn={async () => {
+        calls++
+        await new Promise((resolve) => setTimeout(resolve, 200))
+      }}
+    />,
+  )
+  const email = within(form("Sign in")).getByRole("textbox", { name: "Email" })
+  expect([email.getAttribute("autocomplete"), email.getAttribute("enterkeyhint"), email.getAttribute("inputmode")]).toEqual(["email", "next", "email"])
+  await userEvent.type(email, "ada@example.com")
+  await userEvent.type(form("Sign in").querySelector<HTMLInputElement>("input[type=password]")!, "right")
+  const submit = within(form("Sign in")).getByRole("button", { name: "Sign in" })
+  await userEvent.click(submit)
+  await userEvent.click(submit)
+  await settle(300)
+  expect(calls).toBe(1)
 })

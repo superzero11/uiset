@@ -204,6 +204,12 @@ vercel-labs/ui#905 (2026-11-19).
     filed yet (2026-11-25). Only `usePart`'s root does it: a `createParts` Root given a
     function of its state builds it once, a top-level `Show` included (found 2026-11-28 by the
     Studio patch bay's mutation check).
+39. **Solid's password input loses the browser's "too short" check.** In `@ui-sdk/solid`
+    (beta.16), `PasswordInput` writes its value back into the input as a person types,
+    controlled or not, and a value set by script is no longer "edited by the user", so
+    `minlength` never flags `tooShort`. A plain `Input` keeps it, and React's password input
+    does too. UISet's Solid auth template adds `pattern=".{10,}"` (`patternMismatch` has no
+    such condition) with the same message. Not filed yet (2026-11-29).
 
 ## What shipped
 
@@ -3138,3 +3144,12 @@ vercel-labs/ui#905 (2026-11-19).
   and "Not included" in words with a question opened by its words. 15 mutations, all caught
   once the lede was checked (in React's test too). Solid's per-template tests live in
   `tests/unit/solid-templates.bridge.test.tsx`, as React's do.
+- 2026-11-29 — **Solid, phase 4: the auth template**: sign in, sign up, forgot and reset
+  password and the code, with the demo's screens and sample handlers. Auth had browser tests
+  only; Solid's bridge tests cover each screen, and two came to React too (a second press
+  while signing in calls the handler once; the email field's input hints). React's three auth
+  browser tests run on Solid's page. 17 mutations, all caught once those two were added.
+  - **UI SDK issue 39**: Solid's password input writes its value back as a person types, so
+    `minlength` never flags "too short". The Solid template adds `pattern=".{10,}"` and shows
+    its message; a test fails without it.
+  - `inputHints` returns React's prop names (`autoComplete`); Solid lowercases them.

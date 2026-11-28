@@ -6,7 +6,7 @@ import { templatesTests } from "../templates-tests"
 // every control pressed.
 
 /** The templates in Solid so far, in the order they were ported. */
-const ported = ["checkout", "invoice", "pricing"]
+const ported = ["checkout", "invoice", "pricing", "auth"]
 
 templatesTests({ goto: (page, template, search) => page.goto(`/${template}.html${search}`) }, ported)
 
@@ -43,6 +43,7 @@ const mark: Record<string, { html: string; ready: (page: Page) => Locator; contr
   checkout: { html: 'aria-label="Checkout"', ready: (page) => page.getByRole("button", { name: /^Pay / }), controls: 28 },
   invoice: { html: 'class="invoice-title"', ready: (page) => page.getByRole("button", { name: /^Print invoice/ }), controls: 5 },
   pricing: { html: 'aria-label="Billing period"', ready: (page) => page.getByRole("radio", { name: "Monthly" }), controls: 8 },
+  auth: { html: 'aria-label="Sign in"', ready: (page) => page.getByRole("button", { name: "Sign in" }), controls: 6 },
 }
 
 for (const template of ported) {
@@ -67,8 +68,8 @@ for (const template of ported) {
     // dialog or list a press opens is closed before the next.
     for (const role of ["textbox", "combobox", "checkbox", "radio", "tab", "switch", "button", "link"] as const) {
       const controls = frame.getByRole(role)
-      const total = await controls.count()
-      for (let i = 0; i < total; i++) {
+      // Counted each time round: a press can change the screen (auth's links move between forms).
+      for (let i = 0; i < (await controls.count()); i++) {
         const control = controls.nth(i)
         if (!(await pressable(control))) continue
         const name = await nameOf(control)
@@ -80,6 +81,7 @@ for (const template of ported) {
         } else if (role === "radio") await control.locator("xpath=ancestor::*[contains(@class, 'uiset-radio-card')][1]").or(control).first().click({ timeout: 3000 })
         else await control.click({ timeout: 3000 })
         if (await page.getByRole("dialog").or(page.getByRole("alertdialog")).or(page.getByRole("listbox")).or(page.getByRole("menu")).count()) await page.keyboard.press("Escape")
+        await page.waitForTimeout(100)
         pressed++
         expect(problems, `${template}: after ${role} "${name}"`).toEqual([])
       }

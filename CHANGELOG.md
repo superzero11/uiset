@@ -22,8 +22,9 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   agent fill as React's.
 - **Solid: the app shell.** `AppShell` and the sidebar's parts in Solid, on the same remembered
   sidebar as React's. Every kit is now in Solid; the templates are next.
-- **Solid: the checkout, invoice and pricing templates.** On the payments and address kits, the
-  table, the accordion and the segmented control, with React's browser and agent tests.
+- **Solid: the checkout, invoice, pricing and auth templates.** On the payments and address
+  kits, the table, the accordion, the segmented control and the form parts, with React's
+  browser and agent tests.
 
 ### Fixed
 

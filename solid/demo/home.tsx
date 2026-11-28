@@ -67,6 +67,9 @@ function Home() {
               <a href="./pricing.html">Pricing template</a>
             </li>
             <li>
+              <a href="./auth.html">Auth template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>
