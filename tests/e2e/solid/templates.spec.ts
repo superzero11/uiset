@@ -1,0 +1,88 @@
+import { expect, test, type Locator, type Page } from "@playwright/test"
+import { templatesTests } from "../templates-tests"
+
+// The templates on Solid's pages (solid/<id>.html, one per template), with React's browser tests
+// (templates-tests.ts) for those ported so far, and for each: hydration, a quiet console, and
+// every control pressed.
+
+/** The templates in Solid so far, in the order they were ported. */
+const ported = ["checkout"]
+
+templatesTests({ goto: (page, template, search) => page.goto(`/${template}.html${search}`) }, ported)
+
+function watch(page: Page) {
+  const said: string[] = []
+  page.on("console", (message) => {
+    if (message.type() === "error" || message.type() === "warning") said.push(`${message.type()}: ${message.text()}`)
+  })
+  page.on("pageerror", (error) => said.push(`pageerror: ${error.message}`))
+  return said
+}
+
+async function pressable(control: Locator) {
+  return control
+    .evaluate(
+      (el) => {
+        const box = el.getBoundingClientRect()
+        const hidden = el.closest("[inert], [aria-hidden='true'], [hidden]")
+        const disabled = el.matches(":disabled, [aria-disabled='true'], [data-disabled]")
+        return !hidden && !disabled && box.width > 0 && box.height > 0
+      },
+      undefined,
+      { timeout: 1000 },
+    )
+    .catch(() => false)
+}
+
+const nameOf = async (control: Locator) => ((await control.getAttribute("aria-label")) ?? (await control.textContent()) ?? "").trim().slice(0, 40)
+
+/** What a template's page shows once it's drawn, on the server and after. */
+const mark: Record<string, { html: string; ready: (page: Page) => Locator }> = {
+  checkout: { html: 'aria-label="Checkout"', ready: (page) => page.getByRole("button", { name: /^Pay / }) },
+}
+
+for (const template of ported) {
+  test(`${template}: rendered on the server, it hydrates with no errors or warnings`, async ({ page }) => {
+    const problems = watch(page)
+    const response = await page.goto(`/ssr/${template}`)
+    expect(await response!.text()).toContain(mark[template]!.html)
+    await expect(mark[template]!.ready(page)).toBeVisible()
+    await page.waitForTimeout(300)
+    expect(problems).toEqual([])
+  })
+
+  test(`${template}: every control can be used with no error or warning`, async ({ page }) => {
+    test.setTimeout(180_000)
+    const problems = watch(page)
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.goto(`/${template}.html`)
+    await expect(mark[template]!.ready(page)).toBeVisible()
+    const frame = page.locator(".template-frame")
+    let pressed = 0
+    // Fields take text, a list opens and Escape closes it, everything else is pressed; a
+    // dialog or list a press opens is closed before the next.
+    for (const role of ["textbox", "combobox", "checkbox", "radio", "tab", "switch", "button", "link"] as const) {
+      const controls = frame.getByRole(role)
+      const total = await controls.count()
+      for (let i = 0; i < total; i++) {
+        const control = controls.nth(i)
+        if (!(await pressable(control))) continue
+        const name = await nameOf(control)
+        await control.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {})
+        if (role === "textbox") await control.fill("1").catch(() => {})
+        else if (role === "combobox") {
+          await control.click({ timeout: 3000 })
+          await page.keyboard.press("Escape")
+        } else if (role === "radio") await control.locator("xpath=ancestor::*[contains(@class, 'uiset-radio-card')][1]").or(control).first().click({ timeout: 3000 })
+        else await control.click({ timeout: 3000 })
+        if (await page.getByRole("dialog").or(page.getByRole("alertdialog")).or(page.getByRole("listbox")).or(page.getByRole("menu")).count()) await page.keyboard.press("Escape")
+        pressed++
+        expect(problems, `${template}: after ${role} "${name}"`).toEqual([])
+      }
+    }
+    await page.waitForTimeout(300)
+    expect(problems).toEqual([])
+    expect(pressed, "controls found").toBeGreaterThan(5)
+    console.log(`PRESSED ${template} ${pressed}`)
+  })
+}

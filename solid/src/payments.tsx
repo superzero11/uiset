@@ -9,6 +9,7 @@ import { MaskedInput } from "./input-mask"
 import { NumberInput, NumberInputControl, NumberInputDecrement, NumberInputGroup, NumberInputIncrement } from "./number-input"
 import { RadioCard, RadioGroup } from "./radio"
 import { Icon } from "./shell/icons"
+import { onlyFixes } from "../../registry/uiset/ui/shell/problems"
 import "../../registry/uiset/ui/shell/shell.css"
 import "../../registry/uiset/ui/payments/payments.css"
 
@@ -278,12 +279,16 @@ function PaymentFields(props: PaymentFieldsProps) {
   const setCard = (key: keyof PaymentValue["card"], text: string) => change({ ...current(), card: { ...current().card, [key]: text } })
   const setBank = (key: keyof PaymentValue["bank"], text: string) => change({ ...current(), bank: { ...current().bank, [key]: text } })
 
-  // New problems from a submit: focus goes to the first, in the order the fields show.
+  // New problems from a submit: focus goes to the first, in the order the fields show. A fix
+  // that only drops its own problem leaves focus where it is.
+  let shown: object = {}
   createEffect(
     () => errors(),
     (problems) => {
+      const before = shown
+      shown = problems
       const first = Object.keys(problems)[0]
-      if (!first) return
+      if (!first || onlyFixes(before, problems)) return
       root?.querySelector<HTMLElement>(`[data-payment-field="${first}"] input`)?.focus()
     },
   )

@@ -109,6 +109,16 @@ if (await approval("deploy")) yield { type: "tool", id: "deploy", name: "deploy_
 else yield { type: "tool", id: "deploy", name: "deploy_preview", status: "denied", input }
 ```
 
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+The templates in Solid 2 so far, each at `@uiset/solid/templates/<name>` with React's props
+(`class`, not `className`) and the same sample data: `ide-app` (with the [IDE](./ide.md#solid))
+and `checkout`. Each has its page in the Solid demo, rendered on the server too, and runs
+React's browser tests for its template (axe in every look, a phone's width, its own flows)
+and its agent tests through the bridge. The rest come one by one.
+
 ## Checked
 
 Every template passes axe in Base (light and dark), Blueprint and Studio, fits a 375px

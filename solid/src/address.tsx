@@ -23,6 +23,7 @@ import { afterPress } from "../../registry/uiset/ui/shell/after-press"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList, ComboboxTrigger } from "./combobox"
 import { Field, FieldError, FieldLabel, Input } from "./field"
 import { Icon } from "./shell/icons"
+import { onlyFixes } from "../../registry/uiset/ui/shell/problems"
 import "../../registry/uiset/ui/shell/shell.css"
 import "../../registry/uiset/ui/address/address.css"
 
@@ -208,14 +209,18 @@ function AddressFields(props: AddressFieldsProps) {
     return result.filled
   }
 
-  // New problems from a submit: focus goes to the first, in the order the fields show.
+  // New problems from a submit: focus goes to the first, in the order the fields show. A fix
+  // that only drops its own problem leaves focus where it is.
+  let shown: object = {}
   createEffect(
     () => {
       const problems = errors()
-      return untrack(() => layout().fields.find((field) => problems[field]))
+      return { problems, first: untrack(() => layout().fields.find((field) => problems[field])) }
     },
-    (first) => {
-      if (!first) return
+    ({ problems, first }) => {
+      const before = shown
+      shown = problems
+      if (!first || onlyFixes(before, problems)) return
       root?.querySelector<HTMLElement>(`[data-address-field="${first}"] input`)?.focus()
     },
   )

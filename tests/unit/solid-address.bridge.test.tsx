@@ -29,8 +29,11 @@ test("Save shows what's missing with focus on the first; a postal code's shape i
   await settle()
   expect(document.activeElement).toBe(within(group()).getByRole("textbox", { name: "Full name" }))
   expect(within(group()).getByText("ZIP code is required.")).toBeTruthy()
-  const zip = within(group()).getByRole("textbox", { name: "ZIP code" })
+  const zip = within(group()).getByRole("textbox", { name: "ZIP code" }) as HTMLInputElement
   await userEvent.type(zip, "941")
+  // Focus stays where the person types: it used to jump to the next problem after one key.
+  expect(document.activeElement).toBe(zip)
+  expect(zip.value).toBe("941")
   // Typing drops the field's problem from the save.
   expect(within(group()).queryByText("ZIP code is required.")).toBeNull()
   expect(within(group()).getByText("City is required.")).toBeTruthy()

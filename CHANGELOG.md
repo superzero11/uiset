@@ -22,9 +22,18 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   agent fill as React's.
 - **Solid: the app shell.** `AppShell` and the sidebar's parts in Solid, on the same remembered
   sidebar as React's. Every kit is now in Solid; the templates are next.
+- **Solid: the checkout template.** On the payments and address kits, with React's browser and
+  agent tests.
 
 ### Fixed
 
+- **Payment and address fields moved focus while you typed a fix.** After a submit showed
+  problems, the first key in a field dropped its problem, and focus jumped to the next field
+  with one (typing a card number went on in Expiry). Focus now moves only for new problems
+  from a submit. `payments` and `address` (React), and checkout, which uses both; the web
+  elements didn't have it.
+- **The checkout template** kept Pay's address problems when the country changed, in the old
+  country's words, as the Address kit page's demo did. A new country now clears them.
 - **The Address kit page's demo** cleared only the changed field's problem when the country
   changed, so a Save's problems stayed under the new country's fields in the old country's
   words ("ZIP code should look like 95014." under Japan's postal code). A new country now

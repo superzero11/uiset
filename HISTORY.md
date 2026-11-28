@@ -3103,3 +3103,22 @@ vercel-labs/ui#905 (2026-11-19).
     agents, and only the collapse button is listed.
 
   19 mutations, all caught once the test was added (the double read by the hydration test).
+- 2026-11-29 — **Solid, phase 4: the checkout template**, on the payments and address kits,
+  with the same sample shop (`checkout-sample.ts`). The templates' browser tests became one body
+  (`tests/e2e/templates-tests.ts`): React's spec runs it for all twelve (the same 87 tests), and
+  Solid's for those ported, with hydration, a quiet console and every control pressed (32 on
+  the checkout). One Solid page draws any template (`solid/<id>.html`, `solid/demo/templates.tsx`).
+  - **Payment and address fields moved focus while a person typed a fix, in React too.**
+    After a submit showed problems, the first key in a field dropped its problem, the fields
+    got a new errors object, and their "focus the first problem" ran again: typing a card
+    number went on in Expiry after one digit. Focus now moves only for new problems
+    (`shell/problems.ts`, `onlyFixes`), in React and Solid; a test on the checkout fails
+    without each of the four fixes. Found by the checkout's mutation check, whose new test
+    typed after Pay. The web elements' `check()` was never affected.
+  - **The checkout kept Pay's address problems when the country changed**, the address
+    demo's slip again, in React too; fixed in both, with a test.
+  - Solid runs a parent's effect before its children's: the checkout's "focus the first
+    problem on the page" waits a microtask, so the parts' own focus doesn't win.
+
+  17 mutations, all caught once one test was added (three fixes each dropping only their own
+  problem).

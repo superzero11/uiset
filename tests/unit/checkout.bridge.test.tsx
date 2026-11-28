@@ -42,8 +42,11 @@ test("Pay with nothing filled shows every problem under its field, and focus goe
   await settle()
   expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Email" }))
   for (const problem of ["Email is required.", "Full name is required.", "ZIP code is required.", "Card number is required."]) expect(screen.getByText(problem)).toBeTruthy()
-  // A field's edit drops its own problem, and only that one.
-  await userEvent.type(screen.getByRole("textbox", { name: "Full name" }), "Ada")
+  // A field's edit drops its own problem, and only that one, and focus stays in it.
+  const name = screen.getByRole("textbox", { name: "Full name" }) as HTMLInputElement
+  await userEvent.type(name, "Ada")
+  expect(document.activeElement).toBe(name)
+  expect(name.value).toBe("Ada")
   expect(screen.queryByText("Full name is required.")).toBeNull()
   expect(screen.getByText("ZIP code is required.")).toBeTruthy()
 }, 20_000)
@@ -85,4 +88,39 @@ test("unticked, the billing box asks for a billing address an agent fills by its
   await userEvent.click(screen.getByRole("button", { name: /^Pay / }))
   expect(await screen.findByText("Your bank declined the card ending 0002. Try another card.", undefined, { timeout: 3000 })).toBeTruthy()
   expect(screen.queryByRole("heading", { name: "Order placed" })).toBeNull()
+}, 20_000)
+
+test("as in Solid (2026-11-29): a new delivery country drops Pay's problems, which were the old country's", async () => {
+  await open()
+  await userEvent.click(screen.getByRole("button", { name: /^Pay / }))
+  await settle()
+  const delivery = screen.getByRole("group", { name: "Delivery address" })
+  expect(within(delivery).getByText("State is required.")).toBeTruthy()
+  const country = within(delivery).getByRole("combobox", { name: "Country or region" })
+  await userEvent.clear(country)
+  await userEvent.type(country, "Japan")
+  await settle()
+  expect(delivery.querySelectorAll("[data-slot='field-error']")).toHaveLength(0)
+  // The rest of the page keeps its problems.
+  expect(screen.getByText("Email is required.")).toBeTruthy()
+}, 20_000)
+
+test("after Pay, each fix drops its own problem: the email, a card field, and an agent's fill of the address", async () => {
+  await open()
+  await userEvent.click(screen.getByRole("button", { name: /^Pay / }))
+  await settle()
+  await userEvent.type(screen.getByRole("textbox", { name: "Email" }), "ada@example.com")
+  expect(screen.queryByText("Email is required.")).toBeNull()
+  // Focus stays in the field being fixed: it used to jump to the next problem after one key.
+  const card = screen.getByRole("textbox", { name: "Card number" }) as HTMLInputElement
+  await userEvent.type(card, "4242")
+  expect(document.activeElement).toBe(card)
+  expect(card.value).toBe("4242")
+  expect(screen.queryByText("Card number is required.")).toBeNull()
+  expect(screen.getByText("Expiry is required.")).toBeTruthy()
+  const delivery = screen.getByRole("group", { name: "Delivery address" })
+  expect(within(delivery).getByText("City is required.")).toBeTruthy()
+  await ok(bridge.run("Delivery address", "fill", { name: "Ada Lovelace" }))
+  await settle()
+  expect(within(delivery).queryByText("City is required.")).toBeNull()
 }, 20_000)

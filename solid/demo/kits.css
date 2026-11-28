@@ -511,3 +511,14 @@
 .address-demo-save {
   justify-self: start;
 }
+
+/* A template's frame, as React's template pages draw it (src/site/site.css). */
+.template-frame {
+  --auth-height: 46rem;
+  --app-shell-height: 46rem;
+  min-height: 640px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) * 2);
+}

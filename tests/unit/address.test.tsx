@@ -174,3 +174,19 @@ test("on the kit page, a new country drops the problems Save found, which were t
   await settle()
   expect(within(group).getByText("Prefecture is required.")).toBeTruthy()
 })
+
+test("on the kit page, a fix after Save keeps focus in its field while the other problems stay", async () => {
+  render(<AddressDemo />)
+  const group = screen.getByRole("group", { name: "Delivery address" })
+  await userEvent.click(screen.getByRole("button", { name: "Save address" }))
+  await settle()
+  const zip = within(group).getByRole("textbox", { name: "ZIP code" }) as HTMLInputElement
+  await userEvent.type(zip, "94110")
+  expect(document.activeElement).toBe(zip)
+  expect(zip.value).toBe("94110")
+  expect(within(group).getByText("City is required.")).toBeTruthy()
+  // Save again: focus goes to the first problem.
+  await userEvent.click(screen.getByRole("button", { name: "Save address" }))
+  await settle()
+  expect(document.activeElement).toBe(within(group).getByRole("textbox", { name: "Full name" }))
+})

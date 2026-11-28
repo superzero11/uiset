@@ -6,6 +6,7 @@ import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, 
 import { Field, FieldError, FieldLabel, Input } from "./field"
 import { afterPress } from "./shell/after-press"
 import { Icon } from "./shell/icons"
+import { onlyFixes } from "./shell/problems"
 import { addressFields, type AddressFieldsReason } from "./address/address-fields"
 import {
   addressCountries,
@@ -202,10 +203,14 @@ function AddressFields({
     return result.filled
   }
 
-  // New problems from a submit: focus goes to the first, in the order the fields show.
+  // New problems from a submit: focus goes to the first, in the order the fields show. A fix
+  // that only drops its own problem leaves focus where it is.
+  const shown = useRef(errors)
   useLayoutEffect(() => {
+    const before = shown.current
+    shown.current = errors
     const first = layout.fields.find((field) => errors[field])
-    if (!first) return
+    if (!first || onlyFixes(before, errors)) return
     root.current?.querySelector<HTMLElement>(`[data-address-field="${first}"] input`)?.focus()
   }, [errors]) // eslint-disable-line react-hooks/exhaustive-deps
 

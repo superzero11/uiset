@@ -58,6 +58,9 @@ function Home() {
               <a href="./app-shell.html">App shell</a>
             </li>
             <li>
+              <a href="./checkout.html">Checkout template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

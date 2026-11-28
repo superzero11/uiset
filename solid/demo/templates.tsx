@@ -1,0 +1,29 @@
+import type { JSX } from "@solidjs/web"
+import { Toaster } from "../src/toast"
+import { CheckoutTemplate } from "../src/templates/checkout"
+import { DemoPage } from "./demo-page"
+
+// The templates in Solid, each on its own page (solid/<id>.html) and rendered on the server
+// (/ssr/<id>), framed as React's template pages frame them (.template-frame).
+
+type TemplatePage = { title: string; description: string; render: () => JSX.Element }
+
+const templates: Record<string, TemplatePage> = {
+  checkout: {
+    title: "Checkout in Solid",
+    description: "The checkout template in Solid 2: contact, a delivery address that follows its country, a delivery option, payment with a billing address, and the order with Pay, which an agent can fill but only a person can press, as on the React template page.",
+    render: () => <CheckoutTemplate contentElement="div" />,
+  },
+}
+
+function TemplateFrame(props: { id: string; server?: boolean }) {
+  const page = templates[props.id]!
+  return (
+    <DemoPage title={page.title} description={props.server ? `${page.title.replace(" in Solid", "")}, rendered on the server.` : page.description}>
+      <div class="template-frame">{page.render()}</div>
+      <Toaster />
+    </DemoPage>
+  )
+}
+
+export { TemplateFrame, templates }

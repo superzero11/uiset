@@ -198,7 +198,8 @@ function CheckoutTemplate({
               value={delivery}
               onValueChange={(next, { field }) => {
                 setDelivery(next)
-                setDeliveryErrors((errors) => without(errors, (name) => !field || name === field))
+                // A new country, or an agent's fill, drops them all: they were the old address's.
+                setDeliveryErrors((errors) => without(errors, (name) => !field || field === "country" || name === field))
               }}
               countries={countries}
               errors={deliveryErrors}
@@ -243,7 +244,7 @@ function CheckoutTemplate({
                 value={billing}
                 onValueChange={(next, { field }) => {
                   setBilling(next)
-                  setBillingErrors((errors) => without(errors, (name) => !field || name === field))
+                  setBillingErrors((errors) => without(errors, (name) => !field || field === "country" || name === field))
                 }}
                 countries={countries}
                 errors={billingErrors}

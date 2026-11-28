@@ -10,6 +10,7 @@ import { NumberInput, NumberInputControl, NumberInputDecrement, NumberInputGroup
 import { moneyFormat, orderTotals, paymentMessages, type OrderDiscount, type OrderLine, type PaymentMessages } from "./payments/order"
 import { RadioCard, RadioGroup } from "./radio"
 import { Icon } from "./shell/icons"
+import { onlyFixes } from "./shell/problems"
 import "./shell/shell.css"
 import "./payments/payments.css"
 
@@ -268,10 +269,14 @@ function PaymentFields({ value, defaultValue, onValueChange, methods, errors = {
   const setCard = (key: keyof PaymentValue["card"], text: string) => change({ ...current, card: { ...current.card, [key]: text } })
   const setBank = (key: keyof PaymentValue["bank"], text: string) => change({ ...current, bank: { ...current.bank, [key]: text } })
 
-  // New problems from a submit: focus goes to the first, in the order the fields show.
+  // New problems from a submit: focus goes to the first, in the order the fields show. A fix
+  // that only drops its own problem leaves focus where it is.
+  const shown = useRef(errors)
   useLayoutEffect(() => {
+    const before = shown.current
+    shown.current = errors
     const first = Object.keys(errors)[0]
-    if (!first) return
+    if (!first || onlyFixes(before, errors)) return
     root.current?.querySelector<HTMLElement>(`[data-payment-field="${first}"] input`)?.focus()
   }, [errors])
 

@@ -20,6 +20,7 @@ import { ProjectSettings } from "../kits/project-settings"
 import { PaymentsDemo } from "../kits/payments-demo"
 import { AddressDemo } from "../kits/address-demo"
 import AppShellExample from "../examples/app-shell"
+import { TemplateFrame, templates } from "../templates"
 import SchedulerTimelineExample from "../examples/scheduler-timeline"
 import { ChatDemo } from "../kits/chat-demo"
 import { EditorDemo } from "../kits/editor-demo"
@@ -231,6 +232,7 @@ const pages: Record<string, () => JSX.Element> = {
   payments: PaymentsPage,
   address: AddressPage,
   "app-shell": AppShellPage,
+  ...Object.fromEntries(Object.keys(templates).map((id) => [id, () => <TemplateFrame id={id} server />])),
 }
 
 export { pages }
