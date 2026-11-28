@@ -3,6 +3,7 @@ import { Toaster } from "../src/toast"
 import { CheckoutTemplate } from "../src/templates/checkout"
 import { InvoiceTemplate } from "../src/templates/invoice"
 import { PricingTemplate } from "../src/templates/pricing"
+import { SettingsTemplate } from "../src/templates/settings"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -31,6 +32,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Auth in Solid",
     description: "The auth template in Solid 2: sign in, sign up with a password strength meter, forgot and reset password, and a one-time code, each checking itself and focusing the first problem, as on the React template page. Try \u201cwrong\u201d as the password, or 000000 as the code.",
     render: () => <AuthDemo />,
+  },
+  settings: {
+    title: "Settings in Solid",
+    description: "The settings template in Solid 2: profile, security, notifications, billing with usage, the team with invites and removals, and a workspace that waits for its name before it's deleted, in the app shell, as on the React template page.",
+    render: () => <SettingsTemplate contentElement="div" />,
   },
 }
 

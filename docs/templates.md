@@ -115,9 +115,9 @@ A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid]
 
 The templates in Solid 2 so far, each at `@uiset/solid/templates/<name>` with React's props
 (`class`, not `className`) and the same sample data: `ide-app` (with the [IDE](./ide.md#solid)),
-`checkout`, `invoice`, `pricing` and `auth`. Each has its page in the Solid demo, rendered on the server too, and runs
+`checkout`, `invoice`, `pricing`, `auth` and `settings`. Each has its page in the Solid demo, rendered on the server too, and runs
 React's browser tests for its template (axe in every look, a phone's width, its own flows)
-and its agent tests through the bridge. The rest come one by one. In Solid, the new password
+and its agent tests through the bridge. The rest come one by one. In Solid, a new password
 checks its length with `pattern` as well as `minlength`: `@ui-sdk/solid`'s password input
 loses the browser's "too short" check.
 

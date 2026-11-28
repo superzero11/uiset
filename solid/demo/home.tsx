@@ -70,6 +70,9 @@ function Home() {
               <a href="./auth.html">Auth template</a>
             </li>
             <li>
+              <a href="./settings.html">Settings template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

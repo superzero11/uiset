@@ -1,9 +1,10 @@
-import { render, screen, within } from "@solidjs/testing-library"
+import { render, screen, waitFor, within } from "@solidjs/testing-library"
 import userEvent from "@testing-library/user-event"
 import type { JSX } from "@solidjs/web"
 import { afterEach, beforeAll, expect, test } from "vitest"
 import { AuthDemo } from "@/solid/demo/kits/auth-demo"
 import { SignInForm } from "@/solid/src/templates/auth"
+import { SettingsTemplate } from "@/solid/src/templates/settings"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
 import { Toaster } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
@@ -186,4 +187,79 @@ test("auth: a second press while signing in calls the handler once; the email fi
   await userEvent.click(submit)
   await settle(300)
   expect(calls).toBe(1)
+})
+
+test("settings: deleting the workspace waits for its name", async () => {
+  await open(() => <SettingsTemplate contentElement="div" />)
+  await bridge.run("Settings sections", "setValue", "workspace")
+  await bridge.press("Delete workspace")
+  await waitFor(() => expect(screen.getByRole("alertdialog", { name: "Delete Acme Cloud?" })).toBeTruthy())
+  expect(bridge.entry("Delete Acme Cloud?").buttons).toContain("Delete forever")
+  const confirm = screen.getByRole("button", { name: "Delete forever" }) as HTMLButtonElement
+  expect(confirm.disabled).toBe(true)
+  await bridge.run("Workspace name to confirm", "setValue", "Acme Cloud")
+  await settle()
+  expect(confirm.disabled).toBe(false)
+  expect(confirm.getAttribute("data-agent-confirm")).toMatch(/Deletes Acme Cloud/)
+})
+
+test("settings: tabs keep what you did, and an existing teammate can't be invited twice", async () => {
+  await open(() => <SettingsTemplate contentElement="div" />)
+  await bridge.run("Settings sections", "setValue", "security")
+  await bridge.press("Sign out Safari on iPhone")
+  await bridge.run("Settings sections", "setValue", "team")
+  await bridge.run("Settings sections", "setValue", "security")
+  expect(screen.queryByRole("button", { name: "Sign out Safari on iPhone" })).toBeNull()
+
+  await bridge.run("Settings sections", "setValue", "team")
+  await bridge.press("Invite people")
+  await waitFor(() => expect(screen.getByRole("form", { name: "Invite people" })).toBeTruthy())
+  const invite = screen.getByRole("form", { name: "Invite people" })
+  await bridge.run("Email address", "setValue", "grace@example.com")
+  await bridge.press("Send invite")
+  await waitFor(() => expect(within(invite).getByText("grace@example.com is already on the team.")).toBeTruthy())
+})
+
+test("settings: a save hands its section and form to onSave and says so; a failed one says to try again", async () => {
+  const saved: [string, string | null][] = []
+  let fail = false
+  await open(() => (
+    <SettingsTemplate
+      contentElement="div"
+      onSave={async (section, data) => {
+        if (fail) throw new Error("offline")
+        saved.push([section, data.get("name") as string | null])
+      }}
+    />
+  ))
+  await userEvent.click(screen.getByRole("button", { name: "Save profile" }))
+  await waitFor(() => expect(screen.getByText("Profile saved")).toBeTruthy())
+  expect(saved).toEqual([["profile", "Ada Lovelace"]])
+  fail = true
+  await userEvent.click(screen.getByRole("button", { name: "Save profile" }))
+  await waitFor(() => expect(screen.getByText("Couldn't save. Try again.")).toBeTruthy())
+})
+
+test("settings: the bio counts its characters, a sign-out moves focus on, and a new teammate joins", async () => {
+  await open(() => <SettingsTemplate contentElement="div" />)
+  const bio = screen.getByRole("textbox", { name: "Bio" })
+  await userEvent.clear(bio)
+  await userEvent.type(bio, "Hi")
+  expect(screen.getByText("2 / 160")).toBeTruthy()
+  await bridge.run("Settings sections", "setValue", "security")
+  const devices = screen.getByRole("list", { name: "Signed-in devices" })
+  const signOuts = within(devices).getAllByRole("button")
+  await userEvent.click(signOuts[0]!)
+  await settle()
+  expect(document.activeElement).toBe(within(devices).getAllByRole("button")[0])
+  await bridge.run("Settings sections", "setValue", "team")
+  const count = () => Number(/(\d+) people in Acme Cloud/.exec(screen.getByRole("region", { name: "Team" }).textContent ?? "")?.[1])
+  const before = count()
+  await bridge.press("Invite people")
+  await waitFor(() => expect(screen.getByRole("form", { name: "Invite people" })).toBeTruthy())
+  await bridge.run("Email address", "setValue", "new.person@example.com")
+  await bridge.press("Send invite")
+  await waitFor(() => expect(screen.getByText("Invited new.person@example.com")).toBeTruthy())
+  expect(count()).toBe(before + 1)
+  await waitFor(() => expect(within(screen.getByRole("grid", { name: "Team members" })).getByText("new.person@example.com")).toBeTruthy())
 })

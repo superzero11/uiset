@@ -21,8 +21,8 @@ hydration, a quiet console, every control pressed, screenshots in six looks besi
 
 **Left**, as `solid/to-port.json` lists it (lint `content/solid-parity`):
 
-- Templates, seven (the IDE app, checkout, invoice, pricing and auth are in): admin,
-  calendar app, chat app, dashboard, inbox, project board, settings.
+- Templates, six (the IDE app, checkout, invoice, pricing, auth and settings are in): admin,
+  calendar app, chat app, dashboard, inbox, project board.
 - Checks: axe in all five skins on the Solid kit pages (only the root, components and chat
   pages have it); the `@engine` tests in WebKit and Firefox; React's contrast tests for
   canvas, scheduler and terminal, which the memory guard stopped each time.

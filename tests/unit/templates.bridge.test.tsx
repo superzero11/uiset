@@ -158,6 +158,51 @@ test("settings: tabs keep what you did, and an existing teammate can't be invite
   await waitFor(() => expect(within(invite).getByText("grace@example.com is already on the team.")).toBeTruthy())
 })
 
+// As tests/unit/solid-templates.bridge.test.tsx checks them in Solid (2026-11-29).
+test("settings: a save hands its section and form to onSave and says so; a failed one says to try again", async () => {
+  const saved: [string, string | null][] = []
+  let fail = false
+  await open(
+    <SettingsTemplate
+      contentElement="div"
+      onSave={async (section, data) => {
+        if (fail) throw new Error("offline")
+        saved.push([section, data.get("name") as string | null])
+      }}
+    />,
+  )
+  await userEvent.click(screen.getByRole("button", { name: "Save profile" }))
+  await waitFor(() => expect(screen.getByText("Profile saved")).toBeTruthy())
+  expect(saved).toEqual([["profile", "Ada Lovelace"]])
+  fail = true
+  await userEvent.click(screen.getByRole("button", { name: "Save profile" }))
+  await waitFor(() => expect(screen.getByText("Couldn't save. Try again.")).toBeTruthy())
+})
+
+test("settings: the bio counts its characters, a sign-out moves focus on, and a new teammate joins", async () => {
+  await open(<SettingsTemplate contentElement="div" />)
+  const bio = screen.getByRole("textbox", { name: "Bio" })
+  await userEvent.clear(bio)
+  await userEvent.type(bio, "Hi")
+  expect(screen.getByText("2 / 160")).toBeTruthy()
+  await bridge.run("Settings sections", "setValue", "security")
+  const devices = screen.getByRole("list", { name: "Signed-in devices" })
+  const signOuts = within(devices).getAllByRole("button")
+  await userEvent.click(signOuts[0]!)
+  await settle()
+  expect(document.activeElement).toBe(within(devices).getAllByRole("button")[0])
+  await bridge.run("Settings sections", "setValue", "team")
+  const count = () => Number(/(\d+) people in Acme Cloud/.exec(screen.getByRole("region", { name: "Team" }).textContent ?? "")?.[1])
+  const before = count()
+  await bridge.press("Invite people")
+  await waitFor(() => expect(screen.getByRole("form", { name: "Invite people" })).toBeTruthy())
+  await bridge.run("Email address", "setValue", "new.person@example.com")
+  await bridge.press("Send invite")
+  await waitFor(() => expect(screen.getByText("Invited new.person@example.com")).toBeTruthy())
+  expect(count()).toBe(before + 1)
+  await waitFor(() => expect(within(screen.getByRole("grid", { name: "Team members" })).getByText("new.person@example.com")).toBeTruthy())
+})
+
 /* ------------------------------------------------------------ project board */
 
 const issueBoard = () => screen.getByRole("group", { name: "Issue board" })

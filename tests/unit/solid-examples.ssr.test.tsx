@@ -60,6 +60,7 @@ test.each([
   ["invoice", 'class="invoice-title"'],
   ["pricing", 'aria-label="Billing period"'],
   ["auth", 'aria-label="Sign in"'],
+  ["settings", 'aria-label="Settings sections"'],
 ])("the %s kit's demo renders on the server", (name, mark) => {
   const Page = pages[name]!
   const html = renderToString(() => <Page />)

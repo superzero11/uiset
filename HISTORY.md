@@ -3153,3 +3153,9 @@ vercel-labs/ui#905 (2026-11-19).
     `minlength` never flags "too short". The Solid template adds `pattern=".{10,}"` and shows
     its message; a test fails without it.
   - `inputHints` returns React's prop names (`autoComplete`); Solid lowercases them.
+- 2026-11-29 — **Solid, phase 4: the settings template**: six tabs in the app shell, from the
+  same sample. React's two settings tests run on it, plus two that came to React too (a save
+  hands its section and form to `onSave`, and a failed one says so; the bio counts, a
+  sign-out moves focus on, and an invite adds one person to the grid and the count). React's
+  browser test (tabs by keyboard, a save's toast) runs on Solid's page. 15 mutations, all
+  caught once the invite test counted. Its new password takes the pattern too (issue 39).
