@@ -46,6 +46,9 @@ function Home() {
               <a href="./studio.html">Studio</a>
             </li>
             <li>
+              <a href="./agent-console.html">Agent Console</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

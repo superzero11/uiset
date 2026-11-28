@@ -1,4 +1,5 @@
 import { act, render, screen, waitFor } from "@testing-library/react"
+import { useState } from "react"
 import userEvent from "@testing-library/user-event"
 import { createAgent, type AgentAction } from "@ui-sdk/react/agent"
 import { createHistory } from "@ui-sdk/react/history"
@@ -9,6 +10,7 @@ import {
   AgentActivity,
   AgentApprovals,
   AgentConsole,
+  AgentSnapshot,
 } from "@/registry/uiset/ui/agent-console"
 import {
   AlertDialog,
@@ -203,4 +205,73 @@ test("tool calls from a model route to the bridge", async () => {
   expect(await runAgentTool(agent, "delete_everything", {})).toEqual({
     error: 'Unknown tool "delete_everything". The tools are snapshot, query and act.',
   })
+})
+
+// Show, a failed undo and the snapshot, as tests/unit/solid-agent-console.test.tsx checks them in
+// Solid: neither had a test until the Solid port's mutation check (2026-11-28).
+test("Show puts the changed control in view and marks it", async () => {
+  const agent = createAgent()
+  const history = createHistory(agent)
+  render(
+    <>
+      <Field>
+        <FieldLabel>Project name</FieldLabel>
+        <Input defaultValue="Apollo" />
+      </Field>
+      <AgentActivity history={history} />
+    </>,
+  )
+  await tick()
+  await agent.act({ steps: [{ ref: "Project name", action: "setValue", args: ["Atlas"] }] })
+  await tick()
+  const input = screen.getByLabelText<HTMLInputElement>("Project name")
+  input.removeAttribute("data-agent-touched")
+  await userEvent.click(await screen.findByRole("button", { name: "Show Project name" }))
+  await waitFor(() => expect(input.hasAttribute("data-agent-touched")).toBe(true))
+  history.destroy()
+})
+
+test("an undo that can't put a change back says so", async () => {
+  const agent = createAgent()
+  const history = createHistory(agent)
+  let hide = () => {}
+  function Page() {
+    const [shown, setShown] = useState(true)
+    hide = () => setShown(false)
+    return (
+      <>
+        {shown && <Switch aria-label="Weekly digest" />}
+        <AgentActivity history={history} />
+      </>
+    )
+  }
+  render(<Page />)
+  await tick()
+  await agent.act({ steps: [{ ref: "Weekly digest", action: "setChecked", args: [true] }] })
+  await tick()
+  act(() => hide())
+  await tick()
+  await userEvent.click(screen.getByRole("button", { name: "Undo agent changes" }))
+  expect((await screen.findByRole("alert")).textContent).toBe("Couldn't put back 1 change: those controls are gone or locked. Change them yourself.")
+  history.destroy()
+})
+
+test("the snapshot lists what the agent sees in its area, and follows changes", async () => {
+  const agent = createAgent()
+  render(
+    <>
+      <div id="area">
+        <Switch aria-label="Weekly digest" />
+      </div>
+      <Switch aria-label="Elsewhere" />
+      <AgentSnapshot agent={agent} within={() => document.getElementById("area")} />
+    </>,
+  )
+  await tick()
+  const table = screen.getByRole("region", { name: "Snapshot" })
+  await waitFor(() => expect(table.querySelector("tbody th")?.textContent).toBe("Weekly digest"))
+  expect(table.textContent).not.toContain("Elsewhere")
+  expect(table.querySelector("tbody tr")?.children[2]?.textContent).toBe("false")
+  await agent.act({ steps: [{ ref: "Weekly digest", action: "setChecked", args: [true] }] })
+  await waitFor(() => expect(table.querySelector("tbody tr")?.children[2]?.textContent).toBe("true"))
 })

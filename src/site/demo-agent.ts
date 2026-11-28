@@ -1,4 +1,4 @@
-import type { AgentStep } from "@ui-sdk/react/agent"
+import type { AgentStep } from "@ui-sdk/core/agent"
 
 // A stand-in for a model, so the demo runs without an API key. It turns a sentence into
 // bridge steps with a few patterns. Everything it triggers (the bridge, approvals,

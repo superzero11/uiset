@@ -59,6 +59,8 @@ far:
   ([Terminal](./terminal.md#solid)).
 - Studio: knobs, a fader, a level meter, a step sequencer and a patch bay whose cables patch by
   pointer, keyboard and agent ([Studio](./studio-kit.md#solid)).
+- The Agent Console: the console, its steps, the approval cards above the agent's dialogs, the
+  activity with one Undo, and what the agent sees ([Agent Console](./agent-console.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the

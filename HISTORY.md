@@ -3030,3 +3030,21 @@ vercel-labs/ui#905 (2026-11-19).
   20 mutations, 19 caught once three tests were added (the fader showing its value, the
   rack's sixteen steps, the reflow); the last, a top-level `Show` in the patch bay's root,
   changes nothing there (`createParts`).
+- 2026-11-28 — **Solid, phase 3: the Agent Console.** The console, its steps, the approval
+  cards (a manual popover in the top layer, kept usable under the agent's modal by
+  `bindPersistentLayer`), the activity with one Undo and Show, and the snapshot, in Solid,
+  over the shared `agent/approvals.ts`, `agent/highlight.ts` and `agent/tools.ts`. The demo is
+  React's part for part, with the same stand-in model (`src/site/demo-agent.ts`) changing the
+  project settings beside it. React's five bridge tests run on Solid's demo, plus four unit
+  tests; the page renders on the server and hydrates, the card answers above the agent's
+  dialog, asking, approving, refusing and undoing say nothing on the console, axe passes in
+  all ten looks, and 17 controls are pressed.
+  - **Five behaviors went untested, in React too**: an undo that can't put a change back
+    saying so, Show marking the control, the snapshot keeping to its area (`within`), the
+    snapshot following a change, and Stop refusing a request that waits. Each now has a test
+    in Solid and React, and each fails when its line is broken, in both.
+  - Stop can't be pressed while the agent's delete dialog covers the console; closing the
+    dialog with Escape leaves the request waiting, and then Stop refuses it. The test takes
+    that path.
+
+  17 mutations, all caught once the five tests were added.

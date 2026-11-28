@@ -111,3 +111,17 @@ test("an agent can't see or press anything in the console", async () => {
   // The console's own message box is hidden from agents too.
   expect(labels).not.toContain("Message")
 })
+
+// As tests/unit/solid-agent-console.bridge.test.tsx checks it in Solid (2026-11-28).
+test("Stop refuses a request that waits on the person", async () => {
+  await ask("Delete the project")
+  await waitFor(() => expect(card()).toBeTruthy(), { timeout: 5000 })
+  // The agent's dialog covers the console; closed, the request still waits, and Stop refuses it.
+  await userEvent.keyboard("{Escape}")
+  await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull())
+  expect(card()).toBeTruthy()
+  await userEvent.click(within(console_()).getByRole("button", { name: "Stop" }))
+  await waitFor(() => expect(card()).toBeNull())
+  await waitFor(() => expect(console_().querySelectorAll('.agent-step[data-status="refused"]')).toHaveLength(1))
+  expect(screen.queryByText(/The project was deleted\./)).toBeNull()
+})

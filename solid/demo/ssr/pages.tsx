@@ -15,6 +15,8 @@ import CanvasExample from "../examples/canvas"
 import MobileExample from "../examples/mobile"
 import TerminalExample from "../examples/terminal"
 import { StudioDevice } from "../kits/studio-device"
+import { ConsoleDemo } from "../kits/console-demo"
+import { ProjectSettings } from "../kits/project-settings"
 import SchedulerTimelineExample from "../examples/scheduler-timeline"
 import { ChatDemo } from "../kits/chat-demo"
 import { EditorDemo } from "../kits/editor-demo"
@@ -163,6 +165,19 @@ function StudioPage() {
   )
 }
 
+function ConsolePage() {
+  return (
+    <DemoPage title="Agent Console in Solid" description="The Agent Console kit, rendered on the server.">
+      <div class="console-stage">
+        <div class="console-target">
+          <ProjectSettings />
+        </div>
+        <ConsoleDemo />
+      </div>
+    </DemoPage>
+  )
+}
+
 const pages: Record<string, () => JSX.Element> = {
   root: Root,
   components: Components,
@@ -176,6 +191,7 @@ const pages: Record<string, () => JSX.Element> = {
   mobile: MobilePage,
   terminal: TerminalPage,
   studio: StudioPage,
+  "agent-console": ConsolePage,
 }
 
 export { pages }

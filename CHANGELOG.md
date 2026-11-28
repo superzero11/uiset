@@ -14,6 +14,8 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 
 - **Solid: Studio.** The knob, fader, level meter, step sequencer and patch bay in Solid, on the
   Studio kit's shared primitives, a preview in the docs like the rest of `@uiset/solid`.
+- **Solid: the Agent Console.** The console, steps, approval cards, activity with Undo and the
+  snapshot in Solid, on the same approvals, highlight and tool router as React's.
 
 ## 0.7.0 (2026-11-28)
 

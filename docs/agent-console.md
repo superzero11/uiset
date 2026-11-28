@@ -112,6 +112,40 @@ Put the console anywhere, for example in a side panel:
 Mark anything an agent must not do alone with `data-agent-confirm="<what it does>"`.
 The step waits for **Allow** in the console, even when the agent opened a modal first.
 
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/agent-console` has the parts in Solid 2, with React's props (`class`, not
+`className`): `AgentConsole`, `AgentStep`, `AgentApprovals`, `AgentActivity` and
+`AgentSnapshot`. The thread and the prompt are the chat kit's (`@uiset/solid/chat`,
+`@uiset/solid/chat-composer`). The approvals queue, the highlight and the tool router are the
+same framework-free files as React's (`agent/approvals`, `agent/highlight`, `agent/tools`),
+over UI SDK's Solid bridge:
+
+```tsx
+import { createAgent } from "@ui-sdk/solid/agent"
+import { createHistory } from "@ui-sdk/solid/history"
+import { AgentActivity, AgentApprovals, AgentConsole } from "@uiset/solid/agent-console"
+import { ChatComposer } from "@uiset/solid/chat-composer"
+// createApprovals is the shared agent/approvals, the same file as React's.
+
+const approvals = createApprovals()
+const agent = createAgent({ allow: approvals.allow })
+const history = createHistory(agent)
+
+<AgentConsole status={status()}>
+  <AgentActivity history={history} />
+  <AgentApprovals approvals={approvals} />
+  <ChatComposer label="Message" running={running()} onSubmit={send} onStop={() => approvals.denyAll()} />
+</AgentConsole>
+```
+
+The kit's demo runs on Solid's Agent Console page with React's assertions through the bridge:
+a sentence that changes two settings, Allow above the agent's open dialog, Don't allow, Stop
+refusing a waiting request, and Undo putting back only the agent's changes. See
+[Solid](./solid.md).
+
 ## Connect a model
 
 The console doesn't care which model you use. Give the model UI SDK's three tools and run

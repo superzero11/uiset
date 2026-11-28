@@ -2,7 +2,6 @@
   "about": "React views not yet in Solid. Each leaves this list as solid/src/<name>.tsx lands (lint content/solid-parity), and a dated release refuses a list with anything on it.",
   "items": [
     "address",
-    "agent-console",
     "app-shell",
     "payments",
     "templates/admin",

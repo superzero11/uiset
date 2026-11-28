@@ -52,6 +52,7 @@ test.each([
   ["mobile", 'aria-label="Messages"'],
   ["terminal", 'aria-roledescription="terminal"'],
   ["studio", 'aria-label="Patch bay"'],
+  ["agent-console", 'aria-label="Agent views"'],
 ])("the %s kit's demo renders on the server", (name, mark) => {
   const Page = pages[name]!
   const html = renderToString(() => <Page />)

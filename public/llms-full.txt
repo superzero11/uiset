@@ -3176,6 +3176,8 @@ far:
   ([Terminal](./terminal.md#solid)).
 - Studio: knobs, a fader, a level meter, a step sequencer and a patch bay whose cables patch by
   pointer, keyboard and agent ([Studio](./studio-kit.md#solid)).
+- The Agent Console: the console, its steps, the approval cards above the agent's dialogs, the
+  activity with one Undo, and what the agent sees ([Agent Console](./agent-console.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the
@@ -4065,8 +4067,8 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 **Checkout and invoices: 0.7.0, tested and ready to publish.** the payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and ten
-kits written, a preview in the docs; four kits, eleven templates and the package left
+**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and eleven
+kits written, a preview in the docs; three kits, eleven templates and the package left
 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent
@@ -7749,6 +7751,40 @@ Put the console anywhere, for example in a side panel:
 
 Mark anything an agent must not do alone with `data-agent-confirm="<what it does>"`.
 The step waits for **Allow** in the console, even when the agent opened a modal first.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/agent-console` has the parts in Solid 2, with React's props (`class`, not
+`className`): `AgentConsole`, `AgentStep`, `AgentApprovals`, `AgentActivity` and
+`AgentSnapshot`. The thread and the prompt are the chat kit's (`@uiset/solid/chat`,
+`@uiset/solid/chat-composer`). The approvals queue, the highlight and the tool router are the
+same framework-free files as React's (`agent/approvals`, `agent/highlight`, `agent/tools`),
+over UI SDK's Solid bridge:
+
+```tsx
+import { createAgent } from "@ui-sdk/solid/agent"
+import { createHistory } from "@ui-sdk/solid/history"
+import { AgentActivity, AgentApprovals, AgentConsole } from "@uiset/solid/agent-console"
+import { ChatComposer } from "@uiset/solid/chat-composer"
+// createApprovals is the shared agent/approvals, the same file as React's.
+
+const approvals = createApprovals()
+const agent = createAgent({ allow: approvals.allow })
+const history = createHistory(agent)
+
+<AgentConsole status={status()}>
+  <AgentActivity history={history} />
+  <AgentApprovals approvals={approvals} />
+  <ChatComposer label="Message" running={running()} onSubmit={send} onStop={() => approvals.denyAll()} />
+</AgentConsole>
+```
+
+The kit's demo runs on Solid's Agent Console page with React's assertions through the bridge:
+a sentence that changes two settings, Allow above the agent's open dialog, Don't allow, Stop
+refusing a waiting request, and Undo putting back only the agent's changes. See
+[Solid](./solid.md).
 
 ## Connect a model
 
