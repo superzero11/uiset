@@ -12,11 +12,17 @@ const Stacks = createContext<() => boolean>(() => false)
 function labelCells(table: HTMLTableElement) {
   const headings = [...table.querySelectorAll("thead tr:last-child > *")].map((cell) => cell.textContent?.trim() ?? "")
   for (const row of table.querySelectorAll(":scope > :is(tbody, tfoot) > tr")) {
-    ;[...row.children].forEach((cell, index) => {
-      if (cell.hasAttribute("data-own-label")) return
-      const heading = headings[index]
-      if (heading && cell.getAttribute("data-label") !== heading) cell.setAttribute("data-label", heading)
-    })
+    // Columns count by colspan: a cell after a wide one is under its own heading. A cell that
+    // spans several columns, like a footer's "Subtotal", is a heading itself and gets none.
+    let column = 0
+    for (const cell of row.children) {
+      const span = (cell as HTMLTableCellElement).colSpan || 1
+      const heading = span === 1 ? headings[column] : undefined
+      column += span
+      if (cell.hasAttribute("data-own-label")) continue
+      if (!heading) cell.removeAttribute("data-label")
+      else if (cell.getAttribute("data-label") !== heading) cell.setAttribute("data-label", heading)
+    }
   }
 }
 

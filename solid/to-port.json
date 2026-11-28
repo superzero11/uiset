@@ -7,7 +7,6 @@
     "templates/chat-app",
     "templates/dashboard",
     "templates/inbox",
-    "templates/invoice",
     "templates/pricing",
     "templates/project-board",
     "templates/settings"

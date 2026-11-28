@@ -3122,3 +3122,14 @@ vercel-labs/ui#905 (2026-11-19).
 
   17 mutations, all caught once one test was added (three fixes each dropping only their own
   problem).
+- 2026-11-29 — **Solid, phase 4: the invoice template**, on the same model and sample
+  (`invoice-model.ts`, `invoice-sample.ts`). React's bridge tests run on it, plus four: Pay by
+  card only for an open invoice with somewhere to pay, the status counted from the `now` it's
+  given, a discount and notes. Two of them weren't tested in React either; they are now.
+  15 mutations, all caught.
+  - **A stacked table labelled cells after a wide one with the wrong column**, in React and
+    the web element too: on a phone the invoice's footer read "Quantity €737.00" beside
+    Subtotal, since labels went by a cell's position and "Subtotal" spans three columns. Seen
+    in the Solid screenshots. Columns count by `colspan` now, and a cell spanning several is a
+    heading itself, with no label. A test in React, Solid and the web fails without each fix.
+    `@uiset/web` needs a release for it.

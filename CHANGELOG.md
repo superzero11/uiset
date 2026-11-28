@@ -22,11 +22,15 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   agent fill as React's.
 - **Solid: the app shell.** `AppShell` and the sidebar's parts in Solid, on the same remembered
   sidebar as React's. Every kit is now in Solid; the templates are next.
-- **Solid: the checkout template.** On the payments and address kits, with React's browser and
-  agent tests.
+- **Solid: the checkout and invoice templates.** On the payments and address kits and the
+  table, with React's browser and agent tests.
 
 ### Fixed
 
+- **A stacked table labelled cells after a wide one with the wrong column.** On a phone, the
+  invoice's footer read "Quantity €737.00" beside Subtotal: labels went by a cell's position,
+  and "Subtotal" spans three columns. Columns now count by `colspan`, and a cell spanning
+  several is a heading itself, with no label. `table` (React) and `<uiset-table>`.
 - **Payment and address fields moved focus while you typed a fix.** After a submit showed
   problems, the first key in a field dropped its problem, and focus jumped to the next field
   with one (typing a card number went on in Expiry). Focus now moves only for new problems

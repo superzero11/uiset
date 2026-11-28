@@ -1,6 +1,7 @@
 import type { JSX } from "@solidjs/web"
 import { Toaster } from "../src/toast"
 import { CheckoutTemplate } from "../src/templates/checkout"
+import { InvoiceTemplate } from "../src/templates/invoice"
 import { DemoPage } from "./demo-page"
 
 // The templates in Solid, each on its own page (solid/<id>.html) and rendered on the server
@@ -13,6 +14,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Checkout in Solid",
     description: "The checkout template in Solid 2: contact, a delivery address that follows its country, a delivery option, payment with a billing address, and the order with Pay, which an agent can fill but only a person can press, as on the React template page.",
     render: () => <CheckoutTemplate contentElement="div" />,
+  },
+  invoice: {
+    title: "Invoice in Solid",
+    description: "The invoice template in Solid 2: from and to with each address as its country writes it, the dates and status, the lines and sums in the invoice's currency, a bank transfer's details to copy, and notes, printing clean, as on the React template page.",
+    render: () => <InvoiceTemplate contentElement="div" />,
   },
 }
 

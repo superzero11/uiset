@@ -125,3 +125,15 @@ test("Agent parts: a tool waits for approval, a checkpoint restores, the queue r
   await bridge.press("Send now: Also check the French locale")
   expect($("#queue").hidden).toBe(true)
 })
+
+test("a stacked table: a cell after a wide one is under its own column, and a wide heading gets no label", async () => {
+  document.body.innerHTML = `<uiset-table label="Items" stack><table>
+    <thead><tr><th>Item</th><th>Quantity</th><th>Amount</th></tr></thead>
+    <tbody><tr><td>Mugs</td><td>2</td><td>$37</td></tr></tbody>
+    <tfoot><tr><th scope="row" colspan="2">Total</th><td>$37.00</td></tr></tfoot>
+  </table></uiset-table>`
+  await settle()
+  await waitFor(() => expect(screen.getByText("$37.00").getAttribute("data-label")).toBe("Amount"))
+  expect(screen.getByText("Total").hasAttribute("data-label")).toBe(false)
+  expect(screen.getByText("2").getAttribute("data-label")).toBe("Quantity")
+})

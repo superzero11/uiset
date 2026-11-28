@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback } from "@/registry/uiset/ui/avatar"
 import { AvatarGroup } from "@/registry/uiset/ui/avatar-group"
 import { CountBadge } from "@/registry/uiset/ui/badge"
 import { CodeBlock, CodeTabs, PackageCommand, packageCommands, packageManager } from "@/registry/uiset/ui/code-block"
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/registry/uiset/ui/table"
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/registry/uiset/ui/table"
 
 const agent = createAgent()
 const tick = () => act(() => new Promise((resolve) => setTimeout(resolve, 0)))
@@ -265,4 +265,38 @@ test("agents see the tabs and the copy button by name, and can switch package ma
   expect(result.ok, result.error?.message).toBe(true)
   await tick()
   expect(screen.getByRole("group", { name: "yarn code" }).textContent).toBe("yarn add @uiset/web")
+})
+
+// As tests/unit/solid-data-parts.test.tsx checks it (2026-11-29): the invoice's stacked footer said "Quantity €737.00".
+test("stacked, a cell after a wide one is under its own column, and a wide heading gets no label", async () => {
+  render(
+    <Table label="Items" stack>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Item</TableHead>
+          <TableHead>Quantity</TableHead>
+          <TableHead>Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Mugs</TableCell>
+          <TableCell>2</TableCell>
+          <TableCell>$37</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableHead scope="row" colSpan={2}>
+            Total
+          </TableHead>
+          <TableCell>$37.00</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>,
+  )
+  await tick()
+  expect(screen.getByText("$37.00").getAttribute("data-label")).toBe("Amount")
+  expect(screen.getByText("Total").hasAttribute("data-label")).toBe(false)
+  expect(screen.getByText("2").getAttribute("data-label")).toBe("Quantity")
 })

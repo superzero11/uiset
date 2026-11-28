@@ -5,7 +5,7 @@ import { createAgent } from "@ui-sdk/solid/agent"
 import { createSignal, flush, For, type ComponentProps } from "solid-js"
 import { afterEach, expect, test, vi } from "vitest"
 import { CodeBlock, CodeTabs, PackageCommand, packageCommands, packageManager } from "@/solid/src/code-block"
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/solid/src/table"
+import { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from "@/solid/src/table"
 import { settle } from "./solid-bridge"
 
 const agent = createAgent()
@@ -248,4 +248,37 @@ test("agents see the tabs and the copy button by name, and can switch package ma
   expect(result.ok, result.error?.message).toBe(true)
   await settle()
   expect(screen.getByRole("group", { name: "yarn code" }).textContent).toBe("yarn add @uiset/solid")
+})
+
+test("stacked, a cell after a wide one is under its own column, and a wide heading gets no label", async () => {
+  render(() => (
+    <Table label="Items" stack>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Item</TableHead>
+          <TableHead>Quantity</TableHead>
+          <TableHead>Amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell>Mugs</TableCell>
+          <TableCell>2</TableCell>
+          <TableCell>$37</TableCell>
+        </TableRow>
+      </TableBody>
+      <TableFooter>
+        <TableRow>
+          <TableHead scope="row" colspan={2}>
+            Total
+          </TableHead>
+          <TableCell>$37.00</TableCell>
+        </TableRow>
+      </TableFooter>
+    </Table>
+  ))
+  await settle()
+  expect(screen.getByText("$37.00").getAttribute("data-label")).toBe("Amount")
+  expect(screen.getByText("Total").hasAttribute("data-label")).toBe(false)
+  expect(screen.getByText("2").getAttribute("data-label")).toBe("Quantity")
 })

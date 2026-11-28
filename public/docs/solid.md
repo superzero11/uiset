@@ -67,7 +67,8 @@ far:
   agent in one step ([Address](./address.md#solid)).
 - The app shell: a sidebar that collapses to icons with Mod+B and remembers it, and a drawer
   on narrow screens ([App shell](./app-shell.md#solid)).
-- Templates, one by one: the checkout so far, beside the IDE's ([Templates](./templates.md#solid)).
+- Templates, one by one: the checkout and the invoice so far, beside the IDE's
+  ([Templates](./templates.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the

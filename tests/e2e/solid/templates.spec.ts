@@ -6,7 +6,7 @@ import { templatesTests } from "../templates-tests"
 // every control pressed.
 
 /** The templates in Solid so far, in the order they were ported. */
-const ported = ["checkout"]
+const ported = ["checkout", "invoice"]
 
 templatesTests({ goto: (page, template, search) => page.goto(`/${template}.html${search}`) }, ported)
 
@@ -37,8 +37,11 @@ async function pressable(control: Locator) {
 const nameOf = async (control: Locator) => ((await control.getAttribute("aria-label")) ?? (await control.textContent()) ?? "").trim().slice(0, 40)
 
 /** What a template's page shows once it's drawn, on the server and after. */
-const mark: Record<string, { html: string; ready: (page: Page) => Locator }> = {
-  checkout: { html: 'aria-label="Checkout"', ready: (page) => page.getByRole("button", { name: /^Pay / }) },
+// `controls`: how many the sweep presses at least, a little under the count on 2026-11-29: a
+// sweep that finds far fewer has stopped finding them.
+const mark: Record<string, { html: string; ready: (page: Page) => Locator; controls: number }> = {
+  checkout: { html: 'aria-label="Checkout"', ready: (page) => page.getByRole("button", { name: /^Pay / }), controls: 28 },
+  invoice: { html: 'class="invoice-title"', ready: (page) => page.getByRole("button", { name: /^Print invoice/ }), controls: 5 },
 }
 
 for (const template of ported) {
@@ -82,7 +85,6 @@ for (const template of ported) {
     }
     await page.waitForTimeout(300)
     expect(problems).toEqual([])
-    expect(pressed, "controls found").toBeGreaterThan(5)
-    console.log(`PRESSED ${template} ${pressed}`)
+    expect(pressed, "controls found").toBeGreaterThanOrEqual(mark[template]!.controls)
   })
 }

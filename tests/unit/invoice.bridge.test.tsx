@@ -73,3 +73,17 @@ test("a paid invoice says when, shows what was paid, and leaves out how to pay",
   expect(screen.queryByRole("region", { name: "How to pay" })).toBeNull()
   expect(bridge.find("Copy the IBAN")).toBeUndefined()
 })
+
+// As tests/unit/solid-invoice.bridge.test.tsx checks them in Solid (2026-11-29).
+test("the status counts from the now it's given, and a paid invoice never links to pay", async () => {
+  // The invoice is fixed; the page's clock isn't 2026-11-23.
+  render(<InvoiceTemplate now={now} invoice={invoice} contentElement="div" payHref="/pay" />)
+  await settle()
+  expect(screen.getByText("Due in 19 days")).toBeTruthy()
+})
+
+test("a paid invoice leaves out Pay by card, even with somewhere to pay", async () => {
+  render(<InvoiceTemplate now={now} invoice={{ ...invoice, paidOn: "2026-11-20" }} contentElement="div" payHref="/pay" />)
+  await settle()
+  expect(screen.queryByRole("link", { name: /by card/ })).toBeNull()
+})
