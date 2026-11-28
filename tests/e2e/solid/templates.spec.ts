@@ -6,7 +6,7 @@ import { templatesTests } from "../templates-tests"
 // every control pressed.
 
 /** The templates in Solid so far, in the order they were ported. */
-const ported = ["checkout", "invoice"]
+const ported = ["checkout", "invoice", "pricing"]
 
 templatesTests({ goto: (page, template, search) => page.goto(`/${template}.html${search}`) }, ported)
 
@@ -42,6 +42,7 @@ const nameOf = async (control: Locator) => ((await control.getAttribute("aria-la
 const mark: Record<string, { html: string; ready: (page: Page) => Locator; controls: number }> = {
   checkout: { html: 'aria-label="Checkout"', ready: (page) => page.getByRole("button", { name: /^Pay / }), controls: 28 },
   invoice: { html: 'class="invoice-title"', ready: (page) => page.getByRole("button", { name: /^Print invoice/ }), controls: 5 },
+  pricing: { html: 'aria-label="Billing period"', ready: (page) => page.getByRole("radio", { name: "Monthly" }), controls: 8 },
 }
 
 for (const template of ported) {

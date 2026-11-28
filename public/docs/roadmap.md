@@ -23,7 +23,7 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
 **Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and
-all fourteen kits and three of twelve templates written, a preview in the docs; nine
+all fourteen kits and four of twelve templates written, a preview in the docs; eight
 templates and the package left ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent

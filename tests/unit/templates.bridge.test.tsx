@@ -99,6 +99,7 @@ test("chat app: a suggestion streams an answer with reasoning, a tool and source
 
 test("pricing: the billing switch changes every price", async () => {
   await open(<PricingTemplate />)
+  expect(screen.getByText("Every plan includes unlimited viewers and our full API.")).toBeTruthy()
   const pro = () => document.querySelectorAll(".pricing-plan")[1]?.querySelector(".pricing-amount")?.textContent
   expect(pro()).toBe("$41")
   await bridge.run("Billing period", "setValue", "monthly")

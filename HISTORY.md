@@ -3133,3 +3133,8 @@ vercel-labs/ui#905 (2026-11-19).
     in the Solid screenshots. Columns count by `colspan` now, and a cell spanning several is a
     heading itself, with no label. A test in React, Solid and the web fails without each fix.
     `@uiset/web` needs a release for it.
+- 2026-11-29 — **Solid, phase 4: the pricing template.** React's test runs on it, plus two:
+  what's free, custom and recommended with the yearly saving, and the comparison's "Included"
+  and "Not included" in words with a question opened by its words. 15 mutations, all caught
+  once the lede was checked (in React's test too). Solid's per-template tests live in
+  `tests/unit/solid-templates.bridge.test.tsx`, as React's do.

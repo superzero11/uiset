@@ -64,6 +64,9 @@ function Home() {
               <a href="./invoice.html">Invoice template</a>
             </li>
             <li>
+              <a href="./pricing.html">Pricing template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>
