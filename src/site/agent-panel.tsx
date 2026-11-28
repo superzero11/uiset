@@ -1,10 +1,9 @@
 import { elementOf } from "@ui-sdk/react/observe"
-import type { AgentComponent, AgentStep } from "@ui-sdk/react/agent"
+import type { AgentComponent } from "@ui-sdk/react/agent"
 import { useEffect, useState, useSyncExternalStore, type RefObject } from "react"
 import { Button } from "@/registry/uiset/ui/button"
 import { agent } from "./agent"
-
-type Script = { say: string; steps: AgentStep[] }
+import type { Script } from "./scripts"
 
 let version = 0
 const listeners = new Set<() => void>()

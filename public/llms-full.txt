@@ -3174,6 +3174,8 @@ far:
 - The terminal: ANSI colors kept readable in every skin, links, commands that stream with
   progress lines, history, Tab completion, Ctrl+C and Ctrl+L, and agent actions
   ([Terminal](./terminal.md#solid)).
+- Studio: knobs, a fader, a level meter, a step sequencer and a patch bay whose cables patch by
+  pointer, keyboard and agent ([Studio](./studio-kit.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the
@@ -4063,8 +4065,8 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 **Checkout and invoices: 0.7.0, tested and ready to publish.** the payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: paused for 0.7.0.** `@uiset/solid`: the root, every component and nine
-kits written, a preview in the docs; five kits, eleven templates and the package left
+**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and ten
+kits written, a preview in the docs; four kits, eleven templates and the package left
 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent
@@ -7573,6 +7575,36 @@ export function Synth() {
   and `value`.
 - **StepSequencer** is a multiple `ToggleGroup`: `value` is the steps that are on, `steps`
   (16 by default), `current` the playhead's index, `stepLabel(step)` each step's name.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid` has the five parts in Solid 2, with React's props (`class`, not `className`):
+`@uiset/solid/knob` (`Knob`, and `KnobRoot`, `KnobIndicator` and `KnobValue` to build your own),
+`fader`, `level-meter`, `step-sequencer` and `patch-bay` (`PatchBay`, `PatchBayJack`).
+
+```tsx
+import { createSignal } from "solid-js"
+import { Knob } from "@uiset/solid/knob"
+import { PatchBay, PatchBayJack, type Cable } from "@uiset/solid/patch-bay"
+import { UISet } from "@uiset/solid/uiset"
+
+const [cutoff, setCutoff] = createSignal(900)
+const [cables, setCables] = createSignal<Cable[]>([])
+
+<UISet skin="studio" sound>
+  <PatchBay aria-label="Patch bay" value={cables()} onValueChange={setCables}>
+    <Knob label="Cutoff" min={20} max={20000} scale="log" value={cutoff()} onValueChange={setCutoff} />
+    <PatchBayJack port="lfo:out" label="LFO out" />
+    <PatchBayJack port="filter:in" label="Filter in" />
+  </PatchBay>
+</UISet>
+```
+
+The knob's and the patch bay's keys, drags and agent actions are the same primitives as
+React's, and so are the browser tests: one set runs on React's kit page and on Solid's Studio
+page. See [Solid](./solid.md).
 
 ## Keys
 

@@ -201,7 +201,9 @@ vercel-labs/ui#905 (2026-11-19).
     `For` inside an element doesn't do it, nor do children passed as a value. Built before
     the part, though, the children's own parts don't find it. UISet passes them through a
     getter, which UI SDK reads once inside the part (lint `solid/part-children-once`). Not
-    filed yet (2026-11-25).
+    filed yet (2026-11-25). Only `usePart`'s root does it: a `createParts` Root given a
+    function of its state builds it once, a top-level `Show` included (found 2026-11-28 by the
+    Studio patch bay's mutation check).
 
 ## What shipped
 
@@ -3007,3 +3009,24 @@ vercel-labs/ui#905 (2026-11-19).
 - 2026-11-28 — `@uiset/web` 0.7.0 on npm (the owner published; `latest`, 109 files, 386.0 kB,
   shasum 0aed7da, beta.16 peers). npm took about three minutes to list it ("being
   processed"). The registry and the site ship with the push after the owner's check.
+- 2026-11-28 — **Solid resumed after 0.7.0; phase 3: Studio.** The knob, fader, level meter,
+  step sequencer and patch bay in Solid, over the shared primitives (`studio/knob.ts`,
+  `studio/patch-bay.ts`) and UI SDK's Slider, Meter and ToggleGroup, and the rack on the same
+  synth (`src/site/synth.ts`). React's Studio browser tests left `site.spec.ts` for one body
+  (`tests/e2e/studio-tests.ts`), run on React's kit page and Solid's Studio page: 24 there plus
+  a new one, the page's heading and agent panel staying in `site.spec.ts`; React 29 and Solid
+  27 pass. Solid's own unit tests: 8, and the site's agent script played through the bridge.
+  The page renders on the server and hydrates, playing and patching say nothing on the
+  console, and 42 controls are used.
+  - **A cable that didn't follow its jacks went untested, in React too.** The bay measures
+    the jacks again when it resizes; without that a cable hangs where its jacks were after
+    the rack reflows. The scaled-container test couldn't tell, since the first measure came
+    after its scale. "A cable follows its jacks when the rack reflows" passes on both pages
+    and fails without the remeasure.
+  - The patch bay's root takes a function of its state, the shape issue 38 rebuilds, but
+    through `createParts`, which builds it once; a test keeps the jacks' elements across a
+    cable.
+
+  20 mutations, 19 caught once three tests were added (the fader showing its value, the
+  rack's sixteen steps, the reflow); the last, a top-level `Show` in the patch bay's root,
+  changes nothing there (`createParts`).

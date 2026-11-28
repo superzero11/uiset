@@ -57,6 +57,8 @@ far:
 - The terminal: ANSI colors kept readable in every skin, links, commands that stream with
   progress lines, history, Tab completion, Ctrl+C and Ctrl+L, and agent actions
   ([Terminal](./terminal.md#solid)).
+- Studio: knobs, a fader, a level meter, a step sequencer and a patch bay whose cables patch by
+  pointer, keyboard and agent ([Studio](./studio-kit.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the

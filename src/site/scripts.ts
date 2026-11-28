@@ -1,4 +1,8 @@
-import type { Script } from "./agent-panel"
+import type { AgentStep } from "@ui-sdk/core/agent"
+
+// A request an agent is asked, and the steps it takes. Framework-free, so Solid's tests play the
+// same scripts as React's agent panel.
+type Script = { say: string; steps: AgentStep[] }
 
 const studioScript: Script[] = [
   {
@@ -35,3 +39,4 @@ const studioScript: Script[] = [
 ]
 
 export { studioScript }
+export type { Script }

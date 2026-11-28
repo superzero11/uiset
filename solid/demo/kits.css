@@ -264,3 +264,154 @@
   color: var(--ui-muted-foreground);
   font-size: 0.875rem;
 }
+
+/* Studio */
+
+/* The rack's stage is a plain frame in any skin, which paints its own surface; in the Studio
+   skin it's hardware, a dark rail with a drop shadow. */
+.studio-stage {
+  padding: clamp(0.5rem, 2vw, 1rem);
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) * 2);
+}
+
+[data-skin="studio"] .studio-stage {
+  border: 0;
+  border-radius: 12px;
+  background: var(--studio-rack);
+  box-shadow:
+    inset 0 0 0 1px oklch(0 0 0 / 0.5),
+    0 24px 48px -24px oklch(0 0 0 / 0.5);
+}
+
+.rack-modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rack-module {
+  --screw: radial-gradient(circle, var(--studio-metal-low) 2.5px, transparent 3px);
+  position: relative;
+  display: flex;
+  flex: 1 1 9.5rem;
+  flex-direction: column;
+  gap: 1.125rem;
+  min-width: 0;
+  padding: 1.5rem 1rem 1.125rem;
+  border-radius: 3px;
+  background:
+    var(--screw) 4px 4px / 14px 14px no-repeat,
+    var(--screw) calc(100% - 4px) 4px / 14px 14px no-repeat,
+    var(--screw) 4px calc(100% - 4px) / 14px 14px no-repeat,
+    var(--screw) calc(100% - 4px) calc(100% - 4px) / 14px 14px no-repeat,
+    var(--studio-panel);
+  box-shadow: var(--studio-bevel);
+}
+
+.rack-module-wide {
+  flex-basis: 100%;
+}
+
+.rack-module h3 {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--studio-legend);
+}
+
+.rack-knobs,
+.rack-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.25rem;
+}
+
+.rack-jacks {
+  display: flex;
+  gap: 1rem;
+  margin-top: auto;
+}
+
+.rack-jack {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.3rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--studio-legend);
+}
+
+.rack-jack-kind {
+  color: var(--studio-legend-dim);
+  font-weight: 500;
+}
+
+.rack-play {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+/* The meter stands up beside the fader, as tall as its travel, with its name under it like
+   the fader's, so it doesn't read as a stray scrollbar. */
+.rack-meter-box {
+  position: relative;
+  block-size: var(--fader-height, 8.5rem);
+  inline-size: 0.625rem;
+}
+
+/* Laid out flat, then centred on the box and turned upright about its own centre. */
+.rack-meter {
+  --level-width: 6.5rem;
+  /* UI SDK's styles give a meter a 12rem minimum; this one is as long as its bar. */
+  min-inline-size: 0;
+  inline-size: var(--level-width);
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  translate: -50% -50%;
+  rotate: -90deg;
+}
+
+.rack-hint {
+  margin: 0.75rem 0.25rem 0;
+  font-size: 0.8125rem;
+  color: var(--studio-legend-dim);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rack-module [data-slot="segmented-control"] {
+  align-self: stretch;
+}
+
+.rack-module [data-slot="segmented-control-item"] {
+  flex: 1;
+  padding-block: 0.5rem;
+}
+
+.wave-glyph {
+  width: 1.5rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}

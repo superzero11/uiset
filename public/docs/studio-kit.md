@@ -69,6 +69,36 @@ export function Synth() {
 - **StepSequencer** is a multiple `ToggleGroup`: `value` is the steps that are on, `steps`
   (16 by default), `current` the playhead's index, `stepLabel(step)` each step's name.
 
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid` has the five parts in Solid 2, with React's props (`class`, not `className`):
+`@uiset/solid/knob` (`Knob`, and `KnobRoot`, `KnobIndicator` and `KnobValue` to build your own),
+`fader`, `level-meter`, `step-sequencer` and `patch-bay` (`PatchBay`, `PatchBayJack`).
+
+```tsx
+import { createSignal } from "solid-js"
+import { Knob } from "@uiset/solid/knob"
+import { PatchBay, PatchBayJack, type Cable } from "@uiset/solid/patch-bay"
+import { UISet } from "@uiset/solid/uiset"
+
+const [cutoff, setCutoff] = createSignal(900)
+const [cables, setCables] = createSignal<Cable[]>([])
+
+<UISet skin="studio" sound>
+  <PatchBay aria-label="Patch bay" value={cables()} onValueChange={setCables}>
+    <Knob label="Cutoff" min={20} max={20000} scale="log" value={cutoff()} onValueChange={setCutoff} />
+    <PatchBayJack port="lfo:out" label="LFO out" />
+    <PatchBayJack port="filter:in" label="Filter in" />
+  </PatchBay>
+</UISet>
+```
+
+The knob's and the patch bay's keys, drags and agent actions are the same primitives as
+React's, and so are the browser tests: one set runs on React's kit page and on Solid's Studio
+page. See [Solid](./solid.md).
+
 ## Keys
 
 | Keys                    | Does                                                    |

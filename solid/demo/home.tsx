@@ -43,6 +43,9 @@ function Home() {
               <a href="./terminal.html">Terminal</a>
             </li>
             <li>
+              <a href="./studio.html">Studio</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

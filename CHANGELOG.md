@@ -8,6 +8,13 @@ Registry items are source code copied into your app. To take a release, add the 
 again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 `@uiset/web` is a package: update it like any other.
 
+## Unreleased
+
+### In progress
+
+- **Solid: Studio.** The knob, fader, level meter, step sequencer and patch bay in Solid, on the
+  Studio kit's shared primitives, a preview in the docs like the rest of `@uiset/solid`.
+
 ## 0.7.0 (2026-11-28)
 
 On UI SDK `0.1.0-beta.16`.

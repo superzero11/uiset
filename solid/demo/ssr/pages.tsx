@@ -14,6 +14,7 @@ import BoardExample from "../examples/board"
 import CanvasExample from "../examples/canvas"
 import MobileExample from "../examples/mobile"
 import TerminalExample from "../examples/terminal"
+import { StudioDevice } from "../kits/studio-device"
 import SchedulerTimelineExample from "../examples/scheduler-timeline"
 import { ChatDemo } from "../kits/chat-demo"
 import { EditorDemo } from "../kits/editor-demo"
@@ -152,6 +153,16 @@ function TerminalPage() {
   )
 }
 
+function StudioPage() {
+  return (
+    <DemoPage sound title="Studio in Solid" description="The Studio kit, rendered on the server.">
+      <div class="studio-stage">
+        <StudioDevice />
+      </div>
+    </DemoPage>
+  )
+}
+
 const pages: Record<string, () => JSX.Element> = {
   root: Root,
   components: Components,
@@ -164,6 +175,7 @@ const pages: Record<string, () => JSX.Element> = {
   ide: IdePage,
   mobile: MobilePage,
   terminal: TerminalPage,
+  studio: StudioPage,
 }
 
 export { pages }
