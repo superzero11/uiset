@@ -484,3 +484,18 @@
 .console-demo [data-slot="tabs-panel"] {
   padding-top: 0.75rem;
 }
+
+/* The Payments kit: how to pay beside the order, one under the other on a phone (as src/site/site.css). */
+.payments-demo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 2rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.payments-demo-pay {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}

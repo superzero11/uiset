@@ -49,6 +49,9 @@ function Home() {
               <a href="./agent-console.html">Agent Console</a>
             </li>
             <li>
+              <a href="./payments.html">Payments</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

@@ -125,3 +125,38 @@ pay.addEventListener("pay", async () => {
   button, a note) stays below the totals, as React's children do.
 - `<uiset-pay-button>`: `amount` and `method`; it fires `pay` and is busy until the promise
   you hand to `event.detail.wait()` settles.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/payments` has `PaymentFields`, `OrderSummary` and `PayButton` in Solid 2, with
+React's props (`class`, not `className`), and the same `checkPayment`, `emptyPayment`,
+`orderTotals`, `moneyFormat` and `paymentMethodWords`. The sums, the words and the card and
+IBAN masks are the files React's use:
+
+```tsx
+import { createSignal } from "solid-js"
+import { checkPayment, emptyPayment, OrderSummary, orderTotals, PayButton, PaymentFields, paymentMethodWords } from "@uiset/solid/payments"
+
+const [payment, setPayment] = createSignal(emptyPayment())
+const [errors, setErrors] = createSignal({})
+const total = () => orderTotals(lines(), { discount: discount(), shipping: 6, tax: 7.65 }).total
+
+<PaymentFields value={payment()} onValueChange={setPayment} errors={errors()} />
+<PayButton
+  amount={total()}
+  method={paymentMethodWords(payment())}
+  onPay={async () => {
+    const problems = checkPayment(payment())
+    setErrors(problems)
+    if (Object.keys(problems).length) return
+    await charge(payment())
+  }}
+/>
+<OrderSummary lines={lines()} discount={discount()} shipping={6} tax={7.65} onApplyCode={redeem} onRemoveCode={() => setDiscount(null)} />
+```
+
+The browser tests are one set, run on React's kit page and on Solid's Payments page, and the
+Solid demo's tests through the bridge are the web page's. See [Solid](./solid.md).
+

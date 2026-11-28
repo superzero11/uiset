@@ -61,6 +61,8 @@ test("the summary lists each line, takes a discount code or says why not, and ad
   await userEvent.type(within(summary).getByRole("textbox", { name: "Discount code" }), "welcome")
   await userEvent.click(within(summary).getByRole("button", { name: "Apply" }))
   expect(await within(summary).findByText("Discount (WELCOME)")).toBeTruthy()
+  // The applied code shows where the field was, with its remove button.
+  expect(summary.querySelector(".order-code-applied")?.textContent).toBe("WELCOME")
   expect(total()).toBe("$96.49")
   await userEvent.click(within(summary).getByRole("button", { name: "Remove the code WELCOME" }))
   expect(total()).toBe("$106.49")
@@ -89,6 +91,20 @@ test("a card's fields fill the payment; the code follows the card's brand", asyn
   expect(checkPayment(value)).toEqual({})
   expect(checkPayment({ ...value, card: { ...value.card, code: "123" } })).toEqual({ "card.code": "The security code is 4 digits." })
   expect(paymentMethodWords(value)).toBe("the card ending 0005")
+})
+
+test("the security code's own check follows the card's brand, as it's left", async () => {
+  render(<Pay />)
+  const code = () => screen.getByRole("textbox", { name: "Security code" })
+  await userEvent.type(screen.getByRole("textbox", { name: "Card number" }), "378282246310005")
+  await userEvent.type(code(), "1234")
+  await userEvent.tab()
+  expect(screen.queryByText(/The security code is/)).toBeNull()
+  await userEvent.clear(screen.getByRole("textbox", { name: "Card number" }))
+  await userEvent.type(screen.getByRole("textbox", { name: "Card number" }), "4242424242424242")
+  await userEvent.click(code())
+  await userEvent.tab()
+  expect(await screen.findByText("The security code is 3 digits.")).toBeTruthy()
 })
 
 test("checking a payment says what's missing, and focus goes to the first problem", async () => {

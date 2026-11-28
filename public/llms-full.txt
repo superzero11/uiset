@@ -3178,6 +3178,8 @@ far:
   pointer, keyboard and agent ([Studio](./studio-kit.md#solid)).
 - The Agent Console: the console, its steps, the approval cards above the agent's dialogs, the
   activity with one Undo, and what the agent sees ([Agent Console](./agent-console.md#solid)).
+- Payments: payment methods as cards, card and bank fields, an order summary with a discount
+  code, and a Pay button an agent can't press without a person ([Payments](./payments.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the
@@ -4067,8 +4069,8 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 **Checkout and invoices: 0.7.0, tested and ready to publish.** the payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and eleven
-kits written, a preview in the docs; three kits, eleven templates and the package left
+**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and twelve
+kits written, a preview in the docs; two kits, eleven templates and the package left
 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent
@@ -5526,6 +5528,41 @@ pay.addEventListener("pay", async () => {
   button, a note) stays below the totals, as React's children do.
 - `<uiset-pay-button>`: `amount` and `method`; it fires `pay` and is busy until the promise
   you hand to `event.detail.wait()` settles.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/payments` has `PaymentFields`, `OrderSummary` and `PayButton` in Solid 2, with
+React's props (`class`, not `className`), and the same `checkPayment`, `emptyPayment`,
+`orderTotals`, `moneyFormat` and `paymentMethodWords`. The sums, the words and the card and
+IBAN masks are the files React's use:
+
+```tsx
+import { createSignal } from "solid-js"
+import { checkPayment, emptyPayment, OrderSummary, orderTotals, PayButton, PaymentFields, paymentMethodWords } from "@uiset/solid/payments"
+
+const [payment, setPayment] = createSignal(emptyPayment())
+const [errors, setErrors] = createSignal({})
+const total = () => orderTotals(lines(), { discount: discount(), shipping: 6, tax: 7.65 }).total
+
+<PaymentFields value={payment()} onValueChange={setPayment} errors={errors()} />
+<PayButton
+  amount={total()}
+  method={paymentMethodWords(payment())}
+  onPay={async () => {
+    const problems = checkPayment(payment())
+    setErrors(problems)
+    if (Object.keys(problems).length) return
+    await charge(payment())
+  }}
+/>
+<OrderSummary lines={lines()} discount={discount()} shipping={6} tax={7.65} onApplyCode={redeem} onRemoveCode={() => setDiscount(null)} />
+```
+
+The browser tests are one set, run on React's kit page and on Solid's Payments page, and the
+Solid demo's tests through the bridge are the web page's. See [Solid](./solid.md).
+
 
 
 <!-- docs/address.md -->

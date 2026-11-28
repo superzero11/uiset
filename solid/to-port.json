@@ -3,7 +3,6 @@
   "items": [
     "address",
     "app-shell",
-    "payments",
     "templates/admin",
     "templates/auth",
     "templates/calendar-app",

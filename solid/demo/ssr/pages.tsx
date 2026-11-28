@@ -17,6 +17,7 @@ import TerminalExample from "../examples/terminal"
 import { StudioDevice } from "../kits/studio-device"
 import { ConsoleDemo } from "../kits/console-demo"
 import { ProjectSettings } from "../kits/project-settings"
+import { PaymentsDemo } from "../kits/payments-demo"
 import SchedulerTimelineExample from "../examples/scheduler-timeline"
 import { ChatDemo } from "../kits/chat-demo"
 import { EditorDemo } from "../kits/editor-demo"
@@ -178,6 +179,17 @@ function ConsolePage() {
   )
 }
 
+function PaymentsPage() {
+  return (
+    <DemoPage title="Payments in Solid" description="The Payments kit, rendered on the server.">
+      <div class="payments-stage">
+        <PaymentsDemo />
+      </div>
+      <Toaster />
+    </DemoPage>
+  )
+}
+
 const pages: Record<string, () => JSX.Element> = {
   root: Root,
   components: Components,
@@ -192,6 +204,7 @@ const pages: Record<string, () => JSX.Element> = {
   terminal: TerminalPage,
   studio: StudioPage,
   "agent-console": ConsolePage,
+  payments: PaymentsPage,
 }
 
 export { pages }

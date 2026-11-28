@@ -3048,3 +3048,21 @@ vercel-labs/ui#905 (2026-11-19).
     that path.
 
   17 mutations, all caught once the five tests were added.
+- 2026-11-28 — **Solid, phase 3: Payments.** The payment fields, the order summary and the Pay
+  button in Solid, on the shared sums and words (`payments/order.ts`) and card and IBAN masks
+  (`input-mask/masks.ts`). React's browser tests left `payments.spec.ts` for one body
+  (`tests/e2e/payments-tests.ts`): axe in ten looks with problems showing, the phone width,
+  and Pay's press; React 12 and Solid 15 pass, Solid's with hydration, a quiet console and 23
+  controls pressed. Solid's unit tests are React's plus three, and its demo runs the web
+  page's tests through the bridge, plus an agent filling the card by name (the bridge keeps
+  what's typed on a card out of its snapshot: "[redacted]").
+  - **Two behaviors went untested, in React too**: the applied code showing where the field
+    was, and the security code's check following the card's brand (only an American Express
+    code was typed, and the mask keeps four digits for any brand; the brand sets the check).
+    Each now has a test in Solid and React that fails when its line is broken, in both.
+  - A radio card's label covers the card, so Playwright can't press the radio under it; the
+    tests press the card, as a person does.
+  - The memory guard stopped the browser run at warn before any browser started (swap 4.9 of
+    6 GB); the owner chose "stop only on danger" for it, at one worker.
+
+  27 mutations, all caught once the two tests were added.
