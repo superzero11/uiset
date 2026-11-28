@@ -79,6 +79,19 @@ test("on a narrow screen the sidebar moves into a drawer", async () => {
   expect(await screen.findByRole("link", { name: "Overview" })).toBeTruthy()
 })
 
+// As tests/unit/solid-app-shell.test.tsx checks it in Solid (2026-11-28).
+test("on a narrow screen with no header of its own, the shell still has a bar with the menu button", async () => {
+  setWidth(true)
+  render(
+    <AppShell sidebar={<p>Nav</p>}>
+      <p>Page</p>
+    </AppShell>,
+  )
+  await tick()
+  expect(screen.getByRole("banner").querySelector(".app-menu-button")).toBeTruthy()
+  expect(screen.getByRole("button", { name: "Open navigation" })).toBeTruthy()
+})
+
 test("breadcrumbs mark the current page and link the rest", () => {
   render(<Breadcrumbs items={[{ label: "Projects", href: "/p" }, { label: "Atlas" }]} />)
   expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy()

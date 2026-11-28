@@ -3084,3 +3084,22 @@ vercel-labs/ui#905 (2026-11-19).
 
   26 mutations: 25 caught once the two tests were added; the last, a query change that isn't
   typing, only repeats a choice already made.
+- 2026-11-29 — **Solid, phase 3 done: the app shell, the last kit.** `AppShell`, `SidebarNav`,
+  `SidebarGroup` and `SidebarItem` in Solid, on the same remembered sidebar preference as
+  React's; the kit's other parts were already in Solid. React's app shell had no browser
+  tests; one body now (`tests/e2e/app-shell-tests.ts`) runs on React's kit page and Solid's
+  page: axe in ten looks, collapsed and expanded, the tooltip only while collapsed, the choice
+  kept across a reload, and the drawer at a phone's width. React 13 and Solid 16 pass,
+  Solid's with hydration, a quiet console and 17 controls pressed.
+  - **A JSX prop read twice is built twice.** `<Show when={props.header}>…{props.header}` (and
+    the icon and badge in `SidebarItem`) built the header once to test it and again to draw
+    it, and the first copy took the server's hydration keys: 20 "Hydration key miss"
+    warnings. Show's value (`{(icon) => icon()}`) and a memo for the header build each once;
+    the hydration test fails without it. A check of every Solid file found no other JSX prop
+    read this way (the other hits are strings). In the plan's lessons.
+  - **A narrow shell with no header of its own** must still draw the bar with the menu
+    button, or the drawer can't open. Untested in React too; a test in each now.
+  - The sidebar link's name and the agent's view match React's: the tooltips are hidden from
+    agents, and only the collapse button is listed.
+
+  19 mutations, all caught once the test was added (the double read by the hydration test).

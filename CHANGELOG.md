@@ -20,6 +20,8 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   sums, words and masks as React's.
 - **Solid: Address.** `AddressFields` in Solid, on the same countries' formats, checks and
   agent fill as React's.
+- **Solid: the app shell.** `AppShell` and the sidebar's parts in Solid, on the same remembered
+  sidebar as React's. Every kit is now in Solid; the templates are next.
 
 ### Fixed
 

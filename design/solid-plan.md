@@ -13,15 +13,14 @@ before the 0.7.0 release, and goes out with it, done and checked properly.
 hydration, a quiet console, every control pressed, screenshots in six looks beside React's):
 
 - Phases 0 to 2: the root, every component, forms and content.
-- Phase 3, thirteen kits: chat, rich text, data grid, board, scheduler, canvas, IDE (with the
-  IDE app template, from phase 4), mobile, terminal, Studio (resumed 2026-11-28, after 0.7.0),
-  the Agent Console, payments and address.
+- Phase 3, done (2026-11-29), all fourteen kits: chat, rich text, data grid, board, scheduler,
+  canvas, IDE (with the IDE app template, from phase 4), mobile, terminal, Studio (resumed
+  2026-11-28, after 0.7.0), the Agent Console, payments, address and the app shell.
   From the board on, each kit's browser tests are one body (`tests/e2e/<kit>-tests.ts`) run on
   React's page and on Solid's.
 
 **Left**, as `solid/to-port.json` lists it (lint `content/solid-parity`):
 
-- Kits: the app shell.
 - Templates: admin, auth, calendar app, chat app, checkout, dashboard, inbox, invoice,
   pricing, project board, settings.
 - Checks: axe in all five skins on the Solid kit pages (only the root, components and chat
@@ -48,7 +47,10 @@ HISTORY.
 function (UI SDK issue 38, lint `solid/part-children-once`); writes apply at the next flush,
 so tests `flush()`; don't read signals in an effect's apply; a write from `onSettled` needs
 `ownedWrite`; the server runs cleanups too (guard browser APIs); a controlled value passed
-to a part can tear (`EFFECT_RELAY_TEAR`), so keep state in the primitive or memo the parts.
+to a part can tear (`EFFECT_RELAY_TEAR`), so keep state in the primitive or memo the parts; a
+JSX prop builds its elements each time it's read, so one that's tested and drawn
+(`<Show when={props.header}>{props.header}`) is built twice and the server's markup misses
+hydration: take Show's value (`{(header) => header()}`) or memo it.
 
 ## What there is today
 

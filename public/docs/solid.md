@@ -65,6 +65,8 @@ far:
   code, and a Pay button an agent can't press without a person ([Payments](./payments.md#solid)).
 - Address: fields that follow their country for 252 countries, filled by autofill or by an
   agent in one step ([Address](./address.md#solid)).
+- The app shell: a sidebar that collapses to icons with Mod+B and remembers it, and a drawer
+  on narrow screens ([App shell](./app-shell.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the

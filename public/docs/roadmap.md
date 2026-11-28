@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-11-28. What we're building, what comes next, and what we won't do. What
+Updated 2026-11-29. What we're building, what comes next, and what we won't do. What
 shipped is in the [changelog](https://github.com/superzero11/uiset/blob/main/CHANGELOG.md), and
 the decisions behind it in [HISTORY.md](https://github.com/superzero11/uiset/blob/main/HISTORY.md).
 Sizes: S small, M medium, L large.
@@ -14,16 +14,16 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 
 ## Now
 
-**The inputs asked for most: 0.7.0, tested and ready to publish.** The tag input (and a schema form's
+**The inputs asked for most: shipped in 0.7.0 (2026-11-28).** The tag input (and a schema form's
 `tags` field), the phone input (a country picker, E.164, right to left; a schema form's
 `phone` field) and input masks (cards, expiry dates and codes, IBANs, amounts, patterns; a
 schema form's `mask` and `currency`), each in React and Web Components, with agents. M
 
-**Checkout and invoices: 0.7.0, tested and ready to publish.** the payments and address kits (252
+**Checkout and invoices: shipped in 0.7.0 (2026-11-28).** The payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and thirteen
-kits written, a preview in the docs; one kit, eleven templates and the package left
+**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and
+all fourteen kits written, a preview in the docs; eleven templates and the package left
 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent

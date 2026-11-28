@@ -19,12 +19,14 @@ import { ConsoleDemo } from "../kits/console-demo"
 import { ProjectSettings } from "../kits/project-settings"
 import { PaymentsDemo } from "../kits/payments-demo"
 import { AddressDemo } from "../kits/address-demo"
+import AppShellExample from "../examples/app-shell"
 import SchedulerTimelineExample from "../examples/scheduler-timeline"
 import { ChatDemo } from "../kits/chat-demo"
 import { EditorDemo } from "../kits/editor-demo"
 import { GridDemo } from "../kits/grid-demo"
 import { SchedulerDemo } from "../kits/scheduler-demo"
 import "../kits.css"
+import "../examples.css"
 import "../demo.css"
 
 // Pages the server renders and the browser hydrates (/ssr/<name>). Each item adds its own as
@@ -202,6 +204,16 @@ function AddressPage() {
   )
 }
 
+function AppShellPage() {
+  return (
+    <DemoPage title="App shell in Solid" description="The App shell kit, rendered on the server.">
+      <div class="app-shell-stage">
+        <AppShellExample />
+      </div>
+    </DemoPage>
+  )
+}
+
 const pages: Record<string, () => JSX.Element> = {
   root: Root,
   components: Components,
@@ -218,6 +230,7 @@ const pages: Record<string, () => JSX.Element> = {
   "agent-console": ConsolePage,
   payments: PaymentsPage,
   address: AddressPage,
+  "app-shell": AppShellPage,
 }
 
 export { pages }

@@ -293,3 +293,34 @@ and `<uiset-stepper>` are in [React and the web](./web-components.md#react-and-t
 [Charts](./web-components.md#charts). Badge, alert, card, item and description lists,
 breadcrumbs, skeleton, spinner and kbd are classes in `uiset.css`. Table, avatar group,
 count badge and code block don't have web versions yet.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/app-shell` has `AppShell`, `SidebarNav`, `SidebarGroup` and `SidebarItem` in
+Solid 2, with React's props, and the kit's other parts are each at `@uiset/solid/<item>`
+(`page-header`, `breadcrumbs`, `stat`, `table`, `code-block` and the rest). The sidebar's
+state is the same remembered preference as React's (`uiset-sidebar`):
+
+```tsx
+import { AppShell, SidebarGroup, SidebarItem, SidebarNav } from "@uiset/solid/app-shell"
+
+<AppShell
+  brand={<a href="/">Acme</a>}
+  sidebar={
+    <SidebarNav label="Main">
+      <SidebarGroup title="Workspace">
+        <SidebarItem href="/" current>Overview</SidebarItem>
+      </SidebarGroup>
+    </SidebarNav>
+  }
+>
+  <PageHeader title="Atlas" />
+</AppShell>
+```
+
+The browser tests are one set, run on React's kit page and on Solid's App shell page: axe
+collapsed and expanded, the tooltips, the remembered choice and the drawer. See
+[Solid](./solid.md).
+
