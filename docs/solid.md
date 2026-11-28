@@ -63,6 +63,8 @@ far:
   activity with one Undo, and what the agent sees ([Agent Console](./agent-console.md#solid)).
 - Payments: payment methods as cards, card and bank fields, an order summary with a discount
   code, and a Pay button an agent can't press without a person ([Payments](./payments.md#solid)).
+- Address: fields that follow their country for 252 countries, filled by autofill or by an
+  agent in one step ([Address](./address.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the

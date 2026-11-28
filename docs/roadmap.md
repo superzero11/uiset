@@ -22,8 +22,8 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 **Checkout and invoices: 0.7.0, tested and ready to publish.** the payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and twelve
-kits written, a preview in the docs; two kits, eleven templates and the package left
+**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and thirteen
+kits written, a preview in the docs; one kit, eleven templates and the package left
 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent

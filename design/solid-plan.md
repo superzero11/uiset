@@ -13,15 +13,15 @@ before the 0.7.0 release, and goes out with it, done and checked properly.
 hydration, a quiet console, every control pressed, screenshots in six looks beside React's):
 
 - Phases 0 to 2: the root, every component, forms and content.
-- Phase 3, twelve kits: chat, rich text, data grid, board, scheduler, canvas, IDE (with the IDE
-  app template, from phase 4), mobile, terminal, Studio (resumed 2026-11-28, after 0.7.0), the
-  Agent Console and payments.
+- Phase 3, thirteen kits: chat, rich text, data grid, board, scheduler, canvas, IDE (with the
+  IDE app template, from phase 4), mobile, terminal, Studio (resumed 2026-11-28, after 0.7.0),
+  the Agent Console, payments and address.
   From the board on, each kit's browser tests are one body (`tests/e2e/<kit>-tests.ts`) run on
   React's page and on Solid's.
 
 **Left**, as `solid/to-port.json` lists it (lint `content/solid-parity`):
 
-- Kits: address and the app shell.
+- Kits: the app shell.
 - Templates: admin, auth, calendar app, chat app, checkout, dashboard, inbox, invoice,
   pricing, project board, settings.
 - Checks: axe in all five skins on the Solid kit pages (only the root, components and chat

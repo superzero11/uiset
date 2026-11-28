@@ -18,6 +18,7 @@ import { StudioDevice } from "../kits/studio-device"
 import { ConsoleDemo } from "../kits/console-demo"
 import { ProjectSettings } from "../kits/project-settings"
 import { PaymentsDemo } from "../kits/payments-demo"
+import { AddressDemo } from "../kits/address-demo"
 import SchedulerTimelineExample from "../examples/scheduler-timeline"
 import { ChatDemo } from "../kits/chat-demo"
 import { EditorDemo } from "../kits/editor-demo"
@@ -190,6 +191,17 @@ function PaymentsPage() {
   )
 }
 
+function AddressPage() {
+  return (
+    <DemoPage title="Address in Solid" description="The Address kit, rendered on the server.">
+      <div class="address-stage">
+        <AddressDemo />
+      </div>
+      <Toaster />
+    </DemoPage>
+  )
+}
+
 const pages: Record<string, () => JSX.Element> = {
   root: Root,
   components: Components,
@@ -205,6 +217,7 @@ const pages: Record<string, () => JSX.Element> = {
   studio: StudioPage,
   "agent-console": ConsolePage,
   payments: PaymentsPage,
+  address: AddressPage,
 }
 
 export { pages }

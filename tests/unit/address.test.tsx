@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event"
 import { useState } from "react"
 import { expect, test } from "vitest"
 import { AddressFields, addressLayout, addressLines, checkAddress, emptyAddress, fillAddress, type AddressFieldName, type AddressValue } from "@/registry/uiset/ui/address"
+import { AddressDemo } from "@/src/site/address-demo"
 import { createBridge, settle } from "./bridge"
 
 test("each country's fields come in its own order, with its own names and required ones", () => {
@@ -131,6 +132,21 @@ test("an agent sees one component per address and fills it in one step; what's w
   expect(screen.getByText("Postal code should look like EC1Y 8SY.")).toBeTruthy()
 })
 
+test("the country shows its flag, and each list's button is named for its field", async () => {
+  render(<Shipping />)
+  const address = screen.getByRole("group", { name: "Delivery address" })
+  const flag = () => address.querySelector("[data-address-field='country'] .address-choice > .address-flag")?.textContent
+  expect(flag()).toBe("🇺🇸")
+  expect(within(address).getByRole("button", { name: "Show the list: Country or region" })).toBeTruthy()
+  expect(within(address).getByRole("button", { name: "Show the list: State" })).toBeTruthy()
+  const country = within(address).getByRole("combobox", { name: "Country or region" })
+  await userEvent.clear(country)
+  await userEvent.type(country, "Canada")
+  await settle()
+  expect(flag()).toBe("🇨🇦")
+  expect(within(address).getByRole("button", { name: "Show the list: Province" })).toBeTruthy()
+})
+
 test("emptying the country keeps it: an address always has one", async () => {
   render(<Shipping />)
   const country = screen.getByRole("combobox", { name: "Country or region" }) as HTMLInputElement
@@ -139,4 +155,22 @@ test("emptying the country keeps it: an address always has one", async () => {
   await settle()
   expect(valueOf().country).toBe("US")
   expect(country.value).toBe("United States")
+})
+
+// The kit page's demo (src/site/address-demo.tsx), as Solid's is tested in solid-address.bridge.test.tsx.
+test("on the kit page, a new country drops the problems Save found, which were the old country's", async () => {
+  render(<AddressDemo />)
+  const group = screen.getByRole("group", { name: "Delivery address" })
+  await userEvent.type(within(group).getByRole("textbox", { name: "ZIP code" }), "941")
+  await userEvent.click(screen.getByRole("button", { name: "Save address" }))
+  await settle()
+  expect(within(group).getByText("State is required.")).toBeTruthy()
+  const country = within(group).getByRole("combobox", { name: "Country or region" })
+  await userEvent.clear(country)
+  await userEvent.type(country, "Japan")
+  await settle()
+  expect(group.querySelectorAll("[data-slot='field-error']")).toHaveLength(0)
+  await userEvent.click(screen.getByRole("button", { name: "Save address" }))
+  await settle()
+  expect(within(group).getByText("Prefecture is required.")).toBeTruthy()
 })

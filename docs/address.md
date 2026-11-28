@@ -63,6 +63,8 @@ doesn't use stay as they were and aren't checked.
   Australia, India, Brazil, Mexico, Italy and Spain.
 - **`errors`** shows problems from a submit, focus on the first. A postal code's shape is
   checked as focus leaves it, with what one looks like: "ZIP code should look like 95014."
+  Clear them when the country changes (`details.field === "country"` in `onValueChange`):
+  they were checked against the other country's fields, as the web element does itself.
 - **`name`** submits each field in a form as `name.field` (`shipping.city`).
 - **`messages`** has the words for other languages, the names of fields by kind included
   (`postal.zip`, `region.prefecture`, `city.post_town`).
@@ -117,3 +119,33 @@ form.addEventListener("submit", (event) => {
 `value` is the address (setting it fires nothing); `countries`, `preferredCountries`,
 `regions` and `messages` are properties; `label`, `section`, `default-country` and `locale`
 attributes. It fires `valuechange`. An agent fills it the same way.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/address` has `AddressFields` in Solid 2, with React's props (`class`, not
+`className`), and the same `checkAddress`, `emptyAddress`, `addressLines`, `fillAddress` and
+countries' formats. The formats, the checks and an agent's fill are the files React's use:
+
+```tsx
+import { createSignal } from "solid-js"
+import { AddressFields, checkAddress, emptyAddress } from "@uiset/solid/address"
+
+const [address, setAddress] = createSignal(emptyAddress("US"))
+const [errors, setErrors] = createSignal({})
+
+<AddressFields
+  label="Delivery address"
+  value={address()}
+  onValueChange={(next, { field }) => {
+    setAddress(next)
+    if (field === "country") setErrors({})
+  }}
+  errors={errors()}
+/>
+```
+
+The browser tests are one set, run on React's kit page and on Solid's Address page. See
+[Solid](./solid.md).
+

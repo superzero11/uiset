@@ -3180,6 +3180,8 @@ far:
   activity with one Undo, and what the agent sees ([Agent Console](./agent-console.md#solid)).
 - Payments: payment methods as cards, card and bank fields, an order summary with a discount
   code, and a Pay button an agent can't press without a person ([Payments](./payments.md#solid)).
+- Address: fields that follow their country for 252 countries, filled by autofill or by an
+  agent in one step ([Address](./address.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the
@@ -4069,8 +4071,8 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 **Checkout and invoices: 0.7.0, tested and ready to publish.** the payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and twelve
-kits written, a preview in the docs; two kits, eleven templates and the package left
+**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and thirteen
+kits written, a preview in the docs; one kit, eleven templates and the package left
 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent
@@ -5632,6 +5634,8 @@ doesn't use stay as they were and aren't checked.
   Australia, India, Brazil, Mexico, Italy and Spain.
 - **`errors`** shows problems from a submit, focus on the first. A postal code's shape is
   checked as focus leaves it, with what one looks like: "ZIP code should look like 95014."
+  Clear them when the country changes (`details.field === "country"` in `onValueChange`):
+  they were checked against the other country's fields, as the web element does itself.
 - **`name`** submits each field in a form as `name.field` (`shipping.city`).
 - **`messages`** has the words for other languages, the names of fields by kind included
   (`postal.zip`, `region.prefecture`, `city.post_town`).
@@ -5686,6 +5690,36 @@ form.addEventListener("submit", (event) => {
 `value` is the address (setting it fires nothing); `countries`, `preferredCountries`,
 `regions` and `messages` are properties; `label`, `section`, `default-country` and `locale`
 attributes. It fires `valuechange`. An agent fills it the same way.
+
+## Solid
+
+A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+
+`@uiset/solid/address` has `AddressFields` in Solid 2, with React's props (`class`, not
+`className`), and the same `checkAddress`, `emptyAddress`, `addressLines`, `fillAddress` and
+countries' formats. The formats, the checks and an agent's fill are the files React's use:
+
+```tsx
+import { createSignal } from "solid-js"
+import { AddressFields, checkAddress, emptyAddress } from "@uiset/solid/address"
+
+const [address, setAddress] = createSignal(emptyAddress("US"))
+const [errors, setErrors] = createSignal({})
+
+<AddressFields
+  label="Delivery address"
+  value={address()}
+  onValueChange={(next, { field }) => {
+    setAddress(next)
+    if (field === "country") setErrors({})
+  }}
+  errors={errors()}
+/>
+```
+
+The browser tests are one set, run on React's kit page and on Solid's Address page. See
+[Solid](./solid.md).
+
 
 
 <!-- docs/motion.md -->

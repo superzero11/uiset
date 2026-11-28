@@ -280,8 +280,9 @@ function PaymentFields(props: PaymentFieldsProps) {
 
   // New problems from a submit: focus goes to the first, in the order the fields show.
   createEffect(
-    () => Object.keys(errors())[0],
-    (first) => {
+    () => errors(),
+    (problems) => {
+      const first = Object.keys(problems)[0]
       if (!first) return
       root?.querySelector<HTMLElement>(`[data-payment-field="${first}"] input`)?.focus()
     },

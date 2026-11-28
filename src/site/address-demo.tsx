@@ -23,8 +23,10 @@ function AddressDemo() {
         value={value}
         onValueChange={(next, { field }) => {
           setValue(next)
-          // A field the person changes drops its problem; an agent's fill drops them all.
-          if (field ? errors[field] : Object.keys(errors).length) setErrors(field ? ({ [field]: _, ...rest }) => rest : {})
+          // A field the person changes drops its problem. A new country, or an agent's fill,
+          // drops them all: they were checked against the address as it was.
+          const all = !field || field === "country"
+          if (all ? Object.keys(errors).length : errors[field]) setErrors(all ? {} : ({ [field]: _, ...rest }) => rest)
         }}
         preferredCountries={["US", "CA", "GB"]}
         errors={errors}

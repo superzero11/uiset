@@ -67,6 +67,10 @@ test("Pay with nothing filled shows what's missing, focus on the first; filling 
   expect(screen.getByText("Card number is required.")).toBeTruthy()
   expect(screen.getByText("Name on the card is required.")).toBeTruthy()
   expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Card number" }))
+  // Pay again with the same problems: focus goes back to the first, as React's does.
+  await userEvent.click(screen.getByRole("button", { name: "Pay $131.27" }))
+  await settle()
+  expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Card number" }))
   await fillCard()
   expect(screen.queryByText("Name on the card is required.")).toBeNull()
   expect(screen.getByRole("button", { name: "Pay $131.27" }).getAttribute("data-agent-confirm")).toBe("Pays $131.27 with the card ending 4242")

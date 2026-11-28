@@ -52,6 +52,9 @@ function Home() {
               <a href="./payments.html">Payments</a>
             </li>
             <li>
+              <a href="./address.html">Address</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

@@ -3066,3 +3066,21 @@ vercel-labs/ui#905 (2026-11-19).
     6 GB); the owner chose "stop only on danger" for it, at one worker.
 
   27 mutations, all caught once the two tests were added.
+- 2026-11-28 — **Solid, phase 3: Address.** `AddressFields` in Solid, on the shared countries'
+  formats, checks and fill (`address/address.ts`, `address/formats.ts`) and the part an agent
+  sees (`address/address-fields.ts`). Writes land at the next flush in Solid 2, so the part
+  keeps what it last reported, as React's keeps a ref: autofill sets every field in one go,
+  and a test fills four at once with none lost. React's browser tests left `address.spec.ts`
+  for one body (`tests/e2e/address-tests.ts`): React 13 and Solid 16 pass, Solid's with
+  hydration, a quiet console and 18 controls used.
+  - **A new country kept a Save's problems, in the old country's words**, on React's kit page
+    too: "ZIP code should look like 95014." under Japan's postal code, "State is required."
+    under its prefecture. Seen in the Solid screenshots. The demos only dropped the changed
+    field's problem; a new country now drops them all, as the web element does, and the docs
+    say to. A test on each demo fails without it.
+  - **Two behaviors went untested, in React too**: the country's flag, and each list button's
+    name ("Show the list: State"). Tests in Solid and React fail when either is broken.
+  - Japan's prefecture is a typed field in the address data, not a list.
+
+  26 mutations: 25 caught once the two tests were added; the last, a query change that isn't
+  typing, only repeats a choice already made.

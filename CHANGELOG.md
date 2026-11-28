@@ -18,6 +18,15 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   snapshot in Solid, on the same approvals, highlight and tool router as React's.
 - **Solid: Payments.** The payment fields, order summary and Pay button in Solid, on the same
   sums, words and masks as React's.
+- **Solid: Address.** `AddressFields` in Solid, on the same countries' formats, checks and
+  agent fill as React's.
+
+### Fixed
+
+- **The Address kit page's demo** cleared only the changed field's problem when the country
+  changed, so a Save's problems stayed under the new country's fields in the old country's
+  words ("ZIP code should look like 95014." under Japan's postal code). A new country now
+  clears them all, as the web element does; the docs say to do the same.
 
 ## 0.7.0 (2026-11-28)
 
