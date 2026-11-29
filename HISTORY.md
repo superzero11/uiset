@@ -210,6 +210,11 @@ vercel-labs/ui#905 (2026-11-19).
     `minlength` never flags `tooShort`. A plain `Input` keeps it, and React's password input
     does too. UISet's Solid auth template adds `pattern=".{10,}"` (`patternMismatch` has no
     such condition) with the same message. Not filed yet (2026-11-29).
+40. **Solid's input loses a default on an email field with `multiple`.** `@ui-sdk/solid`
+    (beta.16) writes `defaultValue` as the `value` attribute, after `multiple`; Chrome shows no
+    value for an email input whose `value` attribute is set after `multiple` (set before it, or
+    as the property, it shows). React sets the property. UISet's Solid inbox gives the address
+    a value instead of a default. Not filed yet (2026-11-29).
 
 ## What shipped
 
@@ -3174,3 +3179,12 @@ vercel-labs/ui#905 (2026-11-19).
   inline edits that keep the form's rules, and a save that closes the drawer or says it
   failed (that one in React too). 12 mutations: 11 caught; the fresh form on each opening is
   also what the drawer does by unmounting its content, so that one changes nothing.
+- 2026-11-29 — **Solid, phase 4: the inbox template**: folders, the message list, the message
+  with star, archive and delete (with Undo), search and compose. React's tests run on it, plus
+  three (delete and Undo with search, a reply sent to Sent, and opening marks it read, which
+  came to React's test too); 13 mutations, all caught. A new shared browser test checks a
+  reply's address and subject on both pages.
+  - **A reply's address was empty in Solid**, seen in the screenshots: UI SDK issue 40 (Chrome
+    shows no default on an email field with `multiple` when the default is written after it).
+    The address is a value now, seeded each time the composer opens. jsdom doesn't reproduce
+    it; the new browser test fails without the fix.

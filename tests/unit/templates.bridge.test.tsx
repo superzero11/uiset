@@ -153,6 +153,13 @@ test("agents drive templates by the names people see", async () => {
   result = await bridge.run("Inbox messages", "setValue", "msg-4")
   expect(result.ok, result.error?.message).toBe(true)
   await waitFor(() => expect(heading2("Numbers for the board deck")).toBeTruthy())
+  // Opening an unread message marks it read (checked since the Solid port, 2026-11-29).
+  const { sampleMessages } = await import("@/registry/uiset/ui/templates/inbox-sample")
+  const unread = sampleMessages.find((m) => m.folder === "inbox" && m.unread)!
+  const option = () => within(screen.getByRole("listbox", { name: "Inbox messages" })).getAllByRole("option").find((o) => o.textContent?.includes(unread.subject))!
+  expect(option().hasAttribute("data-unread")).toBe(true)
+  await bridge.run("Inbox messages", "setValue", unread.id)
+  await waitFor(() => expect(option().hasAttribute("data-unread")).toBe(false))
 })
 
 test("inbox: folder links switch the list, and archived mail can come back", async () => {

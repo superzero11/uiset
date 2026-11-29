@@ -6,6 +6,7 @@ import { PricingTemplate } from "../src/templates/pricing"
 import { SettingsTemplate } from "../src/templates/settings"
 import { DashboardTemplate } from "../src/templates/dashboard"
 import { AdminTemplate } from "../src/templates/admin"
+import { InboxTemplate } from "../src/templates/inbox"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -49,6 +50,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Admin in Solid",
     description: "The admin template in Solid 2: customers in a data grid to search, filter, edit in place or in a drawer, delete with a confirmation and export, in the app shell, as on the React template page.",
     render: () => <AdminTemplate contentElement="div" />,
+  },
+  inbox: {
+    title: "Inbox in Solid",
+    description: "The inbox template in Solid 2: folders, a message list you arrow through, the message with star, archive and delete (with Undo), search, and compose, in the app shell, as on the React template page.",
+    render: () => <InboxTemplate contentElement="div" />,
   },
 }
 

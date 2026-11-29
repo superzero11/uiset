@@ -123,6 +123,16 @@ function templatesTests(target: Target, templates: readonly string[]) {
     }
   })
 
+  if (templates.includes("inbox")) test("inbox: a reply starts with the sender's address and Re:", async ({ page }) => {
+    // Solid's compose form was built once, before any reply, and kept an empty address (2026-11-29).
+    await open(page, "inbox")
+    const subject = await frame(page).getByRole("heading", { level: 2 }).first().textContent()
+    await frame(page).getByRole("button", { name: /^Reply to / }).click()
+    const form = page.getByRole("form", { name: "New message" })
+    await expect(form.locator("input[type=email]")).toHaveValue(/@example\.com$/)
+    await expect(form.getByRole("textbox", { name: "Subject" })).toHaveValue(`Re: ${subject}`)
+  })
+
   if (templates.includes("inbox")) test("inbox on a phone: arrows browse, Enter opens and focuses the message, Back returns", { tag: "@engine" }, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 })
     await open(page, "inbox")

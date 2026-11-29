@@ -3,7 +3,6 @@
   "items": [
     "templates/calendar-app",
     "templates/chat-app",
-    "templates/inbox",
     "templates/project-board"
   ]
 }

@@ -79,6 +79,9 @@ function Home() {
               <a href="./admin.html">Admin template</a>
             </li>
             <li>
+              <a href="./inbox.html">Inbox template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

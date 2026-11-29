@@ -7,6 +7,7 @@ import { SignInForm } from "@/solid/src/templates/auth"
 import { SettingsTemplate } from "@/solid/src/templates/settings"
 import { DashboardTemplate } from "@/solid/src/templates/dashboard"
 import { AdminTemplate } from "@/solid/src/templates/admin"
+import { InboxTemplate } from "@/solid/src/templates/inbox"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
 import { Toaster, toast } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
@@ -394,4 +395,76 @@ test("admin: a save closes the drawer; a failed one says so and keeps it open", 
   await bridge.press("Add customer")
   await waitFor(() => expect(toastTitles()).toContain("Added Joan Clarke"))
   await waitFor(() => expect(screen.queryByRole("form", { name: "New customer" })).toBeNull())
+})
+
+const heading2 = (name: string) => screen.queryByRole("heading", { level: 2, name })
+
+test("inbox: an agent opens a message by the list's name; opening it marks it read", async () => {
+  const { sampleMessages } = await import("@/registry/uiset/ui/templates/inbox-sample")
+  await open(() => <InboxTemplate contentElement="div" />)
+  const result = await bridge.run("Inbox messages", "setValue", "msg-4")
+  expect(result.ok, result.error?.message).toBe(true)
+  await waitFor(() => expect(heading2("Numbers for the board deck")).toBeTruthy())
+  expect(document.activeElement).toBe(heading2("Numbers for the board deck"))
+  const unread = sampleMessages.find((m) => m.folder === "inbox" && m.unread)!
+  const option = () => within(screen.getByRole("listbox", { name: "Inbox messages" })).getByRole("option", { name: new RegExp(unread.subject.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })
+  expect(option().hasAttribute("data-unread")).toBe(true)
+  await bridge.run("Inbox messages", "setValue", unread.id)
+  await settle()
+  expect(option().hasAttribute("data-unread")).toBe(false)
+})
+
+test("inbox: folder links switch the list, and archived mail can come back", async () => {
+  await open(() => <InboxTemplate contentElement="div" />)
+  await bridge.press("Archive message")
+  await userEvent.click(screen.getByRole("link", { name: "Archive" }))
+  await waitFor(() => expect(bridge.find("Archive messages")?.offPage).toBeFalsy())
+  const archived = screen.getByRole("listbox", { name: "Archive messages" })
+  const options = within(archived).getAllByRole("option")
+  expect(options).toHaveLength(1)
+  await bridge.run("Archive messages", "setValue", bridge.entry("Archive messages").items![0]!.value)
+  await bridge.press("Move to Inbox")
+  await waitFor(() => expect(screen.getByText("Nothing here")).toBeTruthy())
+})
+
+test("inbox: delete moves on to the next message and offers Undo; search narrows the list", async () => {
+  const moves: string[] = []
+  await open(() => <InboxTemplate contentElement="div" onMove={(id, folder) => void moves.push(`${id} ${folder}`)} />)
+  const list = () => screen.getByRole("listbox", { name: "Inbox messages" })
+  const count = within(list()).getAllByRole("option").length
+  const first = screen.getByRole("heading", { level: 2 }).textContent
+  const remove = screen.getByRole("button", { name: "Delete message" })
+  expect(remove.getAttribute("data-agent-confirm")).toBe(`Moves "${first}" to Trash`)
+  await userEvent.click(remove)
+  await settle()
+  expect(within(list()).getAllByRole("option")).toHaveLength(count - 1)
+  expect(screen.getByRole("heading", { level: 2 }).textContent).not.toBe(first)
+  expect(document.activeElement).toBe(screen.getByRole("heading", { level: 2 }))
+  await waitFor(() => expect(toastTitles()).toContain("Moved to Trash"))
+  await userEvent.click(screen.getByRole("button", { name: "Undo" }))
+  await settle()
+  expect(within(list()).getAllByRole("option")).toHaveLength(count)
+  expect(moves).toHaveLength(2)
+  expect(moves[1]).toMatch(/ inbox$/)
+  await userEvent.type(screen.getByRole("searchbox", { name: "Search mail" }), "board deck")
+  await settle()
+  expect(within(list()).getAllByRole("option")).toHaveLength(1)
+})
+
+test("inbox: a reply starts with the sender and Re:, and sending adds it to Sent", async () => {
+  const sent: string[] = []
+  await open(() => <InboxTemplate contentElement="div" onSend={(m) => void sent.push(`${m.to}: ${m.subject}`)} />)
+  const subject = screen.getByRole("heading", { level: 2 }).textContent!
+  await userEvent.click(screen.getByRole("button", { name: /^Reply to / }))
+  const form = await screen.findByRole("form", { name: "New message" })
+  expect((within(form).getByRole("textbox", { name: "Subject" }) as HTMLInputElement).value).toBe(subject.startsWith("Re: ") ? subject : `Re: ${subject}`)
+  // The address too: a form built before the reply kept an empty one (found in the Solid port).
+  expect((form.querySelector("input[type=email]") as HTMLInputElement).value).toMatch(/@example\.com$/)
+  await userEvent.type(within(form).getByRole("textbox", { name: "Message" }), "Thanks!")
+  await userEvent.click(within(form).getByRole("button", { name: "Send" }))
+  await waitFor(() => expect(toastTitles()).toContain("Message sent"))
+  expect(sent).toHaveLength(1)
+  await userEvent.click(screen.getByRole("link", { name: "Sent" }))
+  await settle()
+  expect(within(screen.getByRole("listbox", { name: "Sent messages" })).getAllByRole("option")[0]!.textContent).toContain("Thanks!")
 })
