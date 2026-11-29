@@ -3244,3 +3244,6 @@ vercel-labs/ui#905 (2026-11-19).
   docs' "Templates" link sharing its name with the site's own Templates link (now "Templates
   in Solid"). Firefox and Solid's WebKit and Firefox runs were today's, not this run's.
   `@uiset/web` 0.7.1: 109 files, 386.0 kB. The owner publishes.
+- 2026-11-29 — `@uiset/web` 0.7.1 on npm (the owner published; `latest`, 109 files, 386.0 kB),
+  then main pushed: the 0.7.1 fixes, and Solid's twelve templates and checks in the docs as a
+  preview.
