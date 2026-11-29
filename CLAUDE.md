@@ -30,6 +30,8 @@ Project skills live in `.claude/skills/` (installed with `npx skills add`, pinne
 - `registry/uiset/ui/<component>.tsx`: thin wrappers over UI SDK parts.
 - `src/`: the gallery site. `tests/unit` (Vitest + jsdom), `tests/e2e` (Playwright + axe).
 - `scripts/registry.mjs`: the registry manifest. Add new items there.
+- `scripts/solid-package.ts`: writes `solid/package.json` (`@uiset/solid`) from the Solid views;
+  never edit that file by hand (`pnpm registry:build` runs it).
 
 ## Rules
 

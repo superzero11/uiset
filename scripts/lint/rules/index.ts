@@ -2,7 +2,7 @@ import type { Rule } from "../core.ts"
 import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, relativeImports, shellStyles, toastsVisible } from "./code.ts"
 import { currentUiSdk, installVersions, kitInstall, kitLive, skinSchemes, statedCounts, whatsNewCurrent } from "./facts.ts"
 import { landingRecorded, roadmapFresh, roadmapShape, singlePlan } from "./plan.ts"
-import { solidParity } from "./solid.ts"
+import { solidPackage, solidParity } from "./solid.ts"
 
 // Every slip the project catches gets a rule here, with what happened in `why`.
 export const rules: Rule[] = [
@@ -35,4 +35,5 @@ export const rules: Rule[] = [
   kitLive,
   skinSchemes,
   solidParity,
+  solidPackage,
 ]

@@ -218,7 +218,17 @@ in one release with `@uiset/web`.
    its bridge changes touch (schema form, payments, data grid, board, scheduler, checkbox
    groups, any step that "changes nothing"), #928's repro checked against it, the docs' pin,
    and a heavy run once asked. Its own roadmap item; released with the package.
-1. The generator, `solid/package.json` and the stale-exports lint rule, with tests.
+1. The generator, `solid/package.json` and the stale-exports lint rule, with tests. **Done
+   (2026-11-29):** `scripts/solid-package.ts` writes the whole file (131 exports: the root
+   and `./uiset`, 115 items, 12 templates, the CSS, `package.json`), its version from
+   `@uiset/web`'s, and its packages by following every relative import from the views:
+   peers `@ui-sdk/solid`, `@ui-sdk/core` (exact), `solid-js`, `@solidjs/web` (^2.0.0), shiki
+   (optional); six dependencies; `private: true` until the release. `pnpm registry:build`
+   runs it; lint `content/solid-package` refuses a stale file. Found on the way: `solid/` is
+   also the demo's Vite root, and Solid's plugin finds what to compile in that root's
+   `dependencies` and `devDependencies`, not its peers, so the peers are listed again as dev
+   dependencies at the repo's versions (without them, `@ui-sdk/solid` was pre-bundled with
+   React's JSX and the pages broke).
 2. The source and compiled builds; the tarball test.
 3. Both install tests, and fixes to what they find (expect some: a package compiled by the
    app is new ground for UI SDK's Solid parts).

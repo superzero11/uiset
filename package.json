@@ -14,7 +14,7 @@
     "build": "pnpm registry:build && vite build",
     "build:static": "pnpm build && node scripts/prerender.mjs",
     "preview": "vite preview --port ${PORT:-5621}",
-    "registry:build": "node scripts/registry.mjs && REGISTRY_URL=${REGISTRY_URL:-https://uiset.dev} node scripts/registry.mjs && shadcn build registry.build.json --output public/r && node scripts/docs.mjs",
+    "registry:build": "node scripts/solid-package.ts && node scripts/registry.mjs && REGISTRY_URL=${REGISTRY_URL:-https://uiset.dev} node scripts/registry.mjs && shadcn build registry.build.json --output public/r && node scripts/docs.mjs",
     "docs:build": "node scripts/registry.mjs && node scripts/docs.mjs",
     "api": "node scripts/api.mjs",
     "bookmarklet": "node scripts/bookmarklet.mjs",

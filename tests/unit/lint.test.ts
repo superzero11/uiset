@@ -10,7 +10,8 @@ const pinned = pkg.dependencies["@ui-sdk/react"]
 import { currentUiSdk, installVersions, kitInstall, kitLive, skinSchemes, statedCounts, whatsNewCurrent } from "../../scripts/lint/rules/facts.ts"
 import { landingRecorded, roadmapFresh, roadmapShape, singlePlan } from "../../scripts/lint/rules/plan.ts"
 import { docsAheadOfNpm } from "../../scripts/lint/rules/release.ts"
-import { solidParity } from "../../scripts/lint/rules/solid.ts"
+import { solidPackage, solidParity } from "../../scripts/lint/rules/solid.ts"
+import { solidPackage as packageOf, solidPackageText } from "../../scripts/solid-package.ts"
 
 // Each rule gets a sample it must catch and one it must let through, so no rule goes quiet.
 
@@ -324,6 +325,45 @@ describe("the runner", () => {
     // The list itself: missing once Solid has files, or not a list.
     expect(messages(views)).toEqual(["Missing: it names the React views not yet in Solid."])
     expect(messages({ ...views, "solid/to-port.json": "[]" })).toEqual(['Not JSON with an "items" list of names.'])
+  })
+
+  test("content/solid-package: the package's entries, version and packages come from the repo, and a stale one is caught", () => {
+    const files: Record<string, string> = {
+      "package.json": JSON.stringify({ dependencies: { "@ui-sdk/core": "0.1.0-beta.20", remend: "1.4.0" }, devDependencies: { "@ui-sdk/solid": "0.1.0-beta.20", "solid-js": "2.0.3" } }),
+      "web/package.json": JSON.stringify({ version: "0.8.0", peerDependencies: { shiki: "^4.6.0" } }),
+      "registry/uiset/ui/uiset.tsx": "",
+      "registry/uiset/ui/button.tsx": "",
+      "registry/uiset/ui/templates/auth.tsx": "",
+      "registry/uiset/ui/shell/words.ts": `import remend from "remend"\nimport type { Highlighter } from "shiki"\nexport const words = 1`,
+      "registry/uiset/ui/templates/auth-sample.ts": "export const sample = `import { x } from \"./config\"`",
+      "solid/src/uiset.tsx": `import { createSignal } from "solid-js"\nimport { words } from "../../registry/uiset/ui/shell/words"`,
+      "solid/src/button.tsx": `import { Button } from "@ui-sdk/solid/button"\nimport type { JSX } from "@solidjs/web"`,
+      "solid/src/templates/auth.tsx": `import { sample } from "../../../registry/uiset/ui/templates/auth-sample"\nimport { boundary } from "@ui-sdk/core"`,
+      "solid/src/shell/icons.tsx": `import { Show } from "solid-js"`,
+    }
+    const read = (path: string) => files[path]
+    const pkg = packageOf(read, Object.keys(files)) as { version: string; exports: Record<string, unknown>; peerDependencies: Record<string, string>; dependencies: Record<string, string>; devDependencies: Record<string, string> }
+    // A view per React one, as source for Solid's compiler and compiled; shell/ stays internal.
+    expect(Object.keys(pkg.exports)).toEqual([".", "./button", "./templates/auth", "./uiset", "./uiset.css", "./package.json"])
+    expect(pkg.exports["./templates/auth"]).toEqual({ types: "./dist/source/solid/src/templates/auth.d.ts", solid: "./dist/source/solid/src/templates/auth.jsx", import: "./dist/templates/auth.js" })
+    expect(pkg.version).toBe("0.8.0")
+    // Found through a shared file; a type-only import and an import inside a template string bring nothing.
+    expect(pkg.dependencies).toEqual({ remend: "1.4.0" })
+    expect(pkg.peerDependencies).toEqual({ "@ui-sdk/core": "0.1.0-beta.20", "@ui-sdk/solid": "0.1.0-beta.20", "solid-js": "^2.0.0" })
+    // The peers again at the repo's versions: Solid's Vite plugin finds what to compile there.
+    expect(pkg.devDependencies).toEqual({ "@ui-sdk/core": "0.1.0-beta.20", "@ui-sdk/solid": "0.1.0-beta.20", "solid-js": "2.0.3" })
+    const unpinned = { ...files, "package.json": JSON.stringify({ dependencies: { "@ui-sdk/core": "0.1.0-beta.20", remend: "1.4.0" }, devDependencies: { "@ui-sdk/solid": "0.1.0-beta.20" } }) }
+    expect(() => packageOf((path) => unpinned[path], Object.keys(unpinned))).toThrow("package.json doesn't pin solid-js")
+
+    const problems = (extra: Record<string, string>) => solidPackage.checkRepo(repo({ ...files, ...extra })).map((p) => p.message)
+    expect(problems({ "solid/package.json": solidPackageText(read, Object.keys(files)) })).toEqual([])
+    expect(problems({ "solid/package.json": "{}\n" })).toEqual(["Stale: run node scripts/solid-package.ts (pnpm registry:build runs it)."])
+    // A view that reaches for a package the repo doesn't depend on.
+    expect(problems({ "solid/package.json": "{}\n", "solid/src/button.tsx": `import { marked } from "marked"` })).toEqual([
+      "solid/package.json: solid/src/button.tsx imports marked, which isn't in package.json's dependencies",
+    ])
+    // No package yet: nothing to check.
+    expect(problems({})).toEqual([])
   })
 
   test("every rule says why it exists", () => {

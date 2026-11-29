@@ -3296,3 +3296,19 @@ vercel-labs/ui#905 (2026-11-19).
   named `labels`, breaks the whole snapshot. A 20-line Vitest repro on `definePrimitive`,
   `createParts` and `createAgent` (`research/upstream/labels-option-repro.test.ts`). No
   earlier issue matched. UISet already renamed its patch bay's option to `names`.
+- 2026-11-29 — **Solid, phase 5, step 1: `solid/package.json`, generated.**
+  `scripts/solid-package.ts` writes the whole file from the repo: an entry per Solid view
+  with a React one (types, the `solid` source condition, a compiled `import`), the version
+  from `@uiset/web`, and the packages found by following every relative import from the
+  views through the shared registry files (template strings and comments blanked, type-only
+  imports skipped: the IDE sample's code once read as an import). It found what the plan
+  expected and nothing more: peers `@ui-sdk/solid` and `@ui-sdk/core` exact, `solid-js` and
+  `@solidjs/web` ^2.0.0, shiki optional; six dependencies; no React. `private: true` until
+  the release. `pnpm registry:build` runs it; lint `content/solid-package` (31 rules)
+  refuses a stale file; three mutations of the generator are caught. Then restarting the
+  Solid dev server broke every page ("React is not defined"): `solid/` is the demo's Vite
+  root, and Solid's plugin reads that root's dependencies and devDependencies, not peers,
+  to find packages it must compile, so `@ui-sdk/solid` was pre-bundled as React JSX. The
+  tests run from the repo root and didn't see it. The peers are listed again as dev
+  dependencies at the repo's versions; from a cold cache the Agent Console page fails
+  without them and passes with them.

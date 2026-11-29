@@ -1,4 +1,5 @@
 import { lineOf, type Problem, type RepoRule } from "../core.ts"
+import { solidPackageText } from "../../solid-package.ts"
 
 const LIST = "solid/to-port.json"
 const id = "content/solid-parity"
@@ -37,5 +38,25 @@ export const solidParity: RepoRule = {
     if (release && release[2] !== "unreleased" && waiting.length && ctx.read("solid/package.json") !== undefined)
       problems.push({ path: LIST, line: 1, rule: id, message: `${release[1]} is dated, and ${waiting.length} React view${waiting.length === 1 ? " isn't" : "s aren't"} in Solid yet (${waiting.slice(0, 5).join(", ")}${waiting.length > 5 ? ", …" : ""}). Solid ships complete: port them, or ask the owner.` })
     return problems
+  },
+}
+
+const PACKAGE = "solid/package.json"
+// What the package is made from: a change to one of these can change it.
+const feedsPackage = (path: string) => /^(solid\/src\/|registry\/uiset\/ui\/)/.test(path) || ["package.json", "web/package.json", PACKAGE].includes(path)
+
+export const solidPackage: RepoRule = {
+  id: "content/solid-package",
+  why: "2026-11-29: phase 5 began, the @uiset/solid package. Its entries, its version and the packages it needs come from the repo (scripts/solid-package.ts), not by hand: a new Solid view, an import of another package or a move of UI SDK's pin changes them, and a stale package.json would publish without them.",
+  checkRepo(ctx) {
+    const current = ctx.read(PACKAGE)
+    if (current === undefined || !ctx.paths.some(feedsPackage)) return []
+    let wanted: string
+    try {
+      wanted = solidPackageText(ctx.read, ctx.all ?? ctx.paths)
+    } catch (error) {
+      return [{ path: PACKAGE, line: 1, rule: "content/solid-package", message: (error as Error).message }]
+    }
+    return current === wanted ? [] : [{ path: PACKAGE, line: 1, rule: "content/solid-package", message: "Stale: run node scripts/solid-package.ts (pnpm registry:build runs it)." }]
   },
 }

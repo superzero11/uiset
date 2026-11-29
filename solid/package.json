@@ -1,0 +1,712 @@
+{
+  "name": "@uiset/solid",
+  "version": "0.7.1",
+  "private": true,
+  "description": "UISet's skins, components, kits and templates for Solid 2, written in Solid on UI SDK's @ui-sdk/solid.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://uiset.dev/docs/solid",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/superzero11/uiset.git",
+    "directory": "solid"
+  },
+  "bugs": "https://github.com/superzero11/uiset/issues",
+  "keywords": [
+    "ui-sdk",
+    "solid",
+    "solidjs",
+    "design-system",
+    "themes",
+    "data-grid",
+    "chat",
+    "rich-text",
+    "accessibility",
+    "ai-agents"
+  ],
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./dist/source/solid/src/uiset.jsx",
+    "./dist/uiset.js"
+  ],
+  "types": "./dist/source/solid/src/uiset.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/source/solid/src/uiset.d.ts",
+      "solid": "./dist/source/solid/src/uiset.jsx",
+      "import": "./dist/uiset.js"
+    },
+    "./accordion": {
+      "types": "./dist/source/solid/src/accordion.d.ts",
+      "solid": "./dist/source/solid/src/accordion.jsx",
+      "import": "./dist/accordion.js"
+    },
+    "./address": {
+      "types": "./dist/source/solid/src/address.d.ts",
+      "solid": "./dist/source/solid/src/address.jsx",
+      "import": "./dist/address.js"
+    },
+    "./agent-console": {
+      "types": "./dist/source/solid/src/agent-console.d.ts",
+      "solid": "./dist/source/solid/src/agent-console.jsx",
+      "import": "./dist/agent-console.js"
+    },
+    "./alert": {
+      "types": "./dist/source/solid/src/alert.d.ts",
+      "solid": "./dist/source/solid/src/alert.jsx",
+      "import": "./dist/alert.js"
+    },
+    "./alert-dialog": {
+      "types": "./dist/source/solid/src/alert-dialog.d.ts",
+      "solid": "./dist/source/solid/src/alert-dialog.jsx",
+      "import": "./dist/alert-dialog.js"
+    },
+    "./app-shell": {
+      "types": "./dist/source/solid/src/app-shell.d.ts",
+      "solid": "./dist/source/solid/src/app-shell.jsx",
+      "import": "./dist/app-shell.js"
+    },
+    "./autocomplete": {
+      "types": "./dist/source/solid/src/autocomplete.d.ts",
+      "solid": "./dist/source/solid/src/autocomplete.jsx",
+      "import": "./dist/autocomplete.js"
+    },
+    "./avatar": {
+      "types": "./dist/source/solid/src/avatar.d.ts",
+      "solid": "./dist/source/solid/src/avatar.jsx",
+      "import": "./dist/avatar.js"
+    },
+    "./avatar-group": {
+      "types": "./dist/source/solid/src/avatar-group.d.ts",
+      "solid": "./dist/source/solid/src/avatar-group.jsx",
+      "import": "./dist/avatar-group.js"
+    },
+    "./badge": {
+      "types": "./dist/source/solid/src/badge.d.ts",
+      "solid": "./dist/source/solid/src/badge.jsx",
+      "import": "./dist/badge.js"
+    },
+    "./bar-chart": {
+      "types": "./dist/source/solid/src/bar-chart.d.ts",
+      "solid": "./dist/source/solid/src/bar-chart.jsx",
+      "import": "./dist/bar-chart.js"
+    },
+    "./board": {
+      "types": "./dist/source/solid/src/board.d.ts",
+      "solid": "./dist/source/solid/src/board.jsx",
+      "import": "./dist/board.js"
+    },
+    "./breadcrumbs": {
+      "types": "./dist/source/solid/src/breadcrumbs.d.ts",
+      "solid": "./dist/source/solid/src/breadcrumbs.jsx",
+      "import": "./dist/breadcrumbs.js"
+    },
+    "./button": {
+      "types": "./dist/source/solid/src/button.d.ts",
+      "solid": "./dist/source/solid/src/button.jsx",
+      "import": "./dist/button.js"
+    },
+    "./calendar": {
+      "types": "./dist/source/solid/src/calendar.d.ts",
+      "solid": "./dist/source/solid/src/calendar.jsx",
+      "import": "./dist/calendar.js"
+    },
+    "./canvas": {
+      "types": "./dist/source/solid/src/canvas.d.ts",
+      "solid": "./dist/source/solid/src/canvas.jsx",
+      "import": "./dist/canvas.js"
+    },
+    "./card": {
+      "types": "./dist/source/solid/src/card.d.ts",
+      "solid": "./dist/source/solid/src/card.jsx",
+      "import": "./dist/card.js"
+    },
+    "./carousel": {
+      "types": "./dist/source/solid/src/carousel.d.ts",
+      "solid": "./dist/source/solid/src/carousel.jsx",
+      "import": "./dist/carousel.js"
+    },
+    "./chart": {
+      "types": "./dist/source/solid/src/chart.d.ts",
+      "solid": "./dist/source/solid/src/chart.jsx",
+      "import": "./dist/chart.js"
+    },
+    "./chat": {
+      "types": "./dist/source/solid/src/chat.d.ts",
+      "solid": "./dist/source/solid/src/chat.jsx",
+      "import": "./dist/chat.js"
+    },
+    "./chat-composer": {
+      "types": "./dist/source/solid/src/chat-composer.d.ts",
+      "solid": "./dist/source/solid/src/chat-composer.jsx",
+      "import": "./dist/chat-composer.js"
+    },
+    "./chat-message-parts": {
+      "types": "./dist/source/solid/src/chat-message-parts.d.ts",
+      "solid": "./dist/source/solid/src/chat-message-parts.jsx",
+      "import": "./dist/chat-message-parts.js"
+    },
+    "./chat-parts": {
+      "types": "./dist/source/solid/src/chat-parts.d.ts",
+      "solid": "./dist/source/solid/src/chat-parts.jsx",
+      "import": "./dist/chat-parts.js"
+    },
+    "./chat-response": {
+      "types": "./dist/source/solid/src/chat-response.d.ts",
+      "solid": "./dist/source/solid/src/chat-response.jsx",
+      "import": "./dist/chat-response.js"
+    },
+    "./chat-sidebar": {
+      "types": "./dist/source/solid/src/chat-sidebar.d.ts",
+      "solid": "./dist/source/solid/src/chat-sidebar.jsx",
+      "import": "./dist/chat-sidebar.js"
+    },
+    "./checkbox": {
+      "types": "./dist/source/solid/src/checkbox.d.ts",
+      "solid": "./dist/source/solid/src/checkbox.jsx",
+      "import": "./dist/checkbox.js"
+    },
+    "./code-block": {
+      "types": "./dist/source/solid/src/code-block.d.ts",
+      "solid": "./dist/source/solid/src/code-block.jsx",
+      "import": "./dist/code-block.js"
+    },
+    "./collapsible": {
+      "types": "./dist/source/solid/src/collapsible.d.ts",
+      "solid": "./dist/source/solid/src/collapsible.jsx",
+      "import": "./dist/collapsible.js"
+    },
+    "./color-picker": {
+      "types": "./dist/source/solid/src/color-picker.d.ts",
+      "solid": "./dist/source/solid/src/color-picker.jsx",
+      "import": "./dist/color-picker.js"
+    },
+    "./combobox": {
+      "types": "./dist/source/solid/src/combobox.d.ts",
+      "solid": "./dist/source/solid/src/combobox.jsx",
+      "import": "./dist/combobox.js"
+    },
+    "./command": {
+      "types": "./dist/source/solid/src/command.d.ts",
+      "solid": "./dist/source/solid/src/command.jsx",
+      "import": "./dist/command.js"
+    },
+    "./copy-button": {
+      "types": "./dist/source/solid/src/copy-button.d.ts",
+      "solid": "./dist/source/solid/src/copy-button.jsx",
+      "import": "./dist/copy-button.js"
+    },
+    "./crossfade": {
+      "types": "./dist/source/solid/src/crossfade.d.ts",
+      "solid": "./dist/source/solid/src/crossfade.jsx",
+      "import": "./dist/crossfade.js"
+    },
+    "./data-grid": {
+      "types": "./dist/source/solid/src/data-grid.d.ts",
+      "solid": "./dist/source/solid/src/data-grid.jsx",
+      "import": "./dist/data-grid.js"
+    },
+    "./date-input": {
+      "types": "./dist/source/solid/src/date-input.d.ts",
+      "solid": "./dist/source/solid/src/date-input.jsx",
+      "import": "./dist/date-input.js"
+    },
+    "./date-picker": {
+      "types": "./dist/source/solid/src/date-picker.d.ts",
+      "solid": "./dist/source/solid/src/date-picker.jsx",
+      "import": "./dist/date-picker.js"
+    },
+    "./description-list": {
+      "types": "./dist/source/solid/src/description-list.d.ts",
+      "solid": "./dist/source/solid/src/description-list.jsx",
+      "import": "./dist/description-list.js"
+    },
+    "./dialog": {
+      "types": "./dist/source/solid/src/dialog.d.ts",
+      "solid": "./dist/source/solid/src/dialog.jsx",
+      "import": "./dist/dialog.js"
+    },
+    "./drawer": {
+      "types": "./dist/source/solid/src/drawer.d.ts",
+      "solid": "./dist/source/solid/src/drawer.jsx",
+      "import": "./dist/drawer.js"
+    },
+    "./empty-state": {
+      "types": "./dist/source/solid/src/empty-state.d.ts",
+      "solid": "./dist/source/solid/src/empty-state.jsx",
+      "import": "./dist/empty-state.js"
+    },
+    "./fader": {
+      "types": "./dist/source/solid/src/fader.d.ts",
+      "solid": "./dist/source/solid/src/fader.jsx",
+      "import": "./dist/fader.js"
+    },
+    "./field": {
+      "types": "./dist/source/solid/src/field.d.ts",
+      "solid": "./dist/source/solid/src/field.jsx",
+      "import": "./dist/field.js"
+    },
+    "./file-input": {
+      "types": "./dist/source/solid/src/file-input.d.ts",
+      "solid": "./dist/source/solid/src/file-input.jsx",
+      "import": "./dist/file-input.js"
+    },
+    "./heatmap": {
+      "types": "./dist/source/solid/src/heatmap.d.ts",
+      "solid": "./dist/source/solid/src/heatmap.jsx",
+      "import": "./dist/heatmap.js"
+    },
+    "./hover-card": {
+      "types": "./dist/source/solid/src/hover-card.d.ts",
+      "solid": "./dist/source/solid/src/hover-card.jsx",
+      "import": "./dist/hover-card.js"
+    },
+    "./ide": {
+      "types": "./dist/source/solid/src/ide.d.ts",
+      "solid": "./dist/source/solid/src/ide.jsx",
+      "import": "./dist/ide.js"
+    },
+    "./image-cropper": {
+      "types": "./dist/source/solid/src/image-cropper.d.ts",
+      "solid": "./dist/source/solid/src/image-cropper.jsx",
+      "import": "./dist/image-cropper.js"
+    },
+    "./inline-edit": {
+      "types": "./dist/source/solid/src/inline-edit.d.ts",
+      "solid": "./dist/source/solid/src/inline-edit.jsx",
+      "import": "./dist/inline-edit.js"
+    },
+    "./input": {
+      "types": "./dist/source/solid/src/input.d.ts",
+      "solid": "./dist/source/solid/src/input.jsx",
+      "import": "./dist/input.js"
+    },
+    "./input-mask": {
+      "types": "./dist/source/solid/src/input-mask.d.ts",
+      "solid": "./dist/source/solid/src/input-mask.jsx",
+      "import": "./dist/input-mask.js"
+    },
+    "./item-list": {
+      "types": "./dist/source/solid/src/item-list.d.ts",
+      "solid": "./dist/source/solid/src/item-list.jsx",
+      "import": "./dist/item-list.js"
+    },
+    "./kbd": {
+      "types": "./dist/source/solid/src/kbd.d.ts",
+      "solid": "./dist/source/solid/src/kbd.jsx",
+      "import": "./dist/kbd.js"
+    },
+    "./knob": {
+      "types": "./dist/source/solid/src/knob.d.ts",
+      "solid": "./dist/source/solid/src/knob.jsx",
+      "import": "./dist/knob.js"
+    },
+    "./label": {
+      "types": "./dist/source/solid/src/label.d.ts",
+      "solid": "./dist/source/solid/src/label.jsx",
+      "import": "./dist/label.js"
+    },
+    "./level-meter": {
+      "types": "./dist/source/solid/src/level-meter.d.ts",
+      "solid": "./dist/source/solid/src/level-meter.jsx",
+      "import": "./dist/level-meter.js"
+    },
+    "./line-chart": {
+      "types": "./dist/source/solid/src/line-chart.d.ts",
+      "solid": "./dist/source/solid/src/line-chart.jsx",
+      "import": "./dist/line-chart.js"
+    },
+    "./listbox": {
+      "types": "./dist/source/solid/src/listbox.d.ts",
+      "solid": "./dist/source/solid/src/listbox.jsx",
+      "import": "./dist/listbox.js"
+    },
+    "./menu": {
+      "types": "./dist/source/solid/src/menu.d.ts",
+      "solid": "./dist/source/solid/src/menu.jsx",
+      "import": "./dist/menu.js"
+    },
+    "./menubar": {
+      "types": "./dist/source/solid/src/menubar.d.ts",
+      "solid": "./dist/source/solid/src/menubar.jsx",
+      "import": "./dist/menubar.js"
+    },
+    "./meter": {
+      "types": "./dist/source/solid/src/meter.d.ts",
+      "solid": "./dist/source/solid/src/meter.jsx",
+      "import": "./dist/meter.js"
+    },
+    "./mobile": {
+      "types": "./dist/source/solid/src/mobile.d.ts",
+      "solid": "./dist/source/solid/src/mobile.jsx",
+      "import": "./dist/mobile.js"
+    },
+    "./navigation-menu": {
+      "types": "./dist/source/solid/src/navigation-menu.d.ts",
+      "solid": "./dist/source/solid/src/navigation-menu.jsx",
+      "import": "./dist/navigation-menu.js"
+    },
+    "./number-input": {
+      "types": "./dist/source/solid/src/number-input.d.ts",
+      "solid": "./dist/source/solid/src/number-input.jsx",
+      "import": "./dist/number-input.js"
+    },
+    "./number-ticker": {
+      "types": "./dist/source/solid/src/number-ticker.d.ts",
+      "solid": "./dist/source/solid/src/number-ticker.jsx",
+      "import": "./dist/number-ticker.js"
+    },
+    "./otp-input": {
+      "types": "./dist/source/solid/src/otp-input.d.ts",
+      "solid": "./dist/source/solid/src/otp-input.jsx",
+      "import": "./dist/otp-input.js"
+    },
+    "./page-header": {
+      "types": "./dist/source/solid/src/page-header.d.ts",
+      "solid": "./dist/source/solid/src/page-header.jsx",
+      "import": "./dist/page-header.js"
+    },
+    "./pagination": {
+      "types": "./dist/source/solid/src/pagination.d.ts",
+      "solid": "./dist/source/solid/src/pagination.jsx",
+      "import": "./dist/pagination.js"
+    },
+    "./password-input": {
+      "types": "./dist/source/solid/src/password-input.d.ts",
+      "solid": "./dist/source/solid/src/password-input.jsx",
+      "import": "./dist/password-input.js"
+    },
+    "./patch-bay": {
+      "types": "./dist/source/solid/src/patch-bay.d.ts",
+      "solid": "./dist/source/solid/src/patch-bay.jsx",
+      "import": "./dist/patch-bay.js"
+    },
+    "./payments": {
+      "types": "./dist/source/solid/src/payments.d.ts",
+      "solid": "./dist/source/solid/src/payments.jsx",
+      "import": "./dist/payments.js"
+    },
+    "./phone-input": {
+      "types": "./dist/source/solid/src/phone-input.d.ts",
+      "solid": "./dist/source/solid/src/phone-input.jsx",
+      "import": "./dist/phone-input.js"
+    },
+    "./popover": {
+      "types": "./dist/source/solid/src/popover.d.ts",
+      "solid": "./dist/source/solid/src/popover.jsx",
+      "import": "./dist/popover.js"
+    },
+    "./preferences": {
+      "types": "./dist/source/solid/src/preferences.d.ts",
+      "solid": "./dist/source/solid/src/preferences.jsx",
+      "import": "./dist/preferences.js"
+    },
+    "./progress": {
+      "types": "./dist/source/solid/src/progress.d.ts",
+      "solid": "./dist/source/solid/src/progress.jsx",
+      "import": "./dist/progress.js"
+    },
+    "./radio": {
+      "types": "./dist/source/solid/src/radio.d.ts",
+      "solid": "./dist/source/solid/src/radio.jsx",
+      "import": "./dist/radio.js"
+    },
+    "./rating": {
+      "types": "./dist/source/solid/src/rating.d.ts",
+      "solid": "./dist/source/solid/src/rating.jsx",
+      "import": "./dist/rating.js"
+    },
+    "./resizable": {
+      "types": "./dist/source/solid/src/resizable.d.ts",
+      "solid": "./dist/source/solid/src/resizable.jsx",
+      "import": "./dist/resizable.js"
+    },
+    "./rich-text": {
+      "types": "./dist/source/solid/src/rich-text.d.ts",
+      "solid": "./dist/source/solid/src/rich-text.jsx",
+      "import": "./dist/rich-text.js"
+    },
+    "./scatter-chart": {
+      "types": "./dist/source/solid/src/scatter-chart.d.ts",
+      "solid": "./dist/source/solid/src/scatter-chart.jsx",
+      "import": "./dist/scatter-chart.js"
+    },
+    "./scheduler": {
+      "types": "./dist/source/solid/src/scheduler.d.ts",
+      "solid": "./dist/source/solid/src/scheduler.jsx",
+      "import": "./dist/scheduler.js"
+    },
+    "./schema-form": {
+      "types": "./dist/source/solid/src/schema-form.d.ts",
+      "solid": "./dist/source/solid/src/schema-form.jsx",
+      "import": "./dist/schema-form.js"
+    },
+    "./scroll-area": {
+      "types": "./dist/source/solid/src/scroll-area.d.ts",
+      "solid": "./dist/source/solid/src/scroll-area.jsx",
+      "import": "./dist/scroll-area.js"
+    },
+    "./search-field": {
+      "types": "./dist/source/solid/src/search-field.d.ts",
+      "solid": "./dist/source/solid/src/search-field.jsx",
+      "import": "./dist/search-field.js"
+    },
+    "./segmented-bar": {
+      "types": "./dist/source/solid/src/segmented-bar.d.ts",
+      "solid": "./dist/source/solid/src/segmented-bar.jsx",
+      "import": "./dist/segmented-bar.js"
+    },
+    "./segmented-control": {
+      "types": "./dist/source/solid/src/segmented-control.d.ts",
+      "solid": "./dist/source/solid/src/segmented-control.jsx",
+      "import": "./dist/segmented-control.js"
+    },
+    "./select": {
+      "types": "./dist/source/solid/src/select.d.ts",
+      "solid": "./dist/source/solid/src/select.jsx",
+      "import": "./dist/select.js"
+    },
+    "./separator": {
+      "types": "./dist/source/solid/src/separator.d.ts",
+      "solid": "./dist/source/solid/src/separator.jsx",
+      "import": "./dist/separator.js"
+    },
+    "./skeleton": {
+      "types": "./dist/source/solid/src/skeleton.d.ts",
+      "solid": "./dist/source/solid/src/skeleton.jsx",
+      "import": "./dist/skeleton.js"
+    },
+    "./slider": {
+      "types": "./dist/source/solid/src/slider.d.ts",
+      "solid": "./dist/source/solid/src/slider.jsx",
+      "import": "./dist/slider.js"
+    },
+    "./sortable-list": {
+      "types": "./dist/source/solid/src/sortable-list.d.ts",
+      "solid": "./dist/source/solid/src/sortable-list.jsx",
+      "import": "./dist/sortable-list.js"
+    },
+    "./sortable-tree": {
+      "types": "./dist/source/solid/src/sortable-tree.d.ts",
+      "solid": "./dist/source/solid/src/sortable-tree.jsx",
+      "import": "./dist/sortable-tree.js"
+    },
+    "./sparkline": {
+      "types": "./dist/source/solid/src/sparkline.d.ts",
+      "solid": "./dist/source/solid/src/sparkline.jsx",
+      "import": "./dist/sparkline.js"
+    },
+    "./spinner": {
+      "types": "./dist/source/solid/src/spinner.d.ts",
+      "solid": "./dist/source/solid/src/spinner.jsx",
+      "import": "./dist/spinner.js"
+    },
+    "./stat": {
+      "types": "./dist/source/solid/src/stat.d.ts",
+      "solid": "./dist/source/solid/src/stat.jsx",
+      "import": "./dist/stat.js"
+    },
+    "./step-sequencer": {
+      "types": "./dist/source/solid/src/step-sequencer.d.ts",
+      "solid": "./dist/source/solid/src/step-sequencer.jsx",
+      "import": "./dist/step-sequencer.js"
+    },
+    "./stepper": {
+      "types": "./dist/source/solid/src/stepper.d.ts",
+      "solid": "./dist/source/solid/src/stepper.jsx",
+      "import": "./dist/stepper.js"
+    },
+    "./switch": {
+      "types": "./dist/source/solid/src/switch.d.ts",
+      "solid": "./dist/source/solid/src/switch.jsx",
+      "import": "./dist/switch.js"
+    },
+    "./table": {
+      "types": "./dist/source/solid/src/table.d.ts",
+      "solid": "./dist/source/solid/src/table.jsx",
+      "import": "./dist/table.js"
+    },
+    "./tabs": {
+      "types": "./dist/source/solid/src/tabs.d.ts",
+      "solid": "./dist/source/solid/src/tabs.jsx",
+      "import": "./dist/tabs.js"
+    },
+    "./tag-input": {
+      "types": "./dist/source/solid/src/tag-input.d.ts",
+      "solid": "./dist/source/solid/src/tag-input.jsx",
+      "import": "./dist/tag-input.js"
+    },
+    "./templates/admin": {
+      "types": "./dist/source/solid/src/templates/admin.d.ts",
+      "solid": "./dist/source/solid/src/templates/admin.jsx",
+      "import": "./dist/templates/admin.js"
+    },
+    "./templates/auth": {
+      "types": "./dist/source/solid/src/templates/auth.d.ts",
+      "solid": "./dist/source/solid/src/templates/auth.jsx",
+      "import": "./dist/templates/auth.js"
+    },
+    "./templates/calendar-app": {
+      "types": "./dist/source/solid/src/templates/calendar-app.d.ts",
+      "solid": "./dist/source/solid/src/templates/calendar-app.jsx",
+      "import": "./dist/templates/calendar-app.js"
+    },
+    "./templates/chat-app": {
+      "types": "./dist/source/solid/src/templates/chat-app.d.ts",
+      "solid": "./dist/source/solid/src/templates/chat-app.jsx",
+      "import": "./dist/templates/chat-app.js"
+    },
+    "./templates/checkout": {
+      "types": "./dist/source/solid/src/templates/checkout.d.ts",
+      "solid": "./dist/source/solid/src/templates/checkout.jsx",
+      "import": "./dist/templates/checkout.js"
+    },
+    "./templates/dashboard": {
+      "types": "./dist/source/solid/src/templates/dashboard.d.ts",
+      "solid": "./dist/source/solid/src/templates/dashboard.jsx",
+      "import": "./dist/templates/dashboard.js"
+    },
+    "./templates/ide-app": {
+      "types": "./dist/source/solid/src/templates/ide-app.d.ts",
+      "solid": "./dist/source/solid/src/templates/ide-app.jsx",
+      "import": "./dist/templates/ide-app.js"
+    },
+    "./templates/inbox": {
+      "types": "./dist/source/solid/src/templates/inbox.d.ts",
+      "solid": "./dist/source/solid/src/templates/inbox.jsx",
+      "import": "./dist/templates/inbox.js"
+    },
+    "./templates/invoice": {
+      "types": "./dist/source/solid/src/templates/invoice.d.ts",
+      "solid": "./dist/source/solid/src/templates/invoice.jsx",
+      "import": "./dist/templates/invoice.js"
+    },
+    "./templates/pricing": {
+      "types": "./dist/source/solid/src/templates/pricing.d.ts",
+      "solid": "./dist/source/solid/src/templates/pricing.jsx",
+      "import": "./dist/templates/pricing.js"
+    },
+    "./templates/project-board": {
+      "types": "./dist/source/solid/src/templates/project-board.d.ts",
+      "solid": "./dist/source/solid/src/templates/project-board.jsx",
+      "import": "./dist/templates/project-board.js"
+    },
+    "./templates/settings": {
+      "types": "./dist/source/solid/src/templates/settings.d.ts",
+      "solid": "./dist/source/solid/src/templates/settings.jsx",
+      "import": "./dist/templates/settings.js"
+    },
+    "./terminal": {
+      "types": "./dist/source/solid/src/terminal.d.ts",
+      "solid": "./dist/source/solid/src/terminal.jsx",
+      "import": "./dist/terminal.js"
+    },
+    "./text-reveal": {
+      "types": "./dist/source/solid/src/text-reveal.d.ts",
+      "solid": "./dist/source/solid/src/text-reveal.jsx",
+      "import": "./dist/text-reveal.js"
+    },
+    "./textarea": {
+      "types": "./dist/source/solid/src/textarea.d.ts",
+      "solid": "./dist/source/solid/src/textarea.jsx",
+      "import": "./dist/textarea.js"
+    },
+    "./thinking": {
+      "types": "./dist/source/solid/src/thinking.d.ts",
+      "solid": "./dist/source/solid/src/thinking.jsx",
+      "import": "./dist/thinking.js"
+    },
+    "./time-input": {
+      "types": "./dist/source/solid/src/time-input.d.ts",
+      "solid": "./dist/source/solid/src/time-input.jsx",
+      "import": "./dist/time-input.js"
+    },
+    "./timeline": {
+      "types": "./dist/source/solid/src/timeline.d.ts",
+      "solid": "./dist/source/solid/src/timeline.jsx",
+      "import": "./dist/timeline.js"
+    },
+    "./toast": {
+      "types": "./dist/source/solid/src/toast.d.ts",
+      "solid": "./dist/source/solid/src/toast.jsx",
+      "import": "./dist/toast.js"
+    },
+    "./toggle": {
+      "types": "./dist/source/solid/src/toggle.d.ts",
+      "solid": "./dist/source/solid/src/toggle.jsx",
+      "import": "./dist/toggle.js"
+    },
+    "./token-input": {
+      "types": "./dist/source/solid/src/token-input.d.ts",
+      "solid": "./dist/source/solid/src/token-input.jsx",
+      "import": "./dist/token-input.js"
+    },
+    "./toolbar": {
+      "types": "./dist/source/solid/src/toolbar.d.ts",
+      "solid": "./dist/source/solid/src/toolbar.jsx",
+      "import": "./dist/toolbar.js"
+    },
+    "./tooltip": {
+      "types": "./dist/source/solid/src/tooltip.d.ts",
+      "solid": "./dist/source/solid/src/tooltip.jsx",
+      "import": "./dist/tooltip.js"
+    },
+    "./tree": {
+      "types": "./dist/source/solid/src/tree.d.ts",
+      "solid": "./dist/source/solid/src/tree.jsx",
+      "import": "./dist/tree.js"
+    },
+    "./trigger-menu": {
+      "types": "./dist/source/solid/src/trigger-menu.d.ts",
+      "solid": "./dist/source/solid/src/trigger-menu.jsx",
+      "import": "./dist/trigger-menu.js"
+    },
+    "./uiset": {
+      "types": "./dist/source/solid/src/uiset.d.ts",
+      "solid": "./dist/source/solid/src/uiset.jsx",
+      "import": "./dist/uiset.js"
+    },
+    "./upload": {
+      "types": "./dist/source/solid/src/upload.d.ts",
+      "solid": "./dist/source/solid/src/upload.jsx",
+      "import": "./dist/upload.js"
+    },
+    "./waterfall": {
+      "types": "./dist/source/solid/src/waterfall.d.ts",
+      "solid": "./dist/source/solid/src/waterfall.jsx",
+      "import": "./dist/waterfall.js"
+    },
+    "./uiset.css": "./dist/uiset.css",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/solid": "0.1.0-beta.20",
+    "shiki": "^4.6.0",
+    "solid-js": "^2.0.0"
+  },
+  "peerDependenciesMeta": {
+    "shiki": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "libphonenumber-js": "1.13.17",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "remend": "1.4.0",
+    "unified": "11.0.5"
+  },
+  "devDependencies": {
+    "@solidjs/web": "2.0.3",
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/solid": "0.1.0-beta.20",
+    "shiki": "4.6.0",
+    "solid-js": "2.0.3"
+  }
+}
