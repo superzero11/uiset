@@ -243,7 +243,19 @@ in one release with `@uiset/web`.
    0.8 MB); `@uiset/web` is 386 kB. Smaller declarations can come later. `pnpm check`
    runs it after the web build.
 3. Both install tests, and fixes to what they find (expect some: a package compiled by the
-   app is new ground for UI SDK's Solid parts).
+   app is new ground for UI SDK's Solid parts). **Done (2026-11-29):**
+   `scripts/install-test-solid.sh` packs the package and installs it from the tarball, with
+   its peers from npm, into a fresh start-mode app (`solid({ start: { nodeServer: true },
+   ssr: true })`, UI SDK's `optimizeDeps`) and into a page esbuild bundles from the compiled
+   build; `scripts/install-test-solid-check.mjs` checks both in Chrome. 13 checks, all pass
+   on Solid 2.0.4 (newer than the repo's 2.0.3): the server's HTML, hydration with a quiet
+   console, the styles, a switch, a select, a button, the data grid's keys, the checkout's
+   quantity, axe; and on the esbuild page rendering, `uiset.css` and a switch. Nothing in
+   the package needed fixing; the earlier steps had caught it (the Select's hydration, the
+   skins' `@import`, the `@` alias). Mutation: without the `solid` condition the app's server
+   takes the compiled build and stops ("Client-only API called on the server side"), and
+   the test says so. About 30 seconds; it installs from npm, so it runs at a release, not in
+   `pnpm check`.
 4. Docs, README, skills, What's new, CHANGELOG.
 5. The release, 0.8.0: full suite, both builds and install tests, the owner publishes
    `@uiset/web` and `@uiset/solid`, then the push.

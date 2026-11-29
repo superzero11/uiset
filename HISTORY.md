@@ -3324,3 +3324,14 @@ vercel-labs/ui#905 (2026-11-19).
   explicit `OrderTotals` now. Its tests: a sound package and each fault; five mutations
   (exports, leaving, dev dependencies, CSS `@import`, template strings), all caught. 131
   exports, 627 files, 932 kB packed. `prepublishOnly` builds it; `pnpm check` runs it.
+- 2026-11-29 — **Solid, phase 5, step 3: the install tests.** `scripts/install-test-solid.sh`
+  packs `@uiset/solid` and installs it from the tarball, peers from npm, into two fresh apps:
+  a Solid 2 start-mode app with server rendering (what `npm init solid@latest` makes), which
+  typechecks, builds and serves its server build; and a page esbuild bundles from the
+  compiled build. `scripts/install-test-solid-check.mjs` checks both in Chrome: 13 checks,
+  all pass, on Solid 2.0.4 from npm (the repo has 2.0.3). The first run's four failures were
+  the check's own (a lookup by "Region" also found "Country or region", axe wanting a page
+  from its own context, the favicon's 404, the quantity field found by its label); the
+  package needed nothing. Mutation: without the `solid` condition the app's server takes the
+  client-only compiled build and stops, "Client-only API called on the server side", and the
+  test fails there with the server's log. It installs from npm, so it runs at a release.
