@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { mobileTests, phone, row } from "../mobile-tests"
+import { axeInEveryLook } from "./axe-looks"
 
 // The mobile kit on Solid's page (solid/mobile.html), with React's browser tests
 // (mobile-tests.ts): the same swipes, keys, pull to refresh, wheels, sheets and tab bar.
@@ -8,6 +9,7 @@ mobileTests({
   open: (page) => page.goto("/mobile.html").then(() => undefined),
   ink: (page) => page.goto("/mobile.html?skin=ink&theme=light").then(() => undefined),
 })
+axeInEveryLook("mobile", "/mobile.html", (page) => row(page, "Margaret Hamilton"))
 
 function watch(page: Page) {
   const said: string[] = []

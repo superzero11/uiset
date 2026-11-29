@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { calendar, event, schedulerTests } from "../scheduler-tests"
+import { axeInEveryLook } from "./axe-looks"
 
 // The scheduler kit on Solid's page (solid/scheduler.html), with React's browser tests
 // (scheduler-tests.ts): the same drawing, moving, keys, dialog, month and room bookings.
@@ -8,6 +9,7 @@ schedulerTests({
   open: (page, search = "") => page.goto(`/scheduler.html${search}`).then(() => undefined),
   example: (page) => page.locator(".scheduler-stage").first(),
 })
+axeInEveryLook("scheduler", "/scheduler.html", (page) => calendar(page))
 
 function watch(page: Page) {
   const said: string[] = []

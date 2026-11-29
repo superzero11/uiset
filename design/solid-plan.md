@@ -24,9 +24,9 @@ hydration, a quiet console, every control pressed, screenshots in six looks besi
 
 **Left**, as `solid/to-port.json` lists it (lint `content/solid-parity`):
 
-- Checks: axe in all five skins on the Solid kit pages (only the root, components and chat
-  pages have it); the `@engine` tests in WebKit and Firefox; React's contrast tests for
-  canvas, scheduler and terminal, which the memory guard stopped each time.
+- Checks: the `@engine` tests in WebKit and Firefox (345 on Solid's pages). Axe runs in all
+  six looks on every Solid kit page (`tests/e2e/solid/axe-looks.ts` for the six that had
+  none), and React's contrast tests for canvas, scheduler and terminal pass (2026-11-29).
 - Phase 5: the package itself (`package.json`, entries, the `solid` condition and a build,
   exact peers), `scripts/install-test.sh` with a fresh SolidStart app, What's new, the README,
   and the push check for both packages. `docs/solid.md` gets its `npm install` command back

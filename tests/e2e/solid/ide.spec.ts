@@ -1,10 +1,12 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { editor, file, ide, ideTests, tab } from "../ide-tests"
+import { axeInEveryLook } from "./axe-looks"
 
 // The IDE kit on Solid's page (solid/ide.html), with React's browser tests (ide-tests.ts): the
 // same tree, tabs, editor, undo, palette, problems, dialogs and file drags.
 
 ideTests({ open: (page, search = "") => page.goto(`/ide.html${search}`).then(() => undefined) })
+axeInEveryLook("IDE", "/ide.html", (page) => ide(page))
 
 function watch(page: Page) {
   const said: string[] = []

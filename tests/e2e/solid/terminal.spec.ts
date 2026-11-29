@@ -1,10 +1,12 @@
 import { expect, test, type Page } from "@playwright/test"
 import { input, output, run, term, terminalTests } from "../terminal-tests"
+import { axeInEveryLook } from "./axe-looks"
 
 // The terminal kit on Solid's page (solid/terminal.html), with React's browser tests
 // (terminal-tests.ts): the same history, Tab, streaming, Ctrl+C, Ctrl+L and colors in every skin.
 
 terminalTests({ open: (page, search = "") => page.goto(`/terminal.html${search}`).then(() => undefined) })
+axeInEveryLook("terminal", "/terminal.html", (page) => output(page))
 
 function watch(page: Page) {
   const said: string[] = []

@@ -1,10 +1,12 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { board, boardTests, card } from "../board-tests"
+import { axeInEveryLook } from "./axe-looks"
 
 // The board kit on Solid's page (solid/board.html), with React's browser tests (board-tests.ts):
 // the same moves, Undo, filters, add form and card dialog.
 
 boardTests({ open: (page) => page.goto("/board.html").then(() => undefined) })
+axeInEveryLook("board", "/board.html", (page) => card(page, "Onboarding checklist"))
 
 function watch(page: Page) {
   const said: string[] = []

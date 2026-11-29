@@ -3211,3 +3211,11 @@ vercel-labs/ui#905 (2026-11-19).
   the width, so the view is set after the first render. Every kit and template is now in
   Solid; left are the checks (axe on the older Solid kit pages, WebKit and Firefox) and the
   package (phase 5).
+- 2026-11-29 — **Solid checks: axe on every kit page.** The board, canvas, IDE, mobile,
+  scheduler and terminal pages in Solid had behavior tests but no axe; each now runs axe in
+  the six looks (Base light and dark, Blueprint, Studio and Phosphor dark, Ink light), as the
+  components page does: 36 tests, all pass in Chrome. The schema form is on the components
+  page, which had it already. Mutation: the board's avatar without its name fails the scan.
+  React's four contrast tests the memory guard stopped on 2026-11-25 (scheduler event
+  edges, the canvas's selected node, the terminal's ANSI colors and its badges and dim text)
+  ran one at a time and pass. Left for Solid: the `@engine` tests in WebKit and Firefox.

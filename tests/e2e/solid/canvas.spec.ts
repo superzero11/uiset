@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 import { canvas, canvasTests, demo, node, tick } from "../canvas-tests"
+import { axeInEveryLook } from "./axe-looks"
 
 // The canvas kit on Solid's page (solid/canvas.html), with React's browser tests
 // (canvas-tests.ts): the same drags, keys, wires, zoom, minimap, toolbar and inspector.
@@ -8,6 +9,7 @@ canvasTests({
   open: (page, search = "") => page.goto(`/canvas.html${search}`).then(() => undefined),
   kit: (page) => page.goto("/canvas.html").then(() => undefined),
 })
+axeInEveryLook("canvas", "/canvas.html", (page) => node(page, /^Search docs/))
 
 function watch(page: Page) {
   const said: string[] = []
