@@ -3184,7 +3184,8 @@ far:
   agent in one step ([Address](./address.md#solid)).
 - The app shell: a sidebar that collapses to icons with Mod+B and remembers it, and a drawer
   on narrow screens ([App shell](./app-shell.md#solid)).
-- Templates, one by one: the checkout, the invoice, pricing, auth and settings so far, beside the IDE's
+- Templates, one by one: checkout, invoice, pricing, auth, settings and the dashboard so far,
+  beside the IDE's
   ([Templates](./templates.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
@@ -3395,7 +3396,7 @@ A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid]
 
 The templates in Solid 2 so far, each at `@uiset/solid/templates/<name>` with React's props
 (`class`, not `className`) and the same sample data: `ide-app` (with the [IDE](./ide.md#solid)),
-`checkout`, `invoice`, `pricing`, `auth` and `settings`. Each has its page in the Solid demo, rendered on the server too, and runs
+`checkout`, `invoice`, `pricing`, `auth`, `settings` and `dashboard`. Each has its page in the Solid demo, rendered on the server too, and runs
 React's browser tests for its template (axe in every look, a phone's width, its own flows)
 and its agent tests through the bridge. The rest come one by one. In Solid, a new password
 checks its length with `pattern` as well as `minlength`: `@ui-sdk/solid`'s password input
@@ -4088,7 +4089,7 @@ schema form's `mask` and `currency`), each in React and Web Components, with age
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
 **Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and
-all fourteen kits and six of twelve templates written, a preview in the docs; six
+all fourteen kits and seven of twelve templates written, a preview in the docs; five
 templates and the package left ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
 
 **Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent

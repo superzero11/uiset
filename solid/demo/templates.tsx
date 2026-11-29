@@ -4,6 +4,7 @@ import { CheckoutTemplate } from "../src/templates/checkout"
 import { InvoiceTemplate } from "../src/templates/invoice"
 import { PricingTemplate } from "../src/templates/pricing"
 import { SettingsTemplate } from "../src/templates/settings"
+import { DashboardTemplate } from "../src/templates/dashboard"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -37,6 +38,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Settings in Solid",
     description: "The settings template in Solid 2: profile, security, notifications, billing with usage, the team with invites and removals, and a workspace that waits for its name before it's deleted, in the app shell, as on the React template page.",
     render: () => <SettingsTemplate contentElement="div" />,
+  },
+  dashboard: {
+    title: "Dashboard in Solid",
+    description: "The dashboard template in Solid 2: a date range that scopes the figures with their trends, a line chart, a stacked bar chart, the plan mix and the recent orders, all from one list of orders, as on the React template page.",
+    render: () => <DashboardTemplate contentElement="div" />,
   },
 }
 

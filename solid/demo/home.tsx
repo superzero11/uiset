@@ -73,6 +73,9 @@ function Home() {
               <a href="./settings.html">Settings template</a>
             </li>
             <li>
+              <a href="./dashboard.html">Dashboard template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

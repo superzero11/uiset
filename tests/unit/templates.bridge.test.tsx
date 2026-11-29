@@ -52,6 +52,8 @@ const heading2 = (name: string) => screen.queryByRole("heading", { level: 2, nam
 test("dashboard: the date range rescopes the figures and the table", async () => {
   await open(<DashboardTemplate contentElement="div" />)
   const thirty = statValue(1)
+  // The sidebar counts the new orders beside Orders.
+  expect(screen.getByRole("link", { name: /^Orders/ }).textContent).toMatch(/^Orders, \d+$/)
   await bridge.run("Date range", "setValue", "7")
   expect(bridge.entry("Date range").value).toBe("7")
   expect(statValue(1)).not.toBe(thirty)

@@ -3159,3 +3159,12 @@ vercel-labs/ui#905 (2026-11-19).
   sign-out moves focus on, and an invite adds one person to the grid and the count). React's
   browser test (tabs by keyboard, a save's toast) runs on Solid's page. 15 mutations, all
   caught once the invite test counted. Its new password takes the pattern too (issue 39).
+- 2026-11-29 — **Solid, phase 4: the dashboard template**, every figure from the shared
+  summary (`dashboard-sample.ts`). React's test runs on it, plus three: figures from the orders
+  given, the empty state, and the sidebar's new-orders count (in React's test too). 10
+  mutations, all caught once the count was checked.
+  - **Solid's chart legend rebuilt its buttons on each data change** when the page built its
+    series in the prop (`plans.map(…)`, as the dashboard does): its list was keyed by object,
+    and Solid warned (`UNSTABLE_LIST_IDENTITY`) when the date range changed. Keyed by series
+    key now. jsdom doesn't reproduce it; the browser sweep of the dashboard fails without the
+    fix and passes with it.

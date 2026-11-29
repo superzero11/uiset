@@ -22,9 +22,12 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   agent fill as React's.
 - **Solid: the app shell.** `AppShell` and the sidebar's parts in Solid, on the same remembered
   sidebar as React's. Every kit is now in Solid; the templates are next.
-- **Solid: the checkout, invoice, pricing, auth and settings templates.** On the payments and
-  address kits, the app shell, the data grid and the form parts, with React's browser and
-  agent tests.
+- **Solid: the checkout, invoice, pricing, auth, settings and dashboard templates.** On the
+  payments and address kits, the app shell, the data grid, the charts and the form parts, with
+  React's browser and agent tests.
+- **Solid's chart legend** kept its buttons only while the chart's series stayed the same
+  objects; a page that builds them in the prop (`plans.map(…)`) rebuilt every button on each
+  data change, and Solid warned. The legend is keyed by series key now.
 
 ### Fixed
 

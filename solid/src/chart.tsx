@@ -93,18 +93,19 @@ function ChartLegend(props: { title: string; series: ChartFrameSeries[]; isolate
   // Agents isolate a series with the chart's own `isolate`, which these buttons repeat.
   return (
     <div class="chart-legend" role="group" aria-label={`${props.title} series`} data-agent-hidden="">
-      <For each={props.series}>
+      {/* Keyed by the series' key: the chart builds its series anew when its data changes. */}
+      <For each={props.series} keyed={(s) => s.key}>
         {(s) => (
           <button
             type="button"
             class="chart-legend-item"
-            aria-pressed={props.isolated === s.key ? "true" : "false"}
-            data-dimmed={props.isolated && props.isolated !== s.key ? "" : undefined}
-            onClick={() => props.onIsolate(props.isolated === s.key ? null : s.key)}
-            style={{ "--series": seriesColor(props.series, s.key) }}
+            aria-pressed={props.isolated === s().key ? "true" : "false"}
+            data-dimmed={props.isolated && props.isolated !== s().key ? "" : undefined}
+            onClick={() => props.onIsolate(props.isolated === s().key ? null : s().key)}
+            style={{ "--series": seriesColor(props.series, s().key) }}
           >
-            <span class="chart-swatch" data-shape={s.shape} aria-hidden="true" />
-            {s.label}
+            <span class="chart-swatch" data-shape={s().shape} aria-hidden="true" />
+            {s().label}
           </button>
         )}
       </For>

@@ -4,7 +4,6 @@
     "templates/admin",
     "templates/calendar-app",
     "templates/chat-app",
-    "templates/dashboard",
     "templates/inbox",
     "templates/project-board"
   ]

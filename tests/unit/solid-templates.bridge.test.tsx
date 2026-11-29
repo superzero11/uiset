@@ -5,6 +5,7 @@ import { afterEach, beforeAll, expect, test } from "vitest"
 import { AuthDemo } from "@/solid/demo/kits/auth-demo"
 import { SignInForm } from "@/solid/src/templates/auth"
 import { SettingsTemplate } from "@/solid/src/templates/settings"
+import { DashboardTemplate } from "@/solid/src/templates/dashboard"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
 import { Toaster } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
@@ -262,4 +263,41 @@ test("settings: the bio counts its characters, a sign-out moves focus on, and a 
   await waitFor(() => expect(screen.getByText("Invited new.person@example.com")).toBeTruthy())
   expect(count()).toBe(before + 1)
   await waitFor(() => expect(within(screen.getByRole("grid", { name: "Team members" })).getByText("new.person@example.com")).toBeTruthy())
+})
+
+const statValue = (n: number) => document.querySelectorAll(".stat")[n]?.querySelector(".stat-value")?.textContent
+
+test("dashboard: the date range rescopes the figures and the table", async () => {
+  await open(() => <DashboardTemplate contentElement="div" />)
+  const thirty = statValue(1)
+  // The sidebar counts the new orders beside Orders.
+  expect(screen.getByRole("link", { name: /^Orders/ }).textContent).toMatch(/^Orders, \d+$/)
+  expect(screen.getByText("Orders from the last 30 days, all channels.")).toBeTruthy()
+  await bridge.run("Date range", "setValue", "7")
+  await settle()
+  expect(bridge.entry("Date range").value).toBe("7")
+  expect(statValue(1)).not.toBe(thirty)
+  expect(screen.getByText("Orders from the last 7 days, all channels.")).toBeTruthy()
+  expect(bridge.entry("Recent orders").component).toBe("data-grid")
+  expect(within(screen.getByRole("listbox", { name: "Revenue" })).getAllByRole("option")).toHaveLength(7)
+})
+
+test("dashboard: every figure, chart and row comes from the orders given", async () => {
+  const sample = await import("@/registry/uiset/ui/templates/dashboard-sample")
+  const now = new Date(Date.UTC(2026, 10, 15, 18))
+  const day = (d: number) => new Date(now.getTime() - d * 86_400_000)
+  const orders = [
+    { id: "A-1", customer: "Ada", channel: "Web", plan: "Team", amount: 120, placed: day(1), refunded: false },
+    { id: "A-2", customer: "Grace", channel: "Sales", plan: "Pro", amount: 30, placed: day(2), refunded: true },
+  ] as unknown as Parameters<typeof sample.summarize>[0]
+  await open(() => <DashboardTemplate contentElement="div" orders={orders} now={now} />)
+  expect(statValue(1)).toBe("2")
+  expect(statValue(3)).toBe("50%")
+  expect(within(screen.getByRole("grid", { name: "Recent orders" })).getByText("A-1")).toBeTruthy()
+})
+
+test("dashboard: with no orders in the range it says so and how to find some", async () => {
+  await open(() => <DashboardTemplate contentElement="div" orders={[]} now={new Date(Date.UTC(2026, 10, 15, 18))} />)
+  expect(screen.getByRole("heading", { name: "No orders in the last 30 days" })).toBeTruthy()
+  expect(screen.queryByRole("grid", { name: "Recent orders" })).toBeNull()
 })
