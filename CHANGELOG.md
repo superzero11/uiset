@@ -52,6 +52,18 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   do its `more` entry: it isn't a control. `agent-check` scored pages with closed tabs or
   sections below 100 on beta.20 without it.
 
+### Fixed
+
+- **A word too long for its line wraps inside its box.** A URL in a dialog's title ran past
+  the dialog, an alert clipped it, and a checkbox's label ran past its field (as reported for
+  shadcn/ui in [shadcn-ui/ui#12860](https://github.com/shadcn-ui/ui/issues/12860)). The
+  `UISet` root breaks such a word only when it can't fit, labels may break anywhere, and an
+  alert's text may shrink to its column. Every skin, React, Solid and Web Components.
+- **Tab, segmented-control and navigation-menu indicators wait until they're placed.** On a
+  page rendered on the server, before its script ran, an indicator had no position yet and
+  sat in its list's corner; it's hidden until UI SDK sets `data-visible`, as UI SDK's docs
+  ask.
+
 ## 0.7.1 (2026-11-29)
 
 On UI SDK `0.1.0-beta.16`.

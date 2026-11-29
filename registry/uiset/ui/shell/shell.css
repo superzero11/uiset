@@ -714,6 +714,13 @@
   .alert-body {
     display: grid;
     gap: 0.25rem;
+    min-inline-size: 0;
+
+    /* A grid item is never narrower than its longest word: a URL in the title ran past the
+       alert, which clipped it. Allowed to shrink, it wraps (the root's overflow-wrap). */
+    & > * {
+      min-inline-size: 0;
+    }
   }
 
   .alert-title {

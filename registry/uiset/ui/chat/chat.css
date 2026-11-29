@@ -1017,6 +1017,8 @@
     [data-slot="popover-title"] {
       margin: 0;
       font-size: 1rem;
+      /* A long title wraps rather than pushing the close button out of the popover. */
+      min-inline-size: 0;
     }
 
     [data-slot="popover-close"] {

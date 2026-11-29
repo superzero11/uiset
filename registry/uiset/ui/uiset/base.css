@@ -6,6 +6,15 @@
   background-color: var(--ui-background);
   accent-color: var(--ui-primary);
   -webkit-font-smoothing: antialiased;
+  /* A word too long for its line, like a URL in a dialog's title, breaks instead of running out
+     of its box. Only then: it doesn't change how wide anything measures. */
+  overflow-wrap: break-word;
+}
+
+/* A label is often a row (a checkbox, then its words) whose words can't shrink below their
+   longest one: a URL in it ran past the field. A label may break anywhere to fit. */
+[data-uiset] :is(label, [data-slot="label"], [data-slot="field-label"]) {
+  overflow-wrap: anywhere;
 }
 
 /* The default ring, kept at low specificity (:where) so a part's own focus rule wins. */
@@ -818,6 +827,17 @@
   transition-property: top, left, width, height;
   transition-duration: calc(var(--uiset-move-duration) * var(--uiset-motion-speed, 1));
   transition-timing-function: var(--uiset-move-ease);
+}
+
+/* An indicator has no position until UI SDK measures it and sets data-visible: on a page
+   rendered on the server, before its script runs, it would sit in the list's corner. */
+[data-uiset]
+  :is(
+    [data-slot="segmented-control-indicator"],
+    [data-slot="tabs-indicator"],
+    [data-slot="navigation-menu-indicator"]
+  ):not([data-visible]) {
+  visibility: hidden;
 }
 
 [data-uiset] [data-slot="slider-thumb"] {

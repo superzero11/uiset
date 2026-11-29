@@ -3349,3 +3349,19 @@ vercel-labs/ui#905 (2026-11-19).
   beta.16. The control sweep of the changed pages was stopped three times by the memory
   guard (free 17% as its server started, with the dev servers and the browser pane closed);
   it runs in the release's full suite.
+- 2026-11-29 — **Three more for 0.8.0, the owner's pick (items 3, 5, 6).** (5) Long text,
+  after shadcn-ui/ui#12860: a URL in a dialog's title ran 29px past the dialog (the
+  description and label had only fit at hyphens), UISet's alert clipped a long title (a grid
+  item won't shrink below its longest word), and a checkbox's label ran 9px past its field.
+  The root now has `overflow-wrap: break-word` (breaks only a word that can't fit, so nothing
+  measures differently), labels `anywhere`, the alert's body and the chat launcher's title
+  may shrink. Checked in the browser in React and Web Components, screenshots in six looks.
+  No UISet dialog floats a close button over its title. (6) Tab, segmented-control and
+  navigation-menu indicators are hidden until UI SDK sets `data-visible` (beta.18), as UI
+  SDK's Tabs docs say: before a server-rendered page's script ran, the segmented control's
+  bordered indicator was a dot in its list's corner. (3) The Solid chat's ToggleGroup
+  workaround is still needed on beta.20: a plain controlled `value` passed the 42 unit tests
+  in jsdom but logged EFFECT_RELAY_TEAR on the first press in Chrome; restored, with its
+  comment saying so. Two browser tests are written (the indicator, the long word) but not
+  run: the memory guard stopped every browser run tonight at 17% free; they and their
+  mutation checks run in the release's suite.

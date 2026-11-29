@@ -137,9 +137,10 @@ function ChatMessageActions(props: {
     return () => watch.disconnect()
   })
   const named = (action: string) => actionName(action, props.text ?? shown())
-  // UI SDK beta.16's Solid ToggleGroup tears (EFFECT_RELAY_TEAR) when a controlled `value`
-  // changes, so the group keeps its own value and the page's `feedback` reaches it through its
-  // controller, only when the two differ.
+  // UI SDK's Solid ToggleGroup tears (EFFECT_RELAY_TEAR) when a controlled `value` changes,
+  // still on beta.20 (checked 2026-11-29 in Chrome; jsdom doesn't show it), so the group keeps
+  // its own value and the page's `feedback` reaches it through its controller, only when the
+  // two differ.
   const group = createToggleGroupController<string>()
   // A change the page made isn't reported back to it.
   let applying = false

@@ -39,3 +39,30 @@ for (const skin of skins) {
     })
   }
 }
+
+// shadcn-ui/ui#12860: long text ran out of dialogs, fields, labels and alerts. A word longer
+// than its line, like a URL, wraps inside its box in every skin's frame.
+test("a long unbroken word wraps inside a dialog's title, an alert and a checkbox's label", { tag: "@engine" }, async ({ page }) => {
+  const word = "https://deployments.example.com/projects/marketing-site/previews/feature-branch-1234567890"
+  const pastEdge = (inner: string, outer: string) =>
+    page.evaluate(
+      ([i, o]) => document.querySelector(i!)!.getBoundingClientRect().right - document.querySelector(o!)!.getBoundingClientRect().right,
+      [inner, outer],
+    )
+
+  await page.goto("/docs/components/dialog")
+  await page.locator(".example [data-slot=dialog-trigger]").first().click()
+  await expect(page.locator("[data-slot=dialog-content]")).toBeVisible()
+  await page.locator("[data-slot=dialog-title]").evaluate((el, w) => (el.textContent = `Rename ${w}`), word)
+  expect(await pastEdge("[data-slot=dialog-title]", "[data-slot=dialog-content]")).toBeLessThan(0)
+
+  await page.goto("/docs/components/alert")
+  const title = page.locator(".alert .alert-title").first()
+  await title.evaluate((el, w) => (el.lastChild!.textContent = `Couldn't reach ${w}`), word)
+  expect(await pastEdge(".alert .alert-title", ".alert")).toBeLessThan(0)
+
+  await page.goto("/docs/components/checkbox")
+  const label = page.locator(".example label").first()
+  await label.evaluate((el, w) => ([...el.childNodes].reverse().find((n) => n.nodeType === 3 && n.textContent!.trim())!.textContent = ` Email me at ${w}`), word)
+  expect(await pastEdge(".example label", ".example")).toBeLessThanOrEqual(0)
+})

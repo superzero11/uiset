@@ -123,6 +123,17 @@ for (const skin of ["base", "phosphor"]) {
 }
 
 
+// UI SDK measures an indicator, then sets data-visible (beta.18); until then its position is
+// unset, so on a page rendered on the server it would sit in its list's corner.
+test("a segmented control's indicator shows only once UI SDK has placed it", { tag: "@engine" }, async ({ page }) => {
+  await page.goto("/docs/components/segmented-control")
+  const indicator = page.locator(".example [data-slot=segmented-control-indicator]").first()
+  await expect(indicator).toHaveAttribute("data-visible", "")
+  await expect(indicator).toHaveCSS("visibility", "visible")
+  await indicator.evaluate((el) => el.removeAttribute("data-visible"))
+  await expect(indicator).toHaveCSS("visibility", "hidden")
+})
+
 /* ------------------------------------------------------------------ on and off, refusals */
 
 /** A checkbox's declared timing in its current state: duration, delay. */
