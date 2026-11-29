@@ -29,11 +29,8 @@ hydration, a quiet console, every control pressed, screenshots in six looks besi
   are (they crash Playwright's Firefox page); axe runs in all six looks on every Solid kit
   page (`tests/e2e/solid/axe-looks.ts` for the six that had none); React's contrast tests for
   canvas, scheduler and terminal pass. Open: why those scans crash Firefox's page.
-- Phase 5: the package itself (`package.json`, entries, the `solid` condition and a build,
-  exact peers), `scripts/install-test.sh` with a fresh SolidStart app, What's new, the README,
-  and the push check for both packages. `docs/solid.md` gets its `npm install` command back
-  then: the push check refuses docs that install a package npm doesn't have. The parity rule
-  refuses a dated release with anything still listed once `solid/package.json` exists.
+- Phase 5: the package itself, planned in [Phase 5](#phase-5-the-package) below; five
+  decisions there wait for the owner.
 
 **Each kit, as the last six were done:** `solid/src/<kit>.tsx` over the shared logic;
 `solid/demo/examples/<kit>.tsx` (shown under the docs' Solid tab, so written as an app
@@ -111,10 +108,125 @@ Each phase ends checked (below), committed and shown in screenshots before the n
 3. **Kits, one at a time:** chat, rich text, data grid, charts, board, scheduler, canvas, IDE,
    mobile, terminal, Studio, Agent Console, payments, address.
 4. **Templates:** all twelve, as in Web Components.
-5. **Release:** with 0.7.0. The full suite in every browser, the web and Solid builds, a fresh
-   SolidStart app installing the packed package (`scripts/install-test.sh`), then publish.
+5. **The package and its release:** see [Phase 5](#phase-5-the-package) below (planned
+   2026-11-29, after 0.7.1).
 
 Phase 3 is most of the work: the data grid and IDE alone are 2,800 lines in React.
+
+## Phase 5: the package
+
+Planned 2026-11-29, after 0.7.1 went out with all fourteen kits and twelve templates in Solid
+as a preview. The goal: `npm install @uiset/solid` works in a fresh Solid 2 app, server
+rendering and hydration included, and the docs say so, in one release with `@uiset/web`.
+
+### Facts it rests on (checked 2026-11-29)
+
+- `solid/src/` has 118 item files, `shell/` (icons and helpers, internal) and 12 templates. They
+  import 113 shared files from `registry/uiset/ui/` by relative path (`../../registry/…`),
+  CSS included (`uiset/uiset.css`, each kit's own), so the source can't ship as it sits.
+- Third-party imports: `libphonenumber-js/min`, `unified`, `remark-parse`, `remark-gfm`,
+  `remark-rehype`, `remend`; shiki through the shared code highlighter. `@uiset/web` bundles
+  the first six and keeps shiki a peer.
+- Pins: `@ui-sdk/solid` and `@ui-sdk/core` 0.1.0-beta.16; `solid-js` and `@solidjs/web` 2.0.3
+  (npm's latest `@solidjs/web` is 2.0.4).
+- **SolidStart has no Solid 2 release.** Every `@solidjs/start` version, 2.2.3 and the 2.0
+  prereleases included, takes `solid-js` ^1.9. `@solidjs/router` 2.0.1 takes Solid 2. So the
+  install test can't be "a fresh SolidStart app" yet; it's a Vite app with server rendering,
+  as `solid/demo/ssr/` already does.
+- The push check already covers `@uiset/solid` once a doc says `install @uiset/solid`
+  (`scripts/lint/index.ts`): npm must have it with the docs' UI SDK pin before a push.
+- `content/solid-parity` refuses a dated release while `solid/to-port.json` lists anything
+  once `solid/package.json` exists. The list is empty.
+
+### What gets built
+
+1. **`solid/package.json`**: `@uiset/solid`, MIT, `type: module`, `files: ["dist"]`,
+   `sideEffects` for the CSS, `prepublishOnly` running the build, as `web/package.json` does.
+   - Peers, exact where UISet pins: `@ui-sdk/solid` and `@ui-sdk/core` 0.1.0-beta.16;
+     `solid-js` and `@solidjs/web` ^2.0.0; shiki optional, as in `@uiset/web`.
+   - Dependencies at the root's exact versions: the six libraries above.
+2. **Entries, generated, never hand-kept.** `scripts/solid-package.mjs` writes `exports` from
+   the registry's item list (`scripts/registry.mjs`) for every item with a Solid file:
+   `@uiset/solid` (the `UISet` root), `@uiset/solid/<item>`,
+   `@uiset/solid/templates/<name>`, `@uiset/solid/uiset.css`. `shell/` stays internal. A lint
+   rule fails when `solid/package.json`'s exports are stale, as the registry's hook does.
+3. **Three builds per entry, the usual Solid library shape:**
+   - `solid` condition: the source, JSX kept, for the app's own Solid compiler (Vite,
+     SolidStart later), so server rendering and hydration match the app's Solid version.
+     The build copies `solid/src/**` and the shared files they reach into
+     `dist/source/`, keeping the relative layout so no import is rewritten.
+   - `browser`/`import`: compiled for the DOM by `@solidjs/vite-plugin`, Vite library mode,
+     one module per entry, shared chunks.
+   - `node`/`worker` (server): compiled with `generate: "ssr"`, for tools that render on the
+     server without compiling dependencies.
+   - Types: `.d.ts` per entry (`tsc` with `solid/tsconfig.json`), as `scripts/web-types.mjs`.
+4. **CSS.** Each source module keeps its CSS imports (Vite and SolidStart load them). The
+   compiled builds drop them and ship one `dist/uiset.css`, which the docs tell non-Vite apps
+   to import once. To decide: see Decisions.
+5. **`solid/README.md`** for npm's page: install, the root, one kit, server rendering, links.
+
+### How it's checked
+
+- **The tarball** (Vitest, `tests/unit/solid-package.test.ts`): `npm pack` the package, then
+  every export resolves under each condition, every file it names is in the tarball, no
+  `registry/` path escapes `dist/`, no dev dependency is imported, and the size is printed
+  (`@uiset/web` is 386 kB packed). A mutation check: drop an entry from the generator, the
+  test fails.
+- **A fresh app** (`scripts/install-test-solid.sh`, beside `install-test.sh`): Vite with
+  `@solidjs/vite-plugin` and `@solidjs/router` 2, installing the packed tarball and its peers
+  from npm. A page uses the root, a component, the data grid and the checkout template; it
+  typechecks, builds for the client and the server, renders on the server, and Playwright
+  (Chrome) loads it: hydration with no console warnings, a press on each of the four, axe
+  once. A second run renders with the compiled server build from plain Node, no compiler.
+- **This repo keeps working from source.** The demo and tests still import `solid/src`, so
+  nothing else changes; the package build runs in `pnpm check` after the web build.
+- **The release run:** the full suite in every browser (Firefox asked for first), both
+  builds, both install tests, then the owner publishes both packages.
+
+### Docs, site and skills (same commit as the code, as always)
+
+- `docs/solid.md`: the `npm install @uiset/solid` line back (the push check then needs it on
+  npm), imports, CSS, server rendering with Vite today and SolidStart once it takes Solid 2,
+  and "a preview" taken out or kept (Decisions).
+- `docs/installation.md` and every kit's and template's `## Solid` section: install from npm,
+  not "use `@uiset/web` until then".
+- What's new on the home page; CHANGELOG **Added** (the In progress Solid entries move there);
+  the README; the core skill's Solid row; `pnpm registry:build` for the llms files and kit
+  skills.
+
+### Order, each step committed and checked before the next
+
+1. The generator, `solid/package.json` and the stale-exports lint rule, with tests.
+2. The source copy and the compiled client, server and type builds; the tarball test.
+3. The fresh-app install test, and fixes to anything it finds (expect some: hydration of a
+   package compiled apart from the app is new ground for UI SDK's Solid parts).
+4. Docs, README, skills, What's new, CHANGELOG.
+5. The release: full suite, both builds and install tests, the owner publishes
+   `@uiset/web` and `@uiset/solid`, then the push.
+
+### Decisions for the owner
+
+- **Version.** The 2026-11-24 plan says one version for both packages. With Solid added,
+  that's 0.8.0 for both, `@uiset/web` included even if nothing in it changed. Or `@uiset/solid`
+  starts at 0.1.0 on its own.
+- **Builds.** Source plus compiled client and server (recommended: any tool works), or the
+  source alone (smaller, Vite and SolidStart only).
+- **CSS.** Source modules import their CSS and compiled ones need one `uiset.css`
+  (recommended), or every app imports `uiset.css` once and no module imports CSS.
+- **"Preview."** Keep the label while Solid 2, `@ui-sdk/solid` and the testing library are
+  this new, or drop it once the install test passes.
+- **SolidStart.** Ship now with a Vite server-rendering example (recommended), or wait for a
+  SolidStart that takes Solid 2.
+
+### Risks
+
+- Hydration across a package boundary: the app and the package must compile with the same
+  Solid version, which is why the `solid` condition serves source. The install test is where
+  this shows.
+- `dist/source` duplicates the shared files `@uiset/web` bundles: two copies in an app that
+  uses both packages. Acceptable; noted in the docs.
+- Solid 2 moves fast (2.0.3 to 2.0.4 this week): the peer range stays ^2.0.0, and the install
+  test takes npm's latest each run, so a break shows before a release.
 
 ## Checked properly
 
