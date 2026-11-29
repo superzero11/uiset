@@ -96,9 +96,9 @@ function OrderSummary(props: OrderSummaryProps) {
                   {(change) => (
                     <NumberInput class="order-line-quantity" value={line().quantity} min={1} max={99} step={1} onValueChange={(next) => next && change()(line().id, next)}>
                       <NumberInputGroup>
-                        <NumberInputDecrement aria-label="Decrease" />
+                        <NumberInputDecrement aria-label={words().oneFewer(line().name)} />
                         <NumberInputControl aria-label={words().quantity(line().name)} />
-                        <NumberInputIncrement aria-label="Increase" />
+                        <NumberInputIncrement aria-label={words().oneMore(line().name)} />
                       </NumberInputGroup>
                     </NumberInput>
                   )}

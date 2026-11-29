@@ -89,7 +89,8 @@ const total = orderTotals(lines, { discount, shipping, tax }).total
 - The methods are a radio group named "Payment method"; each field is listed by its label
   (the card number and security code are secret: an agent fills them but reads "[redacted]").
 - The discount code is a text field and an Apply button; quantities are number inputs named
-  "Quantity of Stoneware mug".
+  "Quantity of Stoneware mug", with buttons "One more Stoneware mug" and "One fewer Stoneware
+  mug", so each line's buttons have names of their own.
 - **Pay** carries `data-agent-confirm` with what it pays and with what ("Pays $106.49 with the
   card ending 4242"): an agent can fill everything, and a person pays.
 

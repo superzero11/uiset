@@ -21,8 +21,8 @@ patterns), each a schema form field too, in React and Web Components, with agent
 **Checkout and invoices: shipped in 0.7.0 (2026-11-28).** The payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**UI SDK beta.20, next.** It fixes #928 and reworks the agent bridge, so UISet's agent tests
-move with it in React, Web Components and Solid, before the Solid package. M
+**UI SDK beta.20: done, out with 0.8.0.** It fixes #928, so dialogs animate out again, and
+reworks the agent bridge; the patch bay's `labels` became `names` for it. M
 
 **Solid 2.0, natively: the package left.** Every component, kit and template is written and
 checked, a preview in the docs. Next: `@uiset/solid` on npm, tested in a fresh Solid 2 app
@@ -77,13 +77,13 @@ adapters, and a skin that follows the season where the person is (started, then 
 ## Following UI SDK
 
 UI SDK is in public beta. UISet pins its exact version and moves with each release once the
-tests for what it changes pass: on 0.1.0-beta.16, beta.20 next. Problems we find go upstream
+tests for what it changes pass: on 0.1.0-beta.20 from 0.8.0. Problems we find go upstream
 with a test that shows them. Open now: [#780](https://github.com/vercel-labs/ui/issues/780) (a
 wheel in a drawer in WebKit), [#905](https://github.com/vercel-labs/ui/issues/905) (a tree
 reorder that knows which items take children), [#927](https://github.com/vercel-labs/ui/issues/927)
 (a scroll area that stops following after a sub-pixel move) and
 [#928](https://github.com/vercel-labs/ui/issues/928) (a press lost while a modal closes; fixed
-in beta.20 through its duplicate #1498, closed once UISet checks it). Fixed in beta.14:
+in beta.20 through its duplicate #1498, and UISet's dialogs animate out again). Fixed in beta.14:
 [#929](https://github.com/vercel-labs/ui/issues/929) (a closing popup still counted by the
 agent bridge). Fixed in beta.12 and beta.13, with UISet's workarounds gone: UI SDK's #848,
 #856, #857, #887 and #888 (details in HISTORY.md).

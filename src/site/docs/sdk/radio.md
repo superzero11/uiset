@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -54,7 +54,7 @@ What render functions, state-based class names and slots receive.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 

@@ -4,14 +4,15 @@ import { PasswordInput as PasswordInputRoot, PasswordInputControl, PasswordInput
 import { createEffect, For, omit } from "solid-js"
 
 function PasswordInput(props: ComponentProps<typeof PasswordInputRoot>) {
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <PasswordInputRoot {...props} />
   return (
-    <PasswordInputRoot {...omit(props, "children")}>
-      {props.children ?? (
-        <>
-          <PasswordInputControl />
-          <PasswordInputToggle aria-label="Show password" />
-        </>
-      )}
+    <PasswordInputRoot {...props}>
+      <>
+        <PasswordInputControl />
+        <PasswordInputToggle aria-label="Show password" />
+      </>
     </PasswordInputRoot>
   )
 }

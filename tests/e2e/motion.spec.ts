@@ -102,17 +102,21 @@ test("Blueprint's drawn popup keeps its offset shadow once it's open", { tag: "@
   await expect.poll(() => popup.evaluate((el) => getComputedStyle(el).clipPath)).toBe("inset(-8px)")
 })
 
-// While a modal dialog is still on the page, UI SDK takes a press outside it for one outside
-// an open dialog and swallows the click (2026-11-20: the inbox's Sent link, right after
-// sending). So a dialog leaves at once, and the next click lands.
+// Until UI SDK beta.20 a modal dialog still leaving took a press outside it for one outside an
+// open dialog and swallowed the click (2026-11-20: the inbox's Sent link, right after sending;
+// UI SDK #928), so UISet's dialogs left at once. Now they animate out, and the click lands.
 for (const skin of ["base", "phosphor"]) {
-  test(`in ${skin}, a click on the page lands right after a dialog closes`, { tag: "@engine" }, async ({ page }) => {
+  test(`in ${skin}, a dialog animates out and a click on the page lands meanwhile`, { tag: "@engine" }, async ({ page }) => {
     await page.addInitScript((s) => localStorage.setItem("uiset-site-skin", s), skin)
     await page.goto("/docs/components/dialog")
     await page.locator(".example [data-slot=dialog-trigger]").first().click()
-    await expect(page.locator("[data-slot=dialog-content]")).toBeVisible()
+    const content = page.locator("[data-slot=dialog-content]")
+    await expect(content).toBeVisible()
+    await expect(content).not.toHaveAttribute("data-starting-style")
     await page.evaluate(() => document.addEventListener("click", () => ((window as unknown as { landed: boolean }).landed = true)))
     await page.keyboard.press("Escape")
+    // Still leaving, with an exit that takes time.
+    expect(await content.evaluate((el) => el.hasAttribute("data-ending-style") && parseFloat(getComputedStyle(el).transitionDuration) > 0)).toBe(true)
     await page.locator("h1").first().click()
     expect(await page.evaluate(() => (window as unknown as { landed?: boolean }).landed)).toBe(true)
   })

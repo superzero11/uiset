@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -98,18 +98,18 @@ Why branches expanded or collapsed:
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `find-in-page` (`Event`): The browser's find in page matched hidden content.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 Why the selection changed:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 And why the checkboxes changed:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 

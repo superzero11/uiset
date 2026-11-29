@@ -32,7 +32,7 @@ test("no component on the page is nameless to agents", { timeout: 120_000 }, asy
     const listed = bridge.agent.snapshot()
     // A group past the snapshot's 100 components would need query for the rest.
     expect(listed.some((e) => e.component === "more"), `${group} has more than 100 components`).toBe(false)
-    for (const entry of listed) if (!entry.offPage && !entry.label) unnamed.push(`${group}: ${entry.component} ${entry.ref}`)
+    for (const entry of listed) if (!entry.offPage && entry.component !== "closed" && !entry.label) unnamed.push(`${group}: ${entry.component} ${entry.ref}`)
     cleanup()
     await settle()
   }

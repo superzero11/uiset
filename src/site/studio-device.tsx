@@ -105,7 +105,7 @@ function StudioDevice() {
     <div className="rack" onPointerDown={() => synth.unlock()}>
       <PatchBay
         aria-label="Patch bay"
-        labels={ports}
+        names={ports}
         value={patches}
         onValueChange={(next: Cable[]) => setPatches(next)}
         className="rack-modules"

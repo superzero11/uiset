@@ -38,7 +38,7 @@ test("the order lists its lines and adds them up; a stepper changes a line, the 
   expect(within(summary()).getAllByRole("listitem")).toHaveLength(3)
   expect(total()).toBe("$131.27")
   expect(screen.getByRole("button", { name: "Pay $131.27" })).toBeTruthy()
-  await userEvent.click(within(summary()).getAllByRole("button", { name: "Increase" })[0]!)
+  await userEvent.click(within(summary()).getAllByRole("button", { name: /^One more / })[0]!)
   await settle()
   expect(total()).toBe("$151.25")
   expect(screen.getByRole("button", { name: "Pay $151.25" })).toBeTruthy()
@@ -72,7 +72,8 @@ test("Pay with nothing filled shows what's missing, focus on the first; filling 
   await settle()
   expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Card number" }))
   await fillCard()
-  expect(screen.queryByText("Name on the card is required.")).toBeNull()
+  // The field's error is gone. UI SDK's announcer keeps the last thing it said (beta.20).
+  expect(screen.queryByText("Name on the card is required.", { selector: "[data-slot='field-error']" })).toBeNull()
   expect(screen.getByRole("button", { name: "Pay $131.27" }).getAttribute("data-agent-confirm")).toBe("Pays $131.27 with the card ending 4242")
 })
 

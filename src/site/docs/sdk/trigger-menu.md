@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -163,7 +163,8 @@ What render functions and state-based class names receive, per part.
 - `outside-press` (`MouseEvent`): A press outside the layer.
 - `focus-out` (`KeyboardEvent | FocusEvent`): Focus left the layer, or Tab moved it out.
 - `window-blur` (`FocusEvent`): The window lost focus.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
+- `imperative` (`none`): A controller or `api` call.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 
 With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
@@ -175,7 +176,7 @@ Why the query changed:
 
 - `input-change` (`Event`): Typing, pasting or dropping changed a text field's value; in a combobox it can also open or close it, or Enter keeps the typed text as the value.
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -240,6 +241,7 @@ Every line below is an automated test.
 - Moving the caret into a match doesn't open the list.
 - A query that matches nothing closes the list, and Backspace that matches again opens it.
 - With an empty part, a query that matches nothing keeps the list open with the message.
+- With an empty part, Control+Space reopens a dismissed query that matches nothing.
 
 **Choosing**
 

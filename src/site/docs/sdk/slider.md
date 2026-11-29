@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -72,7 +72,7 @@ Thumbs add their own fields, and have their own value, `thumbValue`, in place of
 - `accessibility-adjust` (`Event`): A screen reader's adjust gesture, like a swipe up or down on a slider.
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -131,6 +131,7 @@ Every line below is an automated test.
 
 - Pressing the track moves the thumb there.
 - Pressing the track focuses the thumb.
+- Pressing the track shows no focus ring, as a native range doesn't.
 - Pressing a range's track moves the nearest thumb.
 - Dragging a thumb follows the pointer.
 - Grabbing a thumb off center doesn't move it.
@@ -139,6 +140,7 @@ Every line below is an automated test.
 - Dragging right from stacked thumbs moves the upper one.
 - The value commits once, when the pointer lifts.
 - A screen reader's adjustment reaches the form as one input and one change.
+- A browser agent's snapshot gives the thumb a ref, and filling it sets the value.
 - A drag sends input as it moves, and change once when the pointer lifts.
 - Pressing a thumb without moving commits nothing.
 - A press on the track commits.

@@ -258,7 +258,7 @@ test("choosing a package manager changes every command on the page and is rememb
 test("agents see the tabs and the copy button by name, and can switch package manager", async () => {
   render(<PackageCommand install="@uiset/web" />)
   await tick()
-  const entries = agent.snapshot().filter((e) => !e.offPage && e.component !== "more")
+  const entries = agent.snapshot().filter((e) => !e.offPage && e.component !== "more" && e.component !== "closed")
   for (const entry of entries) expect(entry.label, `${entry.component} ${entry.ref} has no name`).toBeTruthy()
   expect(entries.map((e) => e.label)).toContain("Package manager")
   const result = await agent.act({ steps: [{ ref: "Package manager", action: "setValue", args: ["yarn"] }] })

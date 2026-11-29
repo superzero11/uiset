@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -31,7 +31,9 @@ The list takes no options of its own, only the props of the element it renders.
 
 ### TabsIndicator
 
-The indicator takes no props of its own. Its [CSS variables](#styling-tabsindicator) hold the selected tab's box.
+- `followHover?` (`boolean`): Whether it follows the tab under the pointer, and goes back to the selected one when the pointer leaves the list.
+
+Its [CSS variables](#styling-tabsindicator) hold the selected tab's box.
 
 ### TabsPanel
 
@@ -79,7 +81,7 @@ What render functions, state-based class names and slots receive, per part.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `find-in-page` (`Event`): The browser's find in page matched hidden content.
 - `item-removed` (`none`): The selected item left the page, and another was picked.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -126,6 +128,7 @@ Every line below is an automated test.
 
 - Tab moves focus to the selected tab.
 - ArrowRight and ArrowLeft move focus and select the tab.
+- ArrowRight and ArrowLeft skip tabs the page hides.
 - Disabled tabs are focusable but never selected.
 - Focus wraps at both ends.
 - Home and End move to the first and last tabs.
@@ -137,6 +140,8 @@ Every line below is an automated test.
 
 **Manual activation**
 
+- Tab leaves the list from a focused tab before the selected one.
+- Shift+Tab leaves the list from a focused tab after the selected one.
 - Arrow keys move focus without selecting.
 - Enter selects the focused tab.
 - Space selects the focused tab.

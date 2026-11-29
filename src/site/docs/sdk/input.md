@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -42,7 +42,7 @@ A `<button>` that empties the input in its group and focuses it. It renders only
 - `input-change` (`Event`): Typing, pasting or dropping changed a text field's value; in a combobox it can also open or close it, or Enter keeps the typed text as the value.
 - `clear-press` (`MouseEvent | KeyboardEvent`): A Clear part was pressed, like on an input, a select or a combobox.
 - `reset` (`none`): A form reset.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -76,6 +76,7 @@ Give the input a visible field label or an `aria-label`, and give the clear butt
 **Input group**
 
 - The clear button empties the field, reports why, and returns focus.
+- Escape empties a filled field first, and a dialog around it hears the next one.
 - Pressing the group's text focuses its field.
 - The clear button hides while its field is disabled.
 

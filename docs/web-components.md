@@ -7,7 +7,7 @@ stylesheet, and UISet's own primitives register as `<uiset-*>` elements. [Vue](.
 [Svelte](./svelte.md) have guides of their own, each tested in a real app.
 
 ```bash
-npm install @uiset/web @ui-sdk/web@0.1.0-beta.16 @ui-sdk/core@0.1.0-beta.16
+npm install @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
 ```
 
 The package is one module (`@uiset/web`), one stylesheet (`@uiset/web/uiset.css`) and
@@ -194,7 +194,7 @@ slider, meter and toggle group in UISet's classes, as the React ones are.
   person or agent changes them. `bay.api.plug(from, to)`, `unplug` and `clear` work by port
   or by name.
 - Ports are named by their buttons' `aria-label`s, for agents and for each jack's "Patched
-  to …" description, unless you set `bay.labels` yourself.
+  to …" description, unless you set `bay.names` yourself.
 - Mark the current step with `data-current` and the downbeats with `data-downbeat` on the
   buttons.
 

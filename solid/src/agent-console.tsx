@@ -206,7 +206,7 @@ function AgentSnapshot(props: { agent: Agent; within?: () => Element | null }) {
       if (typeof requestAnimationFrame === "undefined") return
       const frame = requestAnimationFrame(() => {
         const root = props.within?.()
-        setEntries(props.agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more" && (!root || root.contains(elementOf(entry.ref) ?? null))))
+        setEntries(props.agent.snapshot().filter((entry) => !entry.offPage && entry.component !== "more" && entry.component !== "closed" && (!root || root.contains(elementOf(entry.ref) ?? null))))
       })
       return () => cancelAnimationFrame(frame)
     },

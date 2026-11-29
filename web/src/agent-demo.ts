@@ -45,19 +45,12 @@ const message = (from: "you" | "agent", text = "") => {
 message("agent", "Hi. Tell me what to change in the project settings.")
 
 // Labels match by words; like a real model reading the bridge's "Use a ref" error, the
-// demo picks the control with that exact label in the settings.
-// A dialog is named by its title here ("Delete Apollo?"); asked for by its trigger's words
-// ("Delete project"), the demo finds it by those, as a model would from what it sees.
+// demo picks the control with that exact label in the settings. A closed dialog is named by
+// its trigger ("Delete project"), so a step by the trigger's words finds it.
 function inSettings(step: AgentStep): AgentStep {
   const root = settings()
   const here = agent.snapshot().filter((entry) => root?.contains(elementOf(entry.ref) ?? null))
-  const match =
-    here.find((entry) => entry.label === step.ref) ??
-    here.find((entry) => {
-      const el = elementOf(entry.ref)
-      const dialog = el?.closest("ui-alert-dialog, ui-dialog") ?? el
-      return dialog?.querySelector("ui-alert-dialog-trigger, ui-dialog-trigger")?.textContent?.trim() === step.ref
-    })
+  const match = here.find((entry) => entry.label === step.ref)
   return match ? { ...step, ref: match.ref } : step
 }
 

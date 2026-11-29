@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -182,14 +182,14 @@ Why the text changed:
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
 - `clear-press` (`MouseEvent | KeyboardEvent`): A Clear part was pressed, like on an input, a select or a combobox.
 - `reset` (`none`): A form reset.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 And why the suggestions opened or closed:
 
 - `input-change` (`Event`): Typing, pasting or dropping changed a text field's value; in a combobox it can also open or close it, or Enter keeps the typed text as the value.
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `trigger-focus` (`FocusEvent`): Keyboard focus reached a trigger that opens on focus, like a tooltip's.
 - `input-commit` (`KeyboardEvent | FocusEvent`): Enter, or leaving a number input, committed what was typed: a number input parses, clamps and snaps it to the step, and an autocomplete closes its suggestions on it.
@@ -199,6 +199,7 @@ And why the suggestions opened or closed:
 - `window-blur` (`FocusEvent`): The window lost focus.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
 
 With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 
@@ -227,15 +228,15 @@ Create one with `createAutocompleteController()` and pass it as `controller`.
 
 Callbacks get the new state first, then the details.
 
-| Prop                   | On             | Receives                                                     |
-| ---------------------- | -------------- | ------------------------------------------------------------ |
-| `onValueChange`        | `Autocomplete` | `(value, details)`: the new text, and the [reason](#reasons) |
-| `onOpenChange`         | `Autocomplete` | `(open, details)`: the new state, and the [reason](#reasons) |
-| `onOpenChangeComplete` | `Autocomplete` | `(open)`, after the animation                                |
-| `onSubmit`             | `Autocomplete` | `(value, { event })`: the text, when Enter submits           |
-| `onHighlight`          | `Autocomplete` | `(value, { index, event })`: the highlighted suggestion      |
-| `onLoadMore`           | `Autocomplete` | `()`, when the last suggestion is reached                    |
-| `onDismissAttempt`     | `Autocomplete` | `({ reason, event })`, when a dismissal was refused          |
+| Prop                   | On             | Receives                                                                                    |
+| ---------------------- | -------------- | ------------------------------------------------------------------------------------------- |
+| `onValueChange`        | `Autocomplete` | `(value, details)`: the new text, the [reason](#reasons) and whether it's still `composing` |
+| `onOpenChange`         | `Autocomplete` | `(open, details)`: the new state, and the [reason](#reasons)                                |
+| `onOpenChangeComplete` | `Autocomplete` | `(open)`, after the animation                                                               |
+| `onSubmit`             | `Autocomplete` | `(value, { event })`: the text, when Enter submits                                          |
+| `onHighlight`          | `Autocomplete` | `(value, { index, event })`: the highlighted suggestion                                     |
+| `onLoadMore`           | `Autocomplete` | `()`, when the last suggestion is reached                                                   |
+| `onDismissAttempt`     | `Autocomplete` | `({ reason, event })`, when a dismissal was refused                                         |
 
 ## Accessibility
 

@@ -23,7 +23,7 @@ test("the Payments page, rendered on the server, hydrates with no errors or warn
   expect(html).toContain("Order summary")
   expect(html).toContain("Pay $131.27")
   const summary = page.getByRole("region", { name: "Order summary" })
-  await summary.getByRole("button", { name: "Increase" }).first().click()
+  await summary.getByRole("button", { name: /^One more / }).first().click()
   await expect(page.getByRole("button", { name: "Pay $151.25" })).toBeVisible()
   await page.waitForTimeout(300)
   expect(problems).toEqual([])

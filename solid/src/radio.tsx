@@ -5,7 +5,14 @@ import { Field, FieldDescription, FieldLabel } from "./field"
 import { withClass } from "./shell/class"
 
 function Radio(props: ComponentProps<typeof RadioRoot>) {
-  return <RadioRoot {...omit(props, "children")}>{props.children ?? <RadioIndicator />}</RadioRoot>
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <RadioRoot {...props} />
+  return (
+    <RadioRoot {...props}>
+      <RadioIndicator />
+    </RadioRoot>
+  )
 }
 
 // An option as a card that a press anywhere on chooses. Its radio is named by `label` alone and

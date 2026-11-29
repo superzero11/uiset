@@ -82,8 +82,8 @@ test("admin: create a customer in the drawer, then find them", async () => {
 test("settings: deleting the workspace waits for its name", async () => {
   const bridge = await open("settings")
   await bridge.run("Settings sections", "setValue", "Workspace")
-  // The person presses Delete workspace, the dialog's trigger; the bridge names it by the dialog.
-  await bridge.press("Delete Acme Cloud?")
+  // A closed dialog is named by its trigger, Delete workspace, as in React (UI SDK beta.18).
+  await bridge.press("Delete workspace")
   const dialog = screen.getByRole("alertdialog", { name: "Delete Acme Cloud?" })
   const confirm = within(dialog).getByRole("button", { name: "Delete forever" }) as HTMLButtonElement
   expect(confirm.disabled).toBe(true)

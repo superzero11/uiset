@@ -81,7 +81,8 @@ test("What it sees lists each control the agent can reach, with its state", asyn
   const table = () => within(snapshot).getByRole("table", { name: "What the agent can see on this page" })
   const row = (name: RegExp) => within(table()).queryByRole("row", { name })
   await waitFor(() => expect(row(/Project name/)?.textContent).toContain("“Apollo”"))
-  expect(row(/Delete Apollo\?/)).not.toBeNull()
+  // The closed dialog, named by its trigger.
+  expect(row(/Delete project/)).not.toBeNull()
   // The console itself stays out of the agent's view, whatever the table shows.
   expect(row(/Undo agent changes/)).toBeNull()
   // `within` narrows it to part of the page: the form, without the buttons under it.

@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -13,7 +13,7 @@
 - `emptyItems?` (`ListData<T>`): Items shown instead of `items` while the search field is empty, like recent choices. Groups work, like `{ type: "group", label: "Recent", items }`. Needs `items` and a `SelectInput`.
 - `query?` (`string`): The text in the search field, which filters the list. Pass it to control it. Closing the list empties it.
 - `defaultQuery?` (`string`): The search field's text at first, when uncontrolled.
-- `onQueryChange?` (`((query: string, details: ChangeDetails<SelectQueryChangeReason>) => void)`): Runs when the search field's text wants to change: typing, or closing the list, which empties it.
+- `onQueryChange?` (`((query: string, details: TextChangeDetails<SelectQueryChangeReason>) => void)`): Runs when the search field's text wants to change: typing, or closing the list, which empties it.
 - `filter?` (`ListFilter<T>`): How a `SelectInput` narrows the list: `"contains"`, `"startsWith"`, a function of the item and the text, whose numeric result also sorts data items, or `false` to keep every item, for results a server already filtered.
 - `status?` (`AsyncOptionsStatus`): Whether results are loading or failed, for the status and empty parts. Sets `aria-busy` on the list while loading.
 - `onLoadMore?` (`(() => void)`): Runs when the highlight or scrolling reaches the last item, so the next page can load, like `createAsyncOptions`'s `loadMore`. Not again for the same items, unless the last load failed.
@@ -189,12 +189,12 @@ What render functions, state-based class names and slots receive, per part.
 - `clear-press` (`MouseEvent | KeyboardEvent`): A Clear part was pressed, like on an input, a select or a combobox.
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 And why the list opened or closed:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `outside-press` (`MouseEvent`): A press outside the layer.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
@@ -203,6 +203,7 @@ And why the list opened or closed:
 - `window-blur` (`FocusEvent`): The window lost focus.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
 
 With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 
@@ -214,7 +215,7 @@ With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 And why the search text changed:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `outside-press` (`MouseEvent`): A press outside the layer.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
@@ -248,15 +249,15 @@ Every write method takes an optional `{ reason, event }`, passed to the change c
 
 Callbacks get the new state first, then the details.
 
-| Prop                   | On       | Receives                                                        |
-| ---------------------- | -------- | --------------------------------------------------------------- |
-| `onValueChange`        | `Select` | `(value, details)`: the new value, and the [reason](#reasons)   |
-| `onOpenChange`         | `Select` | `(open, details)`: the new state, and the [reason](#reasons)    |
-| `onOpenChangeComplete` | `Select` | `(open)`, after the animation                                   |
-| `onHighlight`          | `Select` | `(value, { index, event })`: the highlighted item and its row   |
-| `onQueryChange`        | `Select` | `(query, details)`: the search text, and the [reason](#reasons) |
-| `onLoadMore`           | `Select` | `()`, when the last item is reached                             |
-| `onDismissAttempt`     | `Select` | `({ reason, event })`, when a dismissal was refused             |
+| Prop                   | On       | Receives                                                                                       |
+| ---------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| `onValueChange`        | `Select` | `(value, details)`: the new value, and the [reason](#reasons)                                  |
+| `onOpenChange`         | `Select` | `(open, details)`: the new state, and the [reason](#reasons)                                   |
+| `onOpenChangeComplete` | `Select` | `(open)`, after the animation                                                                  |
+| `onHighlight`          | `Select` | `(value, { index, event })`: the highlighted item and its row                                  |
+| `onQueryChange`        | `Select` | `(query, details)`: the search text, the [reason](#reasons) and whether it's still `composing` |
+| `onLoadMore`           | `Select` | `()`, when the last item is reached                                                            |
+| `onDismissAttempt`     | `Select` | `({ reason, event })`, when a dismissal was refused                                            |
 
 ## Accessibility
 

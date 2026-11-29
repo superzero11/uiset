@@ -3257,3 +3257,36 @@ vercel-labs/ui#905 (2026-11-19).
   #928 and reworks the agent bridge, and an exact pin on beta.16 would fail beside a fresh
   `@ui-sdk/solid`, so beta.20 comes first, then the package, released with `@uiset/web` as
   0.8.0 (the owner to confirm). The roadmap's registry.directory and #928 lines are current.
+- 2026-11-29 — **UI SDK 0.1.0-beta.20** (from beta.16), the owner's call after the community
+  watch, before the Solid package. The release notes for beta.17 to beta.20 are in
+  `research/upstream/ui-sdk-beta17-20-notes.md`. Typecheck clean; the unit suite had 23 of
+  1,651 failing, for four reasons. (1) The snapshot ends with a `closed` entry (beta.19)
+  that UISet counted as a nameless control: `agent-check` scored the settings, pricing and
+  IDE templates and the chat demo below 100, and the Agent Console listed it; both now leave
+  it out as they do `more`, in React, Web Components and Solid. (2) A closed web dialog is
+  named by its trigger, as in React (beta.18): "Delete workspace", not "Delete Acme Cloud?";
+  the web agent demo's lookup by trigger words went. (3) UI SDK's announcer keeps its last
+  message, so a Solid payments test looks in field errors. (4) beta.20's naming reads
+  `el.labels` on every component's element, and `createParts` had made the patch bay's
+  `labels` option a property of `<uiset-patch-bay>`: a page with one gave agents no
+  snapshot (confirmed in Chrome). The owner chose to rename it to `names` in all three
+  frameworks (0.8.0, Changed) and to file a UI SDK issue. Mutation: a `labels` object put
+  back on the bay fails three tests. And #928 is fixed (beta.20, `9dca5e2`): UISet's
+  dialogs left at once since 2026-11-20 so a press after closing wasn't lost; that CSS is
+  gone, and the motion test now checks the dialog animates out while the click lands
+  (Base and Phosphor, Chrome; it fails with the old CSS back).
+- 2026-11-29 — **Two more from beta.20, found by the affected browser specs.** (1) The
+  Payments kit page had three buttons named "Increase": beta.20's agent lists a component's
+  buttons by their text, and the order summary's steppers were "Increase" and "Decrease" on
+  every line. They're "One more {item}" and "One fewer {item}" now (`oneMore`, `oneFewer` in
+  the payment words), in React, Solid and `<uiset-order-summary>`. (2) Six Solid pages
+  rendered on the server logged hydration key misses, at every Select. UI SDK's own Select
+  hydrated cleanly on a bare page; UISet's `SelectTrigger` didn't. It wrote
+  `{props.children ?? <SelectValue />}`, which on beta.20 builds the default inside the
+  part's children on a pass the server didn't make. A memo moved the miss; choosing the
+  default first, by `"children" in props`, and writing it as plain JSX fixed it. Thirteen
+  wrappers had the pattern (lint `solid/default-children-as-jsx`, which found six more than
+  the pages showed). After: all 27 Solid hydration tests and 681 Solid unit and server tests
+  pass. The dialog's exit is back in every skin (screenshots held halfway, sent); Ink's is
+  0ms by design. Still on beta.16's terms: `solid/src/chat.tsx` keeps its ToggleGroup
+  controller workaround (EFFECT_RELAY_TEAR); to check whether beta.20 still needs it.

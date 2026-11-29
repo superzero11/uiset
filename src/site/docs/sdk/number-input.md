@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -68,7 +68,7 @@ The buttons' state, `NumberInputButtonState`, says whether that button can step,
 - `scrub` (`PointerEvent`): A drag on a number input's scrub area.
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 

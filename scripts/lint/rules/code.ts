@@ -277,6 +277,18 @@ export const solidChildrenOnce: FileRule = {
   },
 }
 
+export const solidDefaultChildren: FileRule = {
+  id: "solid/default-children-as-jsx",
+  why: "2026-11-29: on UI SDK beta.20 six Solid pages rendered on the server logged hydration key misses: every Select. UISet's SelectTrigger wrote `{props.children ?? <SelectValue />}`, which built the default inside the part's children on a pass the server didn't make, and so did six other wrappers (checkbox, switch, radio, rating, progress, meter). Choose the default before the JSX, by whether the caller gave children (`\"children\" in props`), and write it as plain JSX.",
+  appliesTo: (path) => /^solid\/src\/.+\.tsx$/.test(path),
+  check(text) {
+    const out: Finding[] = []
+    for (const m of text.matchAll(/\{\s*props\.children\s*(\?\?|\|\|)\s*[(<]/g))
+      out.push({ line: lineOf(text, m.index!), message: "A default inside the children is built on a pass the server didn't make, and hydration misses it. Choose it first: `if (\"children\" in props) return <Root {...props} />`, then the default as plain JSX." })
+    return out
+  },
+}
+
 export const seriesMixHue: FileRule = {
   id: "css/series-mix-keeps-hue",
   why: "2026-11-25: the canvas minimap mixed each node's series color with the foreground in oklch, which turns the hue toward the foreground's own near-meaningless hue: Draft answer's teal (162) came out olive (121) on the site and cyan (188) on Solid's page, so the map's boxes didn't match their nodes. Mix a series color with anything but transparent in oklab.",

@@ -160,6 +160,10 @@ function slotNames(root?: ParentNode | string | null): string[] {
   return Array.from(new Set(Array.from(scope.querySelectorAll("[data-slot]"), (el) => el.getAttribute("data-slot") ?? ""))).filter(Boolean)
 }
 
+// The snapshot's own entries, not components: "more" when it stops at 100, and "closed",
+// which names the closed tabs and sections (UI SDK beta.19).
+const isPlace = (entry: AgentEntry) => entry.component === "more" || entry.component === "closed"
+
 /**
  * Checks a page as an agent would use it, through its UI SDK agent bridge. Errors: a
  * component with no name, a name that finds more than one component (a step by that name
@@ -172,7 +176,7 @@ async function checkAgentReadiness(agent: AgentBridge, options: CheckOptions = {
   const listed = await agent.snapshot()
   const more = listed.find((entry) => entry.component === "more")
   const byRef = new Map<string, AgentEntry>()
-  for (const entry of listed) if (entry.component !== "more" && !entry.offPage) byRef.set(entry.ref, entry)
+  for (const entry of listed) if (!isPlace(entry) && !entry.offPage) byRef.set(entry.ref, entry)
 
   if (more) {
     // The snapshot stops at 100: the rest come back from `query`, one kind at a time.
@@ -182,9 +186,9 @@ async function checkAgentReadiness(agent: AgentBridge, options: CheckOptions = {
     for (const kind of kinds) {
       const found = await agent.query({ kind })
       if (!isEntryList(found)) continue
-      for (const entry of found) if (!entry.offPage && entry.component !== "more") byRef.set(entry.ref, entry)
+      for (const entry of found) if (!entry.offPage && !isPlace(entry)) byRef.set(entry.ref, entry)
       const left = found.find((entry) => entry.component === "more")?.more
-      if (left) capped.set(kind, found.filter((entry) => entry.component !== "more").length + left)
+      if (left) capped.set(kind, found.filter((entry) => !isPlace(entry)).length + left)
     }
     const shown = listed.length - 1
     const rest = more.more ?? 0

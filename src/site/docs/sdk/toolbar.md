@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -86,6 +86,7 @@ Every line below is an automated test.
 - A link in the toolbar follows its href with Enter.
 - With loop off, arrows stop at the ends.
 - A disabled toolbar keeps one tab stop, and every item says it's disabled.
+- A toolbar button that renders a toggle is one item and one tab stop.
 
 **Vertical**
 

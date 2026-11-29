@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -81,7 +81,7 @@ A trigger outside the menu also takes `controller`.
 - `value?` (`T | null`): The selected value. Pass it to control the group. `null` selects nothing.
 - `defaultValue?` (`T | null`): The value selected at first, when uncontrolled.
 - `onValueChange?` (`((value: T, details: ChangeDetails<MenuValueChangeReason>) => void)`): Runs when the selection wants to change. `details.reason` says why, and `details.cancel()` stops it.
-- `name?` (`string`): Identifies the group in the menu's `onValueChange`. Defaults to a generated id.
+- `name?` (`string`): Identifies the group in the menu's `onValueChange`. Defaults to a generated id, and the group then keeps its choice by its place among the menu's groups. Give a group that's shown only some of the time a name, so it keeps its own.
 
 ### MenuRadioItem
 
@@ -181,14 +181,15 @@ What render functions, state-based class names and slots receive, per part.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
+- `imperative` (`none`): A controller or `api` call.
 
 For a payload change, it says what opened the menu or took it over.
 
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `trigger-hover` (`PointerEvent`): The pointer rested on a trigger, or left it, with hover opening.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 
@@ -200,12 +201,12 @@ With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 Checkbox items report why they toggled, in `onCheckedChange`:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 Radio groups report why their value changed, in `onValueChange`:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -256,11 +257,15 @@ Every line below is an automated test.
 - Space opens the menu and focuses the first item.
 - ArrowDown opens the menu and focuses the first item.
 - ArrowUp opens the menu and focuses the last item.
+- Open written back during openchange keeps focus on the last item. Web components only.
+- Open written back after openchange keeps focus on the last item. Web components only.
+- SetOpen(true) on an open menu leaves focus where it is. Web components only.
 - A click on a trigger in a shadow root opens the menu, and it stays open. Vue and web components only.
 
 **Keyboard navigation**
 
 - ArrowDown and ArrowUp move between items, skipping separators and labels.
+- ArrowDown and ArrowUp skip items the page hides.
 - Disabled items are focusable.
 - Focus wraps at both ends.
 - Home and End move to the first and last items.

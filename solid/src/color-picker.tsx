@@ -1,5 +1,4 @@
 import type { ComponentProps } from "@solidjs/web"
-import { omit } from "solid-js"
 import {
   ColorPicker as ColorPickerRoot,
   ColorPickerArea,
@@ -11,25 +10,26 @@ import {
 } from "@ui-sdk/solid/color-picker"
 
 function ColorPicker(props: ComponentProps<typeof ColorPickerRoot>) {
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <ColorPickerRoot {...props} />
   return (
-    <ColorPickerRoot {...omit(props, "children")}>
-      {props.children ?? (
-        <>
-          <ColorPickerArea>
-            <ColorPickerAreaThumb />
-          </ColorPickerArea>
-          <ColorPickerSlider channel="hue">
-            <ColorPickerSliderThumb />
-          </ColorPickerSlider>
-          <ColorPickerSlider channel="alpha">
-            <ColorPickerSliderThumb />
-          </ColorPickerSlider>
-          <div class="color-picker-row">
-            <ColorPickerSwatch />
-            <ColorPickerInput aria-label="Hex" />
-          </div>
-        </>
-      )}
+    <ColorPickerRoot {...props}>
+      <>
+        <ColorPickerArea>
+          <ColorPickerAreaThumb />
+        </ColorPickerArea>
+        <ColorPickerSlider channel="hue">
+          <ColorPickerSliderThumb />
+        </ColorPickerSlider>
+        <ColorPickerSlider channel="alpha">
+          <ColorPickerSliderThumb />
+        </ColorPickerSlider>
+        <div class="color-picker-row">
+          <ColorPickerSwatch />
+          <ColorPickerInput aria-label="Hex" />
+        </div>
+      </>
     </ColorPickerRoot>
   )
 }

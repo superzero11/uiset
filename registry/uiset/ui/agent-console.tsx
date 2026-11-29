@@ -253,6 +253,7 @@ function AgentSnapshot({
             (entry) =>
               !entry.offPage &&
               entry.component !== "more" &&
+              entry.component !== "closed" &&
               (!root || root.contains(elementOf(entry.ref) ?? null)),
           ),
       )

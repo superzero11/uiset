@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -64,7 +64,7 @@ Props and callbacks are the same as below, as React props.
 
 ### NavigationMenuIndicator
 
-The indicator takes no props of its own.
+- `followHover?` (`boolean`): Whether it follows the top-level trigger or link under the pointer, and goes back to the open or current one when the pointer leaves the list.
 
 ### State
 
@@ -128,7 +128,7 @@ What render functions, state-based class names and slots receive, per part.
 - `link-press` (`MouseEvent | KeyboardEvent`): A link was pressed, which closes the navigation menu it is in, like after a route change.
 - `find-in-page` (`Event`): The browser's find in page matched hidden content.
 - `parent-close` (`none`): The parent layer closed.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -172,6 +172,7 @@ Every line below is an automated test.
 - Resting the pointer on a trigger opens its panel.
 - The panel waits for its delay before opening.
 - Moving to another trigger while a panel is open switches at once.
+- Moving along the bar to another trigger switches before the pointer rests.
 - Crossing another trigger on the way to the open panel keeps the panel.
 - Resting on another trigger on the way to the open panel switches to it.
 - Moving the pointer away closes the panel after its close delay.
@@ -195,6 +196,7 @@ Every line below is an automated test.
 - Shift+Tab from the panel's first link returns to its trigger.
 - Shift+Tab from the item after an open panel goes back into the panel.
 - Tab from the last item past an open panel leaves the navigation and closes it.
+- Tab from the last item past an open panel closes it without going back in when nothing follows the navigation.
 - Escape inside a panel closes it and returns focus to its trigger.
 - Escape on an open trigger closes its panel.
 - Focus leaving the navigation closes the panel.
@@ -277,6 +279,7 @@ Beyond the pattern's baseline:
 **Indicator**
 
 - The indicator rests on the current page's link while closed.
+- With followHover, the indicator follows the hovered item and goes back when the pointer leaves.
 - The indicator moves under the open trigger.
 - The indicator follows an item added later as it grows. Web components only.
 

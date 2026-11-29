@@ -1,5 +1,4 @@
 import type { ComponentProps } from "@solidjs/web"
-import { omit } from "solid-js"
 import {
   NumberInput as NumberInputRoot,
   NumberInputControl,
@@ -9,15 +8,16 @@ import {
 } from "@ui-sdk/solid/number-input"
 
 function NumberInput(props: ComponentProps<typeof NumberInputRoot>) {
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <NumberInputRoot {...props} />
   return (
-    <NumberInputRoot {...omit(props, "children")}>
-      {props.children ?? (
-        <NumberInputGroup>
-          <NumberInputDecrement aria-label="Decrease" />
-          <NumberInputControl />
-          <NumberInputIncrement aria-label="Increase" />
-        </NumberInputGroup>
-      )}
+    <NumberInputRoot {...props}>
+      <NumberInputGroup>
+        <NumberInputDecrement aria-label="Decrease" />
+        <NumberInputControl />
+        <NumberInputIncrement aria-label="Increase" />
+      </NumberInputGroup>
     </NumberInputRoot>
   )
 }

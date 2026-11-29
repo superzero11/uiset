@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -23,6 +23,10 @@ Props and callbacks are the same as below, as React props.
 
 - `value` (`string`): What the value becomes when this item is checked.
 - `disabled?` (`boolean`): Skips the item, like a disabled native radio: arrow keys pass it and it can't be focused or checked.
+
+### SegmentedControlIndicator
+
+- `followHover?` (`boolean`): Whether it follows the item under the pointer, and goes back to the checked one when the pointer leaves the control.
 
 ### State
 
@@ -51,7 +55,7 @@ What render functions, state-based class names and slots receive.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -108,6 +112,7 @@ Every line below is an automated test.
 
 **Indicator**
 
+- With followHover, the indicator follows the hovered item and goes back when the pointer leaves.
 - The indicator covers the checked item.
 - The indicator follows the checked item.
 - The indicator says which way the checked item moved, and none at first.

@@ -106,9 +106,9 @@ function OrderSummary({
                   onValueChange={(next) => next && onQuantityChange(line.id, next)}
                 >
                   <NumberInputGroup>
-                    <NumberInputDecrement aria-label="Decrease" />
+                    <NumberInputDecrement aria-label={words.oneFewer(line.name)} />
                     <NumberInputControl aria-label={words.quantity(line.name)} />
-                    <NumberInputIncrement aria-label="Increase" />
+                    <NumberInputIncrement aria-label={words.oneMore(line.name)} />
                   </NumberInputGroup>
                 </NumberInput>
               ) : (

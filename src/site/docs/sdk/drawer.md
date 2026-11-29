@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -49,7 +49,7 @@ Dims the page behind a modal drawer, which manages its opacity. Renders a `div`.
 ### DrawerContent
 
 - `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
-- `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.
+- `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the dialog closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the dialog stays in the page, hidden, while closed. Its content keeps its state between opens.
 
@@ -140,19 +140,19 @@ What render functions, state-based class names and slots receive, per part.
 - `action` (`MouseEvent | KeyboardEvent`): A Close part's `action` finished.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 For a payload change, it says what opened the drawer or took it over.
 
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 Why it moved to another snap point:
 
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `handle-press` (`MouseEvent | KeyboardEvent`): A drawer's handle was pressed, which moved it to its next snap point.
 - `handle-key` (`KeyboardEvent`): Arrow keys, Home or End on a drawer's handle moved it between snap points.
 - `content-resize` (`none`): The content or the screen changed size, and the drawer's snap point or the carousel's page went away, so it moved to the nearest one.
@@ -207,7 +207,7 @@ The trigger is a button that opens a dialog, and the drawer follows the [WAI-ARI
 | Tab, Shift+Tab            | Moves through the sheet's controls, staying inside while it's modal           |
 | Escape                    | Closes the topmost drawer when it's dismissible                               |
 
-It shares [Dialog’s focus behavior](/docs/components/dialog#focus): focus moves inside on open and returns when it closes. A touch open focuses the content so a field does not summon the keyboard immediately. When the on-screen keyboard opens, the viewport shrinks and the focused field can scroll into view inside the sheet.
+It shares [Dialog’s focus behavior](/docs/components/dialog#focus): focus moves inside on open and returns when it closes. A touch open focuses the content so a field does not summon the keyboard immediately, unless you set `initialFocus`. When the on-screen keyboard opens, the viewport shrinks and the focused field can scroll into view inside the sheet.
 
 ### Tested Behavior
 
@@ -283,6 +283,7 @@ Runs in React, Vue and web components.
 
 - Side="start" comes from the right in a right-to-left layout.
 - Side="end" comes from the left in a right-to-left layout.
+- Side="…" stays on the … in a right-to-left layout.
 - A drag toward the start edge closes it in a right-to-left layout.
 - Side="top" stays at the top in a right-to-left layout.
 
@@ -341,6 +342,7 @@ Also tested:
 - A swipe up snaps to the next snap point and reports the swipe.
 - A swipe up from the handle snaps to the next snap point.
 - It comes to rest when the scroll ends before the page hears the finger lift.
+- A swipe down closes it once it leaves the screen.
 - The handle moves it with a spring, like the pointer driver.
 
 Runs in React, Vue and web components.

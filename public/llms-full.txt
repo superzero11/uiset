@@ -247,7 +247,7 @@ included (the kits and templates). See [Coming from shadcn/ui](./migrate-from-sh
 
 ## Status
 
-UI SDK is in public beta (`0.1.0-beta.16`), and UISet pins that exact version. Every item is
+UI SDK is in public beta (`0.1.0-beta.20`), and UISet pins that exact version. Every item is
 tested for accessibility in every skin and theme, for keyboard use, for agent use, and for
 a clean install into a new app. Expect API changes until UI SDK reaches 1.0; the
 [roadmap](./roadmap.md) says what's next.
@@ -374,7 +374,7 @@ pnpm resolves UI SDK's `latest` tag, which can be another beta than the one UISe
 name the versions there:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.16 @ui-sdk/core@0.1.0-beta.16
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
 ```
 
 ```html
@@ -710,7 +710,7 @@ stylesheet, and UISet's own primitives register as `<uiset-*>` elements. [Vue](.
 [Svelte](./svelte.md) have guides of their own, each tested in a real app.
 
 ```bash
-npm install @uiset/web @ui-sdk/web@0.1.0-beta.16 @ui-sdk/core@0.1.0-beta.16
+npm install @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
 ```
 
 The package is one module (`@uiset/web`), one stylesheet (`@uiset/web/uiset.css`) and
@@ -897,7 +897,7 @@ slider, meter and toggle group in UISet's classes, as the React ones are.
   person or agent changes them. `bay.api.plug(from, to)`, `unplug` and `clear` work by port
   or by name.
 - Ports are named by their buttons' `aria-label`s, for agents and for each jack's "Patched
-  to …" description, unless you set `bay.labels` yourself.
+  to …" description, unless you set `bay.names` yourself.
 - Mark the current step with `data-current` and the downbeats with `data-downbeat` on the
   buttons.
 
@@ -1827,12 +1827,12 @@ This page describes `@uiset/web` 0.3.0 or later.
 npm install @uiset/web @ui-sdk/web
 ```
 
-With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.16`, the exact
+With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.20`, the exact
 version UISet pins. pnpm takes UI SDK's `latest` tag, which can be another beta, so name the
 versions:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.16 @ui-sdk/core@0.1.0-beta.16
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
 ```
 
 `shiki` is optional: with it, code in chats is colored; without it the app still builds and
@@ -2267,7 +2267,7 @@ they render the same parts with the same `data-slot` and state attributes, and `
 styles those attributes. Install the version UISet pins:
 
 ```bash
-npm install @ui-sdk/vue@0.1.0-beta.16
+npm install @ui-sdk/vue@0.1.0-beta.20
 ```
 
 ```vue
@@ -2480,12 +2480,12 @@ This page describes `@uiset/web` 0.3.0 or later.
 npm install @uiset/web @ui-sdk/web
 ```
 
-With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.16`, the exact
+With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.20`, the exact
 version UISet pins. pnpm takes UI SDK's `latest` tag, which can be another beta, so name the
 versions:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.16 @ui-sdk/core@0.1.0-beta.16
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
 ```
 
 `shiki` is optional: with it, code in chats is colored; without it the app still builds and
@@ -2924,7 +2924,7 @@ stylesheet: they render the same parts with the same `data-slot` and state attri
 `uiset.css` styles those attributes. Install the version UISet pins:
 
 ```bash
-npm install @ui-sdk/svelte@0.1.0-beta.16
+npm install @ui-sdk/svelte@0.1.0-beta.20
 ```
 
 ```svelte
@@ -3197,7 +3197,7 @@ the same `uiset.css`.
 
 Solid 2 only: `solid-js` and `@solidjs/web` 2.0 or later. It isn't on npm yet; once it's
 published, it installs beside `@ui-sdk/solid` and `@ui-sdk/core` at the UI SDK version UISet
-pins (0.1.0-beta.16 today), and the install command will be here.
+pins (0.1.0-beta.20 today), and the install command will be here.
 
 UISet pins UI SDK exactly. With Vite, leave `@ui-sdk/core` out of pre-bundling, as UI SDK's
 Solid docs say: a second copy of it makes UI SDK's components throw in development.
@@ -4087,8 +4087,8 @@ patterns), each a schema form field too, in React and Web Components, with agent
 **Checkout and invoices: shipped in 0.7.0 (2026-11-28).** The payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**UI SDK beta.20, next.** It fixes #928 and reworks the agent bridge, so UISet's agent tests
-move with it in React, Web Components and Solid, before the Solid package. M
+**UI SDK beta.20: done, out with 0.8.0.** It fixes #928, so dialogs animate out again, and
+reworks the agent bridge; the patch bay's `labels` became `names` for it. M
 
 **Solid 2.0, natively: the package left.** Every component, kit and template is written and
 checked, a preview in the docs. Next: `@uiset/solid` on npm, tested in a fresh Solid 2 app
@@ -4143,13 +4143,13 @@ adapters, and a skin that follows the season where the person is (started, then 
 ## Following UI SDK
 
 UI SDK is in public beta. UISet pins its exact version and moves with each release once the
-tests for what it changes pass: on 0.1.0-beta.16, beta.20 next. Problems we find go upstream
+tests for what it changes pass: on 0.1.0-beta.20 from 0.8.0. Problems we find go upstream
 with a test that shows them. Open now: [#780](https://github.com/vercel-labs/ui/issues/780) (a
 wheel in a drawer in WebKit), [#905](https://github.com/vercel-labs/ui/issues/905) (a tree
 reorder that knows which items take children), [#927](https://github.com/vercel-labs/ui/issues/927)
 (a scroll area that stops following after a sub-pixel move) and
 [#928](https://github.com/vercel-labs/ui/issues/928) (a press lost while a modal closes; fixed
-in beta.20 through its duplicate #1498, closed once UISet checks it). Fixed in beta.14:
+in beta.20 through its duplicate #1498, and UISet's dialogs animate out again). Fixed in beta.14:
 [#929](https://github.com/vercel-labs/ui/issues/929) (a closing popup still counted by the
 agent bridge). Fixed in beta.12 and beta.13, with UISet's workarounds gone: UI SDK's #848,
 #856, #857, #887 and #888 (details in HISTORY.md).
@@ -5542,7 +5542,8 @@ const total = orderTotals(lines, { discount, shipping, tax }).total
 - The methods are a radio group named "Payment method"; each field is listed by its label
   (the card number and security code are secret: an agent fills them but reads "[redacted]").
 - The discount code is a text field and an Apply button; quantities are number inputs named
-  "Quantity of Stoneware mug".
+  "Quantity of Stoneware mug", with buttons "One more Stoneware mug" and "One fewer Stoneware
+  mug", so each line's buttons have names of their own.
 - **Pay** carries `data-agent-confirm` with what it pays and with what ("Pays $106.49 with the
   card ending 4242"): an agent can fill everything, and a person pays.
 
@@ -7691,7 +7692,8 @@ export function Synth() {
   the knob's name).
 - **PatchBay** owns the cables: `value` or `defaultValue` (`{ from, to }[]`) and
   `onValueChange`. A jack's `port` ends in `:out` or `:in`, and cables run from an out to an
-  in. `labels` maps ports to names for agents and descriptions; jacks' labels fill it in.
+  in. `names` maps each port to its name, for agents and descriptions; the jacks' labels fill
+  it in. (It was `labels` before 0.8.0: on a web element that hid the DOM's own `labels`.)
 - **Fader** is a vertical `Slider` with `label`; **LevelMeter** is a `Meter` with `label`
   and `value`.
 - **StepSequencer** is a multiple `ToggleGroup`: `value` is the steps that are on, `steps`

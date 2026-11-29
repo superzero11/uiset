@@ -279,7 +279,7 @@ class UISetAgentSnapshot extends ElementBase {
     if (!this.isConnected) return
     const selector = this.getAttribute("within")
     const root = selector ? document.querySelector(selector) : null
-    const entries = (this.#agent?.snapshot() ?? []).filter((entry) => !entry.offPage && entry.component !== "more" && (!root || root.contains(elementOf(entry.ref) ?? null)))
+    const entries = (this.#agent?.snapshot() ?? []).filter((entry) => !entry.offPage && entry.component !== "more" && entry.component !== "closed" && (!root || root.contains(elementOf(entry.ref) ?? null)))
     const stateOf = (entry: AgentComponent) => {
       const value = entry.checked ?? entry.value ?? entry.open
       if (value === undefined || value === null) return "—"

@@ -20,7 +20,8 @@ afterEach(() => {
   document.body.innerHTML = ""
 })
 
-test("reaches a global bridge, and finds names that find several components and controls agents can't see", async () => {
+// The whole content page, checked: about 5s since UI SDK beta.20 reads more per snapshot.
+test("reaches a global bridge, and finds names that find several components and controls agents can't see", { timeout: 20_000 }, async () => {
   await openWebPage("content.html", "content-demo.ts")
   await waitFor(() => expect(document.querySelector("#invoices [role=region]")).not.toBeNull())
   const probe = document.createElement("section")

@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -67,6 +67,7 @@ Every line below is an automated test.
 - Tab in an open menu closes it and moves past the menubar.
 - A press opens a menu, and a press on its trigger closes it.
 - While a menu is open, pointing at another trigger opens its menu instead.
+- Pressing the trigger whose menu pointing opened keeps focus in the menu.
 - Crossing another trigger on the way to the open menu keeps the menu.
 - Resting on another trigger on the way to the open menu switches to it.
 - While a menu is open, pointing at a disabled trigger closes it and opens nothing.

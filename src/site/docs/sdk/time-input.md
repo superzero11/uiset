@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -37,7 +37,7 @@ Props and callbacks are the same as below, as React props.
 - `paste` (`ClipboardEvent`): Files were pasted, like a screenshot, or text and tokens into a token input.
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -89,6 +89,7 @@ Every line below is an automated test.
 - A date after max is invalid.
 - An unavailable date is invalid.
 - The field's label focuses the first segment.
+- A native label for the input focuses the first segment wherever it's pressed. Web components only.
 - A read-only date takes focus but doesn't change.
 - A disabled date can't be focused.
 - Digits committed through an input method fill the segment.

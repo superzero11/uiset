@@ -903,19 +903,6 @@
   }
 }
 
-/* A modal dialog leaves at once. While it's still on the page, UI SDK takes a press outside
-   it for one outside an open dialog and swallows the click, so a person's next click (on
-   the page the dialog was covering) would be lost for as long as the closing lasted. */
-[data-uiset]
-  :is(
-    [data-slot="dialog-content"],
-    [data-slot="alert-dialog-content"],
-    [data-slot="dialog-backdrop"],
-    [data-slot="alert-dialog-backdrop"]
-  )[data-ending-style] {
-  transition-duration: 0s;
-}
-
 /* Panels grow from UI SDK's measured height. Clipped while they grow; the margin keeps the
    focus ring of a field at the panel's edge. */
 [data-uiset] [data-slot="accordion-panel"] {

@@ -5,7 +5,7 @@ import { expect, test } from "vitest"
 import { PatchBay, PatchBayJack } from "@/registry/uiset/ui/patch-bay"
 import { patchBay } from "@/registry/uiset/ui/studio/patch-bay"
 
-const labels = {
+const names = {
   "lfo:out": "LFO out",
   "env:out": "Envelope out",
   "cutoff:in": "Cutoff in",
@@ -19,7 +19,7 @@ const markup = `<root aria-label="Patch bay">
 </root>`
 
 test("an output connects to an input, and the same pair again unplugs it", async () => {
-  const view = mount(patchBay, { labels }, markup)
+  const view = mount(patchBay, { names }, markup)
   try {
     expect(view.api.wiring.start("lfo:out")).toBe(true)
     view.api.wiring.target("cutoff:in")
@@ -43,7 +43,7 @@ test("an output connects to an input, and the same pair again unplugs it", async
 })
 
 test("inputs never start a cable and outputs never receive one", async () => {
-  const view = mount(patchBay, { labels }, markup)
+  const view = mount(patchBay, { names }, markup)
   try {
     expect(view.api.wiring.start("cutoff:in")).toBe(false)
     expect(view.api.plug("cutoff:in", "lfo:out")).toBe(false)
@@ -55,7 +55,7 @@ test("inputs never start a cable and outputs never receive one", async () => {
 })
 
 test("an input takes one cable: patching a used input replaces its cable", async () => {
-  const view = mount(patchBay, { labels }, markup)
+  const view = mount(patchBay, { names }, markup)
   try {
     view.api.plug("lfo:out", "cutoff:in")
     view.api.plug("env:out", "cutoff:in")
@@ -68,7 +68,7 @@ test("an input takes one cable: patching a used input replaces its cable", async
 })
 
 test("Enter on an output starts a keyboard patch and Escape cancels it", async () => {
-  const view = mount(patchBay, { labels }, markup)
+  const view = mount(patchBay, { names }, markup)
   try {
     view.part("jack", "lfo:out")!.focus()
     await view.keys("Enter")
@@ -83,14 +83,14 @@ test("Enter on an output starts a keyboard patch and Escape cancels it", async (
 })
 
 test("renders on the server", () => {
-  checkServer(patchBay, { labels }, markup)
+  checkServer(patchBay, { names }, markup)
 })
 
 test("an agent patches by the names a person sees", async () => {
   const agent = createAgent()
   render(
-    <PatchBay aria-label="Patch bay" labels={labels}>
-      {Object.entries(labels).map(([port, label]) => (
+    <PatchBay aria-label="Patch bay" names={names}>
+      {Object.entries(names).map(([port, label]) => (
         <PatchBayJack key={port} port={port} label={label} />
       ))}
     </PatchBay>,

@@ -41,7 +41,7 @@ for (const [path, module] of Object.entries(modules)) {
     await settle()
     const unnamed = agent
       .snapshot()
-      .filter((entry) => !entry.offPage && !entry.label?.trim())
+      .filter((entry) => !entry.offPage && entry.component !== "closed" && !entry.label?.trim())
       .map((entry) => entry.component)
     expect(unnamed).toEqual([])
   })

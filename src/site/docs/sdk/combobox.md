@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -9,7 +9,7 @@ Props and callbacks are the same as below, as React props.
 - `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
 - `query?` (`string`): The input's text, which filters the list. Pass it to control it. Choosing an item sets it to the item's label, or empties it with `multiple`.
 - `defaultQuery?` (`string`): The input's text at first, when uncontrolled. Defaults to the selected item's label.
-- `onQueryChange?` (`((query: string, details: ChangeDetails<ComboboxQueryChangeReason>) => void)`): Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen.
+- `onQueryChange?` (`((query: string, details: TextChangeDetails<ComboboxQueryChangeReason>) => void)`): Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen. While an input method composes, `details.composing` is `true`; search once it's `false`.
 - `open?` (`boolean`): Whether the list is open. Pass it to control it.
 - `defaultOpen?` (`boolean`): Whether the list starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<ComboboxOpenChangeReason>) => void)`): Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -279,7 +279,7 @@ What render functions, state-based class names and slots receive, per part.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
 - `reset` (`none`): A form reset.
 - `restore` (`none`): The browser restored state, like after going back, or a saved value was read back from storage.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 Why the text changed:
 
@@ -288,7 +288,7 @@ Why the text changed:
 - `clear-press` (`MouseEvent | KeyboardEvent`): A Clear part was pressed, like on an input, a select or a combobox.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
 - `reset` (`none`): A form reset.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `close-press` (`MouseEvent | KeyboardEvent | SubmitEvent`): A Close part was pressed, or a form with `method="dialog"` was submitted.
 - `outside-press` (`MouseEvent`): A press outside the layer.
@@ -296,13 +296,14 @@ Why the text changed:
 - `window-blur` (`FocusEvent`): The window lost focus.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
 
 And why the list opened or closed:
 
 - `item-press` (`MouseEvent | KeyboardEvent`): A member of a collection was chosen: a menu item, a tab, a radio or a checkbox item.
 - `input-change` (`Event`): Typing, pasting or dropping changed a text field's value; in a combobox it can also open or close it, or Enter keeps the typed text as the value.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `close-press` (`MouseEvent | KeyboardEvent | SubmitEvent`): A Close part was pressed, or a form with `method="dialog"` was submitted.
 - `outside-press` (`MouseEvent`): A press outside the layer.
@@ -310,6 +311,7 @@ And why the list opened or closed:
 - `window-blur` (`FocusEvent`): The window lost focus.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
 
 With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 
@@ -342,16 +344,16 @@ Every write method takes an optional `{ reason, event }`, passed to the change c
 
 Callbacks get the new state first, then the details.
 
-| Prop                   | On               | Receives                                                      |
-| ---------------------- | ---------------- | ------------------------------------------------------------- |
-| `onValueChange`        | `Combobox`       | `(value, details)`: the new value, and the [reason](#reasons) |
-| `onQueryChange`        | `Combobox`       | `(query, details)`: the new text, and the [reason](#reasons)  |
-| `onOpenChange`         | `Combobox`       | `(open, details)`: the new state, and the [reason](#reasons)  |
-| `onOpenChangeComplete` | `Combobox`       | `(open)`, after the animation                                 |
-| `onHighlight`          | `Combobox`       | `(value, { index, event })`: the highlighted item and its row |
-| `onLoadMore`           | `Combobox`       | `()`, when the last item is reached                           |
-| `onDismissAttempt`     | `Combobox`       | `({ reason, event })`, when a dismissal was refused           |
-| `onCreate`             | `ComboboxCreate` | `(query)`: the text. Return a Promise to mark it pending      |
+| Prop                   | On               | Receives                                                                                    |
+| ---------------------- | ---------------- | ------------------------------------------------------------------------------------------- |
+| `onValueChange`        | `Combobox`       | `(value, details)`: the new value, and the [reason](#reasons)                               |
+| `onQueryChange`        | `Combobox`       | `(query, details)`: the new text, the [reason](#reasons) and whether it's still `composing` |
+| `onOpenChange`         | `Combobox`       | `(open, details)`: the new state, and the [reason](#reasons)                                |
+| `onOpenChangeComplete` | `Combobox`       | `(open)`, after the animation                                                               |
+| `onHighlight`          | `Combobox`       | `(value, { index, event })`: the highlighted item and its row                               |
+| `onLoadMore`           | `Combobox`       | `()`, when the last item is reached                                                         |
+| `onDismissAttempt`     | `Combobox`       | `({ reason, event })`, when a dismissal was refused                                         |
+| `onCreate`             | `ComboboxCreate` | `(query)`: the text. Return a Promise to mark it pending                                    |
 
 ## Accessibility
 
@@ -374,6 +376,7 @@ The combobox follows the [WAI-ARIA combobox pattern with list autocomplete](http
 
 - Is a combobox named by its label, with list autocomplete.
 - Typing opens the list with the items that match.
+- Text an input method is composing filters once it's committed.
 - Matching ignores case and accents.
 - ArrowDown opens the list.
 - Choosing with the keyboard leaves the caret after the text.

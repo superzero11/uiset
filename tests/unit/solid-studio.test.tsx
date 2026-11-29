@@ -53,13 +53,13 @@ test("a controlled knob follows its value", async () => {
   expect(screen.getByRole("slider", { name: "Level" }).getAttribute("aria-valuenow")).toBe("70")
 })
 
-const labels = { "lfo:out": "LFO out", "env:out": "Envelope out", "cutoff:in": "Cutoff in", "pitch:in": "Pitch in" }
+const names = { "lfo:out": "LFO out", "env:out": "Envelope out", "cutoff:in": "Cutoff in", "pitch:in": "Pitch in" }
 
 test("an agent patches by the names a person sees", async () => {
   const agent = createAgent()
   render(() => (
-    <PatchBay aria-label="Patch bay" labels={labels}>
-      <For each={Object.entries(labels)}>{([port, label]) => <PatchBayJack port={port} label={label} />}</For>
+    <PatchBay aria-label="Patch bay" names={names}>
+      <For each={Object.entries(names)}>{([port, label]) => <PatchBayJack port={port} label={label} />}</For>
     </PatchBay>
   ))
   await settle()
@@ -76,8 +76,8 @@ test("an agent patches by the names a person sees", async () => {
 test("a new cable leaves the jacks as they are", async () => {
   const [cables, setCables] = createSignal<{ from: string; to: string }[]>([])
   render(() => (
-    <PatchBay aria-label="Patch bay" labels={labels} value={cables()} onValueChange={setCables}>
-      <For each={Object.entries(labels)}>{([port, label]) => <PatchBayJack port={port} label={label} />}</For>
+    <PatchBay aria-label="Patch bay" names={names} value={cables()} onValueChange={setCables}>
+      <For each={Object.entries(names)}>{([port, label]) => <PatchBayJack port={port} label={label} />}</For>
     </PatchBay>
   ))
   await settle()

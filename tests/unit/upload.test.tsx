@@ -227,7 +227,7 @@ test("an agent finds each row's buttons by the file's name", async () => {
     await flush()
   })
   const labels = agent.snapshot().filter((e) => !e.offPage).map((e) => e.label)
-  for (const entry of agent.snapshot().filter((e) => !e.offPage && e.component !== "more"))
+  for (const entry of agent.snapshot().filter((e) => !e.offPage && e.component !== "more" && e.component !== "closed"))
     expect(entry.label, `${entry.component} ${entry.ref} has no name`).toBeTruthy()
   expect(labels).toContain("Retry export.csv")
   // The upload goes by its own label, not by "Choose files", which every file input says.

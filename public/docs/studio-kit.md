@@ -63,7 +63,8 @@ export function Synth() {
   the knob's name).
 - **PatchBay** owns the cables: `value` or `defaultValue` (`{ from, to }[]`) and
   `onValueChange`. A jack's `port` ends in `:out` or `:in`, and cables run from an out to an
-  in. `labels` maps ports to names for agents and descriptions; jacks' labels fill it in.
+  in. `names` maps each port to its name, for agents and descriptions; the jacks' labels fill
+  it in. (It was `labels` before 0.8.0: on a web element that hid the DOM's own `labels`.)
 - **Fader** is a vertical `Slider` with `label`; **LevelMeter** is a `Meter` with `label`
   and `value`.
 - **StepSequencer** is a multiple `ToggleGroup`: `value` is the steps that are on, `steps`

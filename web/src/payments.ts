@@ -183,9 +183,9 @@ class UISetOrderSummary extends Evented<UISetOrderSummaryEvents>() {
               h(
                 "ui-number-input-group",
                 null,
-                h("ui-number-input-decrement", null, h("button", { type: "button", "aria-label": "Decrease" })),
+                h("ui-number-input-decrement", null, h("button", { type: "button", "aria-label": words.oneFewer(line.name) })),
                 h("ui-number-input-control", null, h("input", { "aria-label": words.quantity(line.name) })),
-                h("ui-number-input-increment", null, h("button", { type: "button", "aria-label": "Increase" })),
+                h("ui-number-input-increment", null, h("button", { type: "button", "aria-label": words.oneMore(line.name) })),
               ),
             ) as HTMLElement & { value: number | null }
             stepper.value = line.quantity

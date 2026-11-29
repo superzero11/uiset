@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -39,7 +39,7 @@ Dims the page behind a modal dialog. Renders a `div`.
 ### DialogContent
 
 - `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
-- `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears.
+- `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the dialog closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the dialog stays in the page, hidden, while closed. Its content keeps its state between opens.
 - `inline?` (`boolean`): Renders the dialog and its backdrop where they are in the page instead of above it, so it can stay inside a frame, like an app preview. Pair it with `modal="trap-focus"` to keep the rest of the page usable. A `container` on the dialog still moves its backdrop, so leave it off.
@@ -111,13 +111,13 @@ What render functions, state-based class names and slots receive, per part.
 - `action` (`MouseEvent | KeyboardEvent`): A Close part's `action` finished.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 For a payload change, it says what opened the dialog or took it over.
 
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 The dismissals `dismissible` can refuse:
 
@@ -201,6 +201,7 @@ The trigger is a button that opens a dialog, and the dialog follows the [WAI-ARI
 - The close button closes the dialog and returns focus to the trigger.
 - A virtual click from a screen reader moves focus into the dialog.
 - A touch press focuses the dialog itself, so no on-screen keyboard appears.
+- A touch press focuses the element initialFocus names.
 - Pressing a button inside keeps the dialog open.
 
 **Dismissal**
@@ -219,7 +220,8 @@ The trigger is a button that opens a dialog, and the dialog follows the [WAI-ARI
 - A dialog styled only with ::backdrop closes when the backdrop is pressed.
 - With closeOnOutsidePress false, pressing the backdrop keeps the dialog open.
 - Pressing a nested dialog's backdrop closes only the nested dialog.
-- While the dialog animates out, a press on its backdrop doesn't reach the page.
+- While a dialog a backdrop press closed animates out, the next press there doesn't reach the page.
+- While a dialog closed with Escape animates out, a press on its backdrop reaches the page.
 - Escape right after opening a nested dialog closes only the nested one.
 
 **Modal**

@@ -1,15 +1,15 @@
 import type { ComponentProps } from "@solidjs/web"
-import { omit } from "solid-js"
 import { Progress as ProgressRoot, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@ui-sdk/solid/progress"
 
 function Progress(props: ComponentProps<typeof ProgressRoot>) {
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <ProgressRoot {...props} />
   return (
-    <ProgressRoot {...omit(props, "children")}>
-      {props.children ?? (
-        <ProgressTrack>
-          <ProgressIndicator />
-        </ProgressTrack>
-      )}
+    <ProgressRoot {...props}>
+      <ProgressTrack>
+        <ProgressIndicator />
+      </ProgressTrack>
     </ProgressRoot>
   )
 }
@@ -18,9 +18,12 @@ function Progress(props: ComponentProps<typeof ProgressRoot>) {
 // (unknown), a quarter of it turns, and holds still for reduced motion. Its children are
 // ProgressValue (the default) and ProgressLabel.
 function ProgressRing(props: ComponentProps<typeof ProgressRoot>) {
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <ProgressRoot data-shape="ring" {...props} />
   return (
-    <ProgressRoot data-shape="ring" {...omit(props, "children")}>
-      {props.children ?? <ProgressValue />}
+    <ProgressRoot data-shape="ring" {...props}>
+      <ProgressValue />
     </ProgressRoot>
   )
 }

@@ -14,15 +14,19 @@ type PatchReason = "drag" | "connect-key" | "imperative"
 type PatchBayOptions = {
   value?: Cable[]
   defaultValue?: Cable[]
-  labels?: Record<string, string>
+  /**
+   * Each port's name, for agents and the "Patched to …" descriptions. Not `labels`: on a
+   * web element that would hide the DOM's own `labels`, which UI SDK reads to name it.
+   */
+  names?: Record<string, string>
   onValueChange?: (cables: Cable[], details: ChangeDetails<PatchReason>) => void
 }
 
 const isOut = (key: string) => key.endsWith(":out")
 const isIn = (key: string) => key.endsWith(":in")
 
-function describe(cables: Cable[], key: string, labels: Record<string, string>) {
-  const name = (port: string) => labels[port] ?? port
+function describe(cables: Cable[], key: string, names: Record<string, string>) {
+  const name = (port: string) => names[port] ?? port
   const peers = cables
     .filter((cable) => cable.from === key || cable.to === key)
     .map((cable) => name(cable.from === key ? cable.to : cable.from))
@@ -35,31 +39,31 @@ const patchBay = definePrimitive({
   options: {
     value: "value",
     defaultValue: "value",
-    labels: "value",
+    names: "value",
     onValueChange: "callback",
   },
   controlled: ["value"],
   live: ["connecting"],
   state: (options: PatchBayOptions) => ({
     value: options.value ?? options.defaultValue ?? ([] as Cable[]),
-    labels: options.labels ?? ({} as Record<string, string>),
+    names: options.names ?? ({} as Record<string, string>),
     connecting: null as ConnectDraft | null,
   }),
   sync: (options) => ({
     ...(options.value === undefined ? {} : { value: options.value }),
-    labels: options.labels ?? {},
+    names: options.names ?? {},
   }),
   api: (context) => {
     const change = createChange(context)
     let surface: HTMLElement | null = null
 
-    const label = (key: string) => context.store.get().labels[key] ?? key
+    const label = (key: string) => context.store.get().names[key] ?? key
     const resolve = (name: string) => {
-      const { labels } = context.store.get()
-      if (name in labels) return name
+      const { names } = context.store.get()
+      if (name in names) return name
       const wanted = name.trim().toLowerCase()
       return (
-        Object.keys(labels).find((key) => labels[key]!.toLowerCase() === wanted) ?? name
+        Object.keys(names).find((key) => names[key]!.toLowerCase() === wanted) ?? name
       )
     }
     // An input takes one cable, so patching into a used input replaces its cable.
@@ -94,7 +98,7 @@ const patchBay = definePrimitive({
         surface = el
       },
       ports: () =>
-        Object.entries(context.store.get().labels).map(([value, text]) => ({
+        Object.entries(context.store.get().names).map(([value, text]) => ({
           value,
           label: text,
         })),
@@ -148,7 +152,7 @@ const patchBay = definePrimitive({
         )
           ? ""
           : undefined,
-        "aria-description": describe(state.value, key, state.labels),
+        "aria-description": describe(state.value, key, state.names),
       }),
       live: live((state, { api, key }) => ({
         "data-connect": api.wiring.role(state, key),

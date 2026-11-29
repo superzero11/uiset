@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import { lint, type FileRule, type RepoContext, type RepoRule } from "../../scripts/lint/core.ts"
-import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, noHandRolledRoles, noImportant, noOnly, pinUiSdk, relativeImports, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
+import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, relativeImports, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
 import { rules } from "../../scripts/lint/rules/index.ts"
 import { rulesOfHooks } from "../../scripts/lint/hooks.ts"
 import { facts } from "../../src/site/facts.ts"
@@ -77,6 +77,12 @@ describe("code rules", () => {
     "solid/src/terminal.tsx",
     `return usePart(handle, "root", undefined, {\n  children: () => (\n    <>\n      <Show when={unseen()}>…</Show>\n    </>\n  ),\n})`,
     `return usePart(handle, "root", undefined, {\n  get children() {\n    return <Show when={unseen()}>…</Show>\n  },\n})\nusePart(handle, "root", undefined, { children: (state: { lanes: Lanes }) => <Lanes lanes={state.lanes} /> })`,
+  )
+  fileRule(
+    solidDefaultChildren,
+    "solid/src/switch.tsx",
+    `return <SwitchRoot {...omit(props, "children")}>{props.children ?? <SwitchThumb />}</SwitchRoot>`,
+    `if ("children" in props) return <SwitchRoot {...props} />\nreturn (\n  <SwitchRoot {...props}>\n    <SwitchThumb />\n  </SwitchRoot>\n)\n<li>{props.label ?? "Untitled"}</li>`,
   )
   fileRule(
     noDialogInForm,

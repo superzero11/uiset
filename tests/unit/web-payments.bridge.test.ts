@@ -32,7 +32,7 @@ test("the order lists its lines and adds them up; a stepper changes a line and t
   expect(within(summary()).getAllByRole("listitem")).toHaveLength(3)
   expect(total()).toBe("$121.99")
   expect(order().total).toBe(121.99)
-  await userEvent.click(within(summary()).getAllByRole("button", { name: "Increase" })[0]!)
+  await userEvent.click(within(summary()).getAllByRole("button", { name: /^One more / })[0]!)
   await settle()
   expect(total()).toBe("$140.49")
   expect(screen.getByRole("button", { name: "Pay $140.49" })).toBeTruthy()

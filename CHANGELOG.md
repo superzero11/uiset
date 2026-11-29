@@ -10,7 +10,39 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 
 ## Unreleased
 
+### Changed
+
+- **UI SDK `0.1.0-beta.20`** (from beta.16). Every item now pins `@ui-sdk/core`,
+  `@ui-sdk/react`, `@ui-sdk/web` and `@ui-sdk/solid` at `0.1.0-beta.20`, and `@uiset/web` has
+  the new peer versions. To take it, add your items again and update the `@ui-sdk/*`
+  versions in your package.json. Its agent bridge changed the most: a step that changes
+  nothing fails, a number outside a control's range is refused instead of clamped, a field's
+  errors read as their text, a closed web popup is named by its trigger as in React, and the
+  snapshot ends with a `closed` entry naming the closed tabs and sections.
+- **The patch bay's `labels` is now `names`**, in React, Solid and Web Components. On
+  `<uiset-patch-bay>` a `labels` property hid the DOM's own `labels`, which UI SDK beta.20
+  reads to name a component, so a page with a patch bay gave agents no snapshot at all.
+  To take it: `<PatchBay labels={…}>` becomes `<PatchBay names={…}>`, and `bay.labels = …`
+  becomes `bay.names = …`. Pages that let the jacks' labels name the ports change nothing.
+- **Dialogs animate out again.** UI SDK beta.20 fixed [#928](https://github.com/vercel-labs/ui/issues/928):
+  a press on the page while a modal dialog was leaving was lost, so UISet's dialogs left at
+  once. Now each skin's closing plays, and a press during it lands.
+- **An order's quantity buttons name their line**: "One more Stoneware mug" and "One fewer
+  Stoneware mug", not "Increase" and "Decrease" on every line, which beta.20's agent lists
+  as look-alikes. `payments` (React, Solid) and `<uiset-order-summary>`; the words are
+  `oneMore` and `oneFewer` in the payment words.
+- **`agent-check` and the Agent Console** leave the snapshot's new `closed` entry out, as they
+  do its `more` entry: it isn't a control. `agent-check` scored pages with closed tabs or
+  sections below 100 on beta.20 without it.
+
 ### In progress
+
+- **Solid on UI SDK beta.20: default parts hydrate.** Thirteen Solid wrappers (select,
+  checkbox, switch, radio, rating, progress, meter, calendar, color picker, number input,
+  one-time code, pagination, password input) chose their default parts inside their
+  children, which beta.20 built on a pass the server didn't make: every server-rendered
+  page with one logged hydration key misses and rebuilt those parts. They now choose the
+  default first, as plain JSX, and lint `solid/default-children-as-jsx` keeps it that way.
 
 - **Solid: Studio.** The knob, fader, level meter, step sequencer and patch bay in Solid, on the
   Studio kit's shared primitives, a preview in the docs like the rest of `@uiset/solid`.

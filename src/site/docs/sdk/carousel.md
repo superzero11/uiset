@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -21,6 +21,7 @@ Props and callbacks are the same as below, as React props.
 - `skipSnaps?` (`boolean`): Whether a fast swipe can pass over pages. Without it, one swipe moves one page.
 - `dragFree?` (`boolean`): Whether swipes and drags coast to wherever they stop instead of a page. The nearest page becomes the current one.
 - `drag?` (`boolean`): Whether swiping, dragging and scrolling move the slides. Without it, only the parts, keys and controllers do.
+- `disabled?` (`boolean`): Whether it stops being a carousel for now, like at a breakpoint where the slides lay out as a grid. The parts drop their roles, inline styles and listeners, and the controls hide.
 - `controller?` (`object`): Pages the carousel from anywhere. Create one with `createCarouselController()`.
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
 
@@ -113,7 +114,7 @@ What render functions, state-based class names and slots receive, per part.
 - `scroll` (`Event | undefined`): The user scrolled a carousel some other way: a wheel, a trackpad, a scrollbar, or the browser bringing focus or a find in page into view.
 - `timeout` (`none`): A duration ran out, like a toast's, or a rotating carousel's interval.
 - `content-resize` (`none`): The content or the screen changed size, and the drawer's snap point or the carousel's page went away, so it moved to the nearest one.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 And why rotation started or stopped.
 
@@ -123,7 +124,7 @@ And why rotation started or stopped.
 - `list-navigation` (`KeyboardEvent`): Arrow, Home or End keys moved the selection, typing picked an item, or Ctrl or ⌘ with A selected every item of a listbox.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
 - `scroll` (`Event | undefined`): The user scrolled a carousel some other way: a wheel, a trackpad, a scrollbar, or the browser bringing focus or a find in page into view.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 - `toggle-press` (`MouseEvent | KeyboardEvent`): A toggle was pressed: a password input's, which shows or hides the password, or a carousel's, which starts or stops rotation.
 - `focus-in` (`FocusEvent`): Keyboard focus moved into the component, which stops a rotating carousel, as the carousel pattern asks, or onto a canvas item, which brought it into view, or onto a calendar's day another way, like a screen reader's.
 
@@ -183,6 +184,7 @@ Fields and widgets inside slides keep their arrow keys: a text field's caret mov
 - The carousel is a named region described as a carousel.
 - Each slide is a group described as a slide.
 - The first slide shows first.
+- The content lays its slides out as --carousel-display says.
 
 **Previous and next**
 
@@ -216,6 +218,8 @@ Fields and widgets inside slides keep their arrow keys: a text field's caret mov
 - Previous and Next are never disabled.
 - Next on the last slide carries on the same way to the first.
 - Pressing Next quickly keeps going forward, round past the last slide.
+- A loop with too few slides to go round says so in development.
+- Next pressed faster than the slides land never scrolls back.
 - A mouse drag back from the first slide shows the last.
 - With three slides to a view, the last slide shows before the first.
 - A vertical carousel drags down from the first slide to the last.
@@ -270,6 +274,13 @@ Beyond the baseline:
 - With loop, a wheel back from the first slide scrolls natively to the last.
 - --carousel-progress on the root follows the slides, for progress bars in CSS.
 - With loop, --carousel-progress goes round, whatever the track's rotation.
+- Disabled, it's no carousel until it's turned back on, like at a breakpoint.
+- Turned off while a finger is down, it rotates again once it's back on.
+- --carousel-item-progress on each slide says how far it is from rest.
+- With loop, --carousel-item-progress follows the slides round.
+- A press on a slide peeking in at the edge pages to it.
+- A press on a control laid over a peeking slide doesn't page.
+- With loop, a press on the slide peeking in before the first pages back round to it.
 - Next outside the carousel works through its controller.
 
 **Rotation**

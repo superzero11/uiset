@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -11,7 +11,7 @@ Props and callbacks are the same as below, as React props.
 - `onValueChange?` (`((value: string | null, details: CommandValueChangeDetails) => void)`): Runs when the highlight moves: arrow keys, the pointer, typing, a page change or a controller. `details.index` says where the command is, for virtualized lists.
 - `query?` (`string`): The search text, which filters the commands. Pass it to control it.
 - `defaultQuery?` (`string`): The search text at first, when uncontrolled.
-- `onQueryChange?` (`((query: string, details: ChangeDetails<CommandQueryChangeReason>) => void)`): Runs when the search text wants to change: typing, opening a page, going back, or a controller.
+- `onQueryChange?` (`((query: string, details: TextChangeDetails<CommandQueryChangeReason>) => void)`): Runs when the search text wants to change: typing, opening a page, going back, or a controller.
 - `pages?` (`string[]`): The stack of open pages, from the first page opened to the current one. Pass it to control it.
 - `defaultPages?` (`string[]`): The pages open at first, when uncontrolled.
 - `onPagesChange?` (`((pages: string[], details: ChangeDetails<CommandPagesChangeReason>) => void)`): Runs when a page opens or Backspace or Escape goes back.
@@ -156,7 +156,7 @@ Why the highlighted command changed:
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
 - `item-removed` (`none`): The selected item left the page, and another was picked.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 Why the search text changed:
 
@@ -165,7 +165,7 @@ Why the search text changed:
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 And why the stack of pages changed:
 
@@ -173,7 +173,7 @@ And why the stack of pages changed:
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ### Controller
 
@@ -194,14 +194,14 @@ Create one with `createCommandController()` and pass it as `controller`.
 
 Callbacks get the new state first, then the details.
 
-| Prop            | On            | Receives                                                                              |
-| --------------- | ------------- | ------------------------------------------------------------------------------------- |
-| `onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](#reasons) and its `index`   |
-| `onQueryChange` | `Command`     | `(query, details)`: the new text, and the [reason](#reasons)                          |
-| `onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](#reasons)                         |
-| `onAction`      | `Command`     | `(value, { event })`: the command that ran. Return a Promise to mark it pending       |
-| `onLoadMore`    | `Command`     | `()`, when the last command is reached                                                |
-| `onSelect`      | `CommandItem` | `(event)`: before `onAction`. `preventDefault()` skips it. A Promise marks it pending |
+| Prop            | On            | Receives                                                                                    |
+| --------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| `onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](#reasons) and its `index`         |
+| `onQueryChange` | `Command`     | `(query, details)`: the new text, the [reason](#reasons) and whether it's still `composing` |
+| `onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](#reasons)                               |
+| `onAction`      | `Command`     | `(value, { event })`: the command that ran. Return a Promise to mark it pending             |
+| `onLoadMore`    | `Command`     | `()`, when the last command is reached                                                      |
+| `onSelect`      | `CommandItem` | `(event)`: before `onAction`. `preventDefault()` skips it. A Promise marks it pending       |
 
 ## Accessibility
 

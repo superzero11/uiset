@@ -33,7 +33,7 @@ type PatchBayElement = UiElement<UISetPatchBayEvents> & {
   /** The cables. Setting it fires no event. */
   value: Cable[]
   /** Port names for agents and descriptions; from the jacks' `aria-label`s unless you set it. */
-  labels?: Record<string, string>
+  names?: Record<string, string>
   /** Plug and unplug by port value or by name. Each throws, saying why, when it can't. */
   api?: { plug: (from: string, to: string) => boolean; unplug: (from: string, to: string) => boolean; clear: () => boolean }
 }
@@ -89,20 +89,20 @@ function defineStudio() {
 }
 
 // Ports are named by their jacks' labels, for agents and the "Patched to …" descriptions,
-// unless the page sets `labels` itself.
+// unless the page sets `names` itself.
 const ours = new WeakSet<object>()
 function nameJacks(el: HTMLElement) {
-  const bay = el as HTMLElement & { labels?: Record<string, string> }
+  const bay = el as HTMLElement & { names?: Record<string, string> }
   const update = () => {
-    if (bay.labels && !ours.has(bay.labels)) return
-    const labels: Record<string, string> = {}
+    if (bay.names && !ours.has(bay.names)) return
+    const names: Record<string, string> = {}
     for (const jack of el.querySelectorAll("uiset-patch-bay-jack[value]")) {
       const name = jack.querySelector("button")?.getAttribute("aria-label") ?? jack.textContent?.trim()
-      if (name) labels[jack.getAttribute("value")!] = name
+      if (name) names[jack.getAttribute("value")!] = name
     }
-    if (bay.labels && JSON.stringify(bay.labels) === JSON.stringify(labels)) return
-    ours.add(labels)
-    bay.labels = labels
+    if (bay.names && JSON.stringify(bay.names) === JSON.stringify(names)) return
+    ours.add(names)
+    bay.names = names
   }
   update()
   const observer = new MutationObserver(update)

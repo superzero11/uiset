@@ -1,5 +1,4 @@
 import type { ComponentProps } from "@solidjs/web"
-import { omit } from "solid-js"
 import {
   Calendar as CalendarRoot,
   CalendarDay,
@@ -13,19 +12,20 @@ import {
 } from "@ui-sdk/solid/calendar"
 
 function Calendar(props: ComponentProps<typeof CalendarRoot>) {
+  // No children: the default, as plain JSX. Chosen inside the children
+  // (`props.children ?? …`), it was built on a pass the server didn't make (UI SDK beta.19).
+  if ("children" in props) return <CalendarRoot {...props} />
   return (
-    <CalendarRoot {...omit(props, "children")}>
-      {props.children ?? (
-        <>
-          <CalendarPrevious />
-          <CalendarHeading />
-          <CalendarNext />
-          <CalendarGrid>
-            <CalendarWeekdays>{(index) => <CalendarWeekday index={index} />}</CalendarWeekdays>
-            <CalendarWeeks>{(cell) => <CalendarDay value={cell.date} />}</CalendarWeeks>
-          </CalendarGrid>
-        </>
-      )}
+    <CalendarRoot {...props}>
+      <>
+        <CalendarPrevious />
+        <CalendarHeading />
+        <CalendarNext />
+        <CalendarGrid>
+          <CalendarWeekdays>{(index) => <CalendarWeekday index={index} />}</CalendarWeekdays>
+          <CalendarWeeks>{(cell) => <CalendarDay value={cell.date} />}</CalendarWeeks>
+        </CalendarGrid>
+      </>
     </CalendarRoot>
   )
 }

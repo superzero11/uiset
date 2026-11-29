@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -84,7 +84,7 @@
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
 - `escape-key` (`KeyboardEvent`): Escape, or a submenu's close key (ArrowLeft in left-to-right layouts).
 - `action` (`MouseEvent | KeyboardEvent`): A Close part's `action` finished.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 ## Accessibility
 
@@ -153,6 +153,7 @@ Every line below is an automated test.
 **Over a modal dialog**
 
 - A toast shown from a modal dialog is visible, usable and above it.
+- A toast stays above a dialog opened after it, and leaves a page's own popover alone.
 
 **Updates after closing**
 

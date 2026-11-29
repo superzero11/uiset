@@ -1,9 +1,16 @@
 import type { ComponentProps } from "@solidjs/web"
-import { omit } from "solid-js"
 import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger as SelectTriggerRoot, SelectValue } from "@ui-sdk/solid/select"
 
 function SelectTrigger(props: ComponentProps<typeof SelectTriggerRoot>) {
-  return <SelectTriggerRoot {...omit(props, "children")}>{props.children ?? <SelectValue />}</SelectTriggerRoot>
+  // With no children the trigger shows the value, written as plain JSX: a default chosen inside
+  // the children (`props.children ?? <SelectValue />`) was built on a pass the server didn't
+  // make (UI SDK beta.19), and hydration missed it.
+  if ("children" in props) return <SelectTriggerRoot {...props} />
+  return (
+    <SelectTriggerRoot {...props}>
+      <SelectValue />
+    </SelectTriggerRoot>
+  )
 }
 
 export { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue }

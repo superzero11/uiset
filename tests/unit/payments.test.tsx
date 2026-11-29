@@ -66,7 +66,7 @@ test("the summary lists each line, takes a discount code or says why not, and ad
   expect(total()).toBe("$96.49")
   await userEvent.click(within(summary).getByRole("button", { name: "Remove the code WELCOME" }))
   expect(total()).toBe("$106.49")
-  await userEvent.click(within(summary).getAllByRole("button", { name: "Increase" })[0]!)
+  await userEvent.click(within(summary).getAllByRole("button", { name: /^One more / })[0]!)
   expect(total()).toBe("$124.99")
 })
 

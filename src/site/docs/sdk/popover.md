@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.16, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -42,7 +42,7 @@ A trigger outside the popover also takes `controller`.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
 - `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
-- `initialFocus?` (`PopoverInitialFocus`): Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears.
+- `initialFocus?` (`PopoverInitialFocus`): Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the popover closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the popover stays in the page, hidden, while closed. Its content keeps its state between opens.
 - `inline?` (`boolean`): Renders the popover where it is in the page instead of above it, inside its parent's layout and stacking, and leaves placing it to your CSS: `side`, `align` and the offsets don't apply.
@@ -105,14 +105,15 @@ What render functions, state-based class names and slots receive, per part.
 - `back` (`Event`): Going back: the Android back button or gesture, or Backspace in an empty command input, which returns to the previous page.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
 - `swipe` (`TouchEvent | PointerEvent`): A swipe gesture: a finger, mouse or pen dragged it.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `anchor-hidden` (`none`): The element the popup sits beside stopped rendering, like a trigger a breakpoint hides.
+- `imperative` (`none`): A controller or `api` call.
 
 For a payload change, it says what opened the popover or took it over.
 
 - `trigger-press` (`MouseEvent | KeyboardEvent | TouchEvent`): Click, tap, Enter or Space on the part that opens, closes or toggles. Arrow keys that open a menu or submenu count too. A tap on a combobox's input that opens a sheet reports its `touchend`.
 - `trigger-hover` (`PointerEvent`): The pointer rested on a trigger, or left it, with hover opening.
 - `shortcut` (`KeyboardEvent`): A keyboard shortcut, like a trigger's `shortcut`.
-- `imperative` (`none`): A controller or `api` call, or a property set on a web component.
+- `imperative` (`none`): A controller or `api` call.
 
 With `dismissible` false, the refused dismissals `onDismissAttempt` reports:
 
@@ -162,6 +163,7 @@ Every line below is an automated test.
 - Click on the open trigger closes the popover.
 - Enter opens the popover.
 - Space opens the popover.
+- The popover closes when its trigger stops rendering, and stays closed when it's back.
 - Points to the popover it controls while open.
 
 **Focus**
@@ -228,6 +230,9 @@ Additional behaviors:
 - Without a title, the trigger names the popover.
 - Tab from the trigger of a popover opened by hover moves into it.
 - A controller opens the popover from anywhere and moves focus in.
+- With no trigger, Shift+Tab from the first field goes back to where it opened from.
+- Tab past the last control closes the popover when nothing on the page follows.
+- A control that turns disabled after Tab reaches it keeps the popover open.
 - A popover open from the start leaves focus alone.
 - Modal popovers make the rest of the page inert and restore it exactly.
 - Live regions keep announcing while a modal popover makes the page inert.

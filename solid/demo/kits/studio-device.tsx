@@ -114,7 +114,7 @@ function StudioDevice() {
 
   return (
     <div class="rack" onPointerDown={() => synth.unlock()}>
-      <PatchBay aria-label="Patch bay" labels={ports} value={patches()} onValueChange={(next: Cable[]) => setPatches(next)} class="rack-modules">
+      <PatchBay aria-label="Patch bay" names={ports} value={patches()} onValueChange={(next: Cable[]) => setPatches(next)} class="rack-modules">
         <section class="rack-module" aria-labelledby="osc-title">
           <h3 id="osc-title">Oscillator</h3>
           <SegmentedControl aria-label="Wave" value={wave()} onValueChange={(value) => value && setWave(value as Wave)}>

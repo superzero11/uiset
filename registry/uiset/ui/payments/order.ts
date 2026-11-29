@@ -56,6 +56,9 @@ type PaymentMessages = {
   taxLater: string
   total: string
   quantity: (name: string) => string
+  /** A line's steppers: each names its line, so an agent tells three lines' buttons apart. */
+  oneMore: (name: string) => string
+  oneFewer: (name: string) => string
   quantityShort: (quantity: number) => string
   discountCode: string
   apply: string
@@ -91,6 +94,8 @@ const paymentMessages: PaymentMessages = {
   taxLater: "Calculated at the next step",
   total: "Total",
   quantity: (name) => `Quantity of ${name}`,
+  oneMore: (name) => `One more ${name}`,
+  oneFewer: (name) => `One fewer ${name}`,
   quantityShort: (quantity) => `Qty ${quantity}`,
   discountCode: "Discount code",
   apply: "Apply",
