@@ -92,7 +92,7 @@ Project skills live in `.claude/skills/` (installed with `npx skills add`, pinne
 ## Commands
 
 `pnpm dev` · `pnpm lint` (the project lint, React's rules of hooks included; `--rules` lists why each rule exists) · `pnpm check`
-(lint + typecheck + unit + e2e) · `pnpm registry:build` ·
+(lint + typecheck + unit + builds + e2e) · `pnpm registry:build` · `pnpm solid:build` (`@uiset/solid` into `solid/dist`, checked as npm packs it) ·
 `scripts/install-test.sh` (fresh-app install, typecheck and build).
 `tests/e2e/controls.spec.ts` presses every control on every page of the site and fails on any
 error; `SWEEP_PATHS=/,/kits` runs it on those pages only. Press the controls of any page you

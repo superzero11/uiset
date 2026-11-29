@@ -1,0 +1,13 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "allowImportingTsExtensions": false,
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "rootDir": "..",
+    "outDir": "dist/source"
+  },
+  "include": ["src"]
+}

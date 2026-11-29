@@ -1,7 +1,7 @@
 // What an invoice is, its sums and the status it shows, shared by the React template and the
 // web page. Amounts are in the currency's main unit; sums are made in whole minor units.
 import type { AddressValue } from "../address/address"
-import { moneyFormat, orderTotals, type OrderDiscount, type OrderLine } from "../payments/order"
+import { moneyFormat, orderTotals, type OrderDiscount, type OrderLine, type OrderTotals } from "../payments/order"
 
 type InvoiceParty = {
   address: AddressValue
@@ -30,7 +30,8 @@ type Invoice = {
 }
 
 /** The invoice's sums: the tax is the rate on the lines after the discount, in whole cents. */
-function invoiceTotals(invoice: Invoice, locale?: string) {
+// Typed here, so a package's declarations name the type by this file, not by whatever re-exports it.
+function invoiceTotals(invoice: Invoice, locale?: string): OrderTotals {
   const { decimals } = moneyFormat(invoice.currency, locale)
   const goods = orderTotals(invoice.lines, { discount: invoice.discount, decimals }).total
   const unit = 10 ** decimals

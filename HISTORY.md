@@ -3312,3 +3312,15 @@ vercel-labs/ui#905 (2026-11-19).
   tests run from the repo root and didn't see it. The peers are listed again as dev
   dependencies at the repo's versions; from a cold cache the Agent Console page fails
   without them and passes with them.
+- 2026-11-29 — **Solid, phase 5, step 2: the builds.** `pnpm solid:build` writes
+  `solid/dist`: the compiled build for tools without Solid's `solid` condition (Vite library
+  mode, a module per view, one `uiset.css`), and the source for that condition (TypeScript
+  7, JSX kept, at the repo's own paths so `solid/src` and `registry/` imports hold), with
+  the stylesheets the views reach. The walk now follows a stylesheet's `@import`: without it,
+  uiset.css's tokens, base and five skins would have been left out. Then it checks the files
+  `npm pack` ships: export targets, relative imports (none may leave the package), and
+  every imported package declared. On the real tarball it caught the invoice model's
+  declaration naming its return type through the repo's `@` alias; the function has an
+  explicit `OrderTotals` now. Its tests: a sound package and each fault; five mutations
+  (exports, leaving, dev dependencies, CSS `@import`, template strings), all caught. 131
+  exports, 627 files, 932 kB packed. `prepublishOnly` builds it; `pnpm check` runs it.

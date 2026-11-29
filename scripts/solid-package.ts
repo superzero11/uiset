@@ -28,9 +28,26 @@ const entry = (name: string) => ({
 })
 
 const IMPORT = /(?:^|[\s;])(?:import|export)\s+(type\s+)?(?:[^"';]*?\sfrom\s+)?["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)/g
+// A stylesheet's own imports: uiset.css brings the tokens, the base and every skin this way.
+const CSS_IMPORT = /@import\s+(?:url\(\s*)?["']([^"']+)["']/g
 
-/** Every package the views reach, by following their relative imports through the repo. */
-function reached(read: (path: string) => string | undefined, files: Set<string>, starts: string[]) {
+/** A file's imports: TypeScript and JavaScript (`import`, `export … from`, `import()`) or CSS `@import`. */
+export function importsOf(path: string, source: string) {
+  // Template strings and comments can hold code that isn't imported, like the IDE's sample files.
+  const text = source.replace(/`(?:\\[\s\S]|[^`\\])*`/g, "``").replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm, "$1")
+  return path.endsWith(".css")
+    ? [...text.matchAll(CSS_IMPORT)].map((m) => ({ spec: m[1]!, typeOnly: false }))
+    : [...text.matchAll(IMPORT)].map((m) => ({ spec: m[2] ?? m[3]!, typeOnly: Boolean(m[1]) }))
+}
+
+/** The package an import names: `@ui-sdk/solid` for `@ui-sdk/solid/button`. */
+export const packageName = (spec: string) => (spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]!)
+
+/**
+ * What the views reach, following their relative imports through the repo: the packages, each
+ * with a file that imports it, and the repo's files (TypeScript and CSS) the package is built from.
+ */
+export function reached(read: (path: string) => string | undefined, files: Set<string>, starts: string[]) {
   const found = new Map<string, string>()
   const seen = new Set<string>()
   const resolve = (from: string, spec: string) => {
@@ -40,24 +57,24 @@ function reached(read: (path: string) => string | undefined, files: Set<string>,
   const visit = (path: string) => {
     if (seen.has(path) || !path.match(/\.(tsx?|css)$/)) return
     seen.add(path)
-    // Template strings and comments can hold code that isn't imported, like the IDE's sample files.
-    const text = (read(path) ?? "").replace(/`(?:\\[\s\S]|[^`\\])*`/g, "``").replace(/\/\*[\s\S]*?\*\/|(^|\s)\/\/.*$/gm, "$1")
-    for (const m of text.matchAll(IMPORT)) {
-      const spec = m[2] ?? m[3]!
-      if (m[1]) continue // a type-only import brings nothing at runtime
+    for (const { spec, typeOnly } of importsOf(path, read(path) ?? "")) {
+      if (typeOnly) continue // a type-only import brings nothing at runtime
       if (spec.startsWith(".")) {
         const next = resolve(path, spec)
         if (!next) throw new Error(`${path}: "${spec}" isn't a file in the repo`)
         visit(next)
       } else if (!spec.startsWith("node:")) {
-        const name = spec.startsWith("@") ? spec.split("/").slice(0, 2).join("/") : spec.split("/")[0]!
+        const name = packageName(spec)
         if (!found.has(name)) found.set(name, path)
       }
     }
   }
   for (const start of starts) visit(start)
-  return found
+  return { packages: found, files: seen }
 }
+
+/** The views' files: `solid/src/<name>.tsx` for each Solid view with a React one. */
+export const viewFiles = (all: string[]) => views(all).map((name) => `solid/src/${name}.tsx`)
 
 type Json = Record<string, unknown>
 
@@ -68,7 +85,7 @@ export function solidPackage(read: (path: string) => string | undefined, all: st
   const pinned = { ...root.devDependencies, ...root.dependencies }
   const names = views(all)
   const files = new Set(all)
-  const packages = reached(read, files, names.map((name) => `solid/src/${name}.tsx`))
+  const { packages } = reached(read, files, viewFiles(all))
 
   const peers: Record<string, string> = {}
   const dependencies: Record<string, string> = {}
@@ -102,6 +119,7 @@ export function solidPackage(read: (path: string) => string | undefined, all: st
     sideEffects: ["**/*.css", "./dist/source/solid/src/uiset.jsx", "./dist/uiset.js"],
     types: entry("uiset").types,
     exports,
+    scripts: { prepublishOnly: "cd .. && pnpm solid:build" },
     peerDependencies: peers,
     ...(peers.shiki ? { peerDependenciesMeta: { shiki: { optional: true } } } : {}),
     dependencies,

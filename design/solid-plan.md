@@ -229,7 +229,19 @@ in one release with `@uiset/web`.
    `dependencies` and `devDependencies`, not its peers, so the peers are listed again as dev
    dependencies at the repo's versions (without them, `@ui-sdk/solid` was pre-bundled with
    React's JSX and the pages broke).
-2. The source and compiled builds; the tarball test.
+2. The source and compiled builds; the tarball test. **Done (2026-11-29):** `pnpm solid:build`
+   (`scripts/solid-build.ts`) writes the compiled build (`solid/vite.package.config.ts`: a
+   module per view, shared chunks, every package external, one `uiset.css`), then the source
+   (`solid/tsconfig.build.json`: TypeScript 7 with `jsx: "preserve"`, `.jsx`, `.js` and
+   `.d.ts` at the repo's paths) and the 39 stylesheets the views reach, `@import`s
+   followed (uiset.css brings the tokens, base and skins that way). Then it checks the
+   files `npm pack` would ship (`scripts/solid-package-check.ts`): every export's file,
+   every relative import inside the package, every package imported declared (a dev
+   dependency doesn't count). It found one: the invoice model's inferred return type was
+   named through the repo's `@` alias in its declaration. 627 files, 932 kB packed
+   (5.7 MB unpacked: declarations 2.4 MB, compiled JS and source about 1.2 MB each, CSS
+   0.8 MB); `@uiset/web` is 386 kB. Smaller declarations can come later. `pnpm check`
+   runs it after the web build.
 3. Both install tests, and fixes to what they find (expect some: a package compiled by the
    app is new ground for UI SDK's Solid parts).
 4. Docs, README, skills, What's new, CHANGELOG.

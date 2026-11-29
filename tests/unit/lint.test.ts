@@ -352,7 +352,7 @@ describe("the runner", () => {
     expect(pkg.peerDependencies).toEqual({ "@ui-sdk/core": "0.1.0-beta.20", "@ui-sdk/solid": "0.1.0-beta.20", "solid-js": "^2.0.0" })
     // The peers again at the repo's versions: Solid's Vite plugin finds what to compile there.
     expect(pkg.devDependencies).toEqual({ "@ui-sdk/core": "0.1.0-beta.20", "@ui-sdk/solid": "0.1.0-beta.20", "solid-js": "2.0.3" })
-    const unpinned = { ...files, "package.json": JSON.stringify({ dependencies: { "@ui-sdk/core": "0.1.0-beta.20", remend: "1.4.0" }, devDependencies: { "@ui-sdk/solid": "0.1.0-beta.20" } }) }
+    const unpinned: Record<string, string> = { ...files, "package.json": JSON.stringify({ dependencies: { "@ui-sdk/core": "0.1.0-beta.20", remend: "1.4.0" }, devDependencies: { "@ui-sdk/solid": "0.1.0-beta.20" } }) }
     expect(() => packageOf((path) => unpinned[path], Object.keys(unpinned))).toThrow("package.json doesn't pin solid-js")
 
     const problems = (extra: Record<string, string>) => solidPackage.checkRepo(repo({ ...files, ...extra })).map((p) => p.message)

@@ -5,6 +5,6 @@
     "jsxImportSource": "@solidjs/web",
     "paths": { "@/*": ["../*"] }
   },
-  "include": ["src", "demo", "vite.config.ts", "../tests/unit/solid-*.test.tsx", "../tests/unit/solid-*.ts"],
+  "include": ["src", "demo", "vite.config.ts", "vite.package.config.ts", "../tests/unit/solid-*.test.tsx", "../tests/unit/solid-*.ts"],
   "exclude": []
 }
