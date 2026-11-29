@@ -68,7 +68,7 @@ far:
 - The app shell: a sidebar that collapses to icons with Mod+B and remembers it, and a drawer
   on narrow screens ([App shell](./app-shell.md#solid)).
 - Templates, one by one: checkout, invoice, pricing, auth, settings, the dashboard, admin, the
-  inbox and the chat app so far,
+  inbox, the chat app and the project board so far,
   beside the IDE's
   ([Templates](./templates.md#solid)).
 

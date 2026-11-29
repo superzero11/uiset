@@ -326,6 +326,8 @@ test("project board: search and the person filter narrow the board and the list"
   await waitFor(() => expect(within(issueBoard()).getAllByRole("option")).toHaveLength(3))
   await bridge.run("View", "setValue", "list")
   await waitFor(() => expect(screen.getByRole("grid", { name: "Issue list" }).getAttribute("aria-rowcount")).toBe("4"))
+  // The board stays mounted, hidden, so its column limits still hold for the list's edits.
+  expect(document.querySelector("[aria-label='Issue board']")?.closest("[hidden]")).toBeTruthy()
 })
 
 /* ------------------------------------------------------------------ calendar */

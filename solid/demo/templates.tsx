@@ -8,6 +8,7 @@ import { DashboardTemplate } from "../src/templates/dashboard"
 import { AdminTemplate } from "../src/templates/admin"
 import { InboxTemplate } from "../src/templates/inbox"
 import { ChatAppTemplate } from "../src/templates/chat-app"
+import { ProjectBoardTemplate } from "../src/templates/project-board"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -61,6 +62,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Chat app in Solid",
     description: "The chat app template in Solid 2: chats on the side, a thread that streams reasoning, tool calls, sources and an agent's checkpoints, and a composer with commands, mentions, attachments, a model picker, usage and a queue, as on the React template page.",
     render: () => <ChatAppTemplate />,
+  },
+  "project-board": {
+    title: "Project board in Solid",
+    description: "The project board template in Solid 2: the sprint's progress, issues as a board with column limits and Undo or as a list, search and a person filter, the card dialog and New issue, in the app shell, as on the React template page.",
+    render: () => <ProjectBoardTemplate contentElement="div" />,
   },
 }
 

@@ -9,6 +9,7 @@ import { DashboardTemplate } from "@/solid/src/templates/dashboard"
 import { AdminTemplate } from "@/solid/src/templates/admin"
 import { InboxTemplate } from "@/solid/src/templates/inbox"
 import { ChatAppTemplate } from "@/solid/src/templates/chat-app"
+import { ProjectBoardTemplate } from "@/solid/src/templates/project-board"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
 import { Toaster, toast } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
@@ -553,3 +554,74 @@ test("chat app: Retry on an earlier answer waits while another runs: one answer 
   await settle()
   expect(within(thread).getAllByText(/question$/).map((p) => p.textContent)).toEqual(["First question", "Second question"])
 }, 45_000)
+
+const issueBoard = () => screen.getByRole("group", { name: "Issue board" })
+const issueColumn = (name: string) => within(issueBoard()).getByRole("listbox", { name })
+
+test("project board: search and the person filter narrow the board and the list", async () => {
+  await open(() => <ProjectBoardTemplate contentElement="div" />)
+  await bridge.run("Search issues", "setValue", "safari")
+  await waitFor(() => expect(within(issueBoard()).getAllByRole("option")).toHaveLength(1))
+  expect(within(issueBoard()).getByRole("option", { name: "Fix the contact form on Safari" })).toBeTruthy()
+  await bridge.run("Search issues", "setValue", "")
+  await bridge.run("Cards for", "setValue", "Ada Lovelace")
+  await waitFor(() => expect(within(issueBoard()).getAllByRole("option")).toHaveLength(3))
+  await bridge.run("View", "setValue", "list")
+  await waitFor(() => expect(screen.getByRole("grid", { name: "Issue list" }).getAttribute("aria-rowcount")).toBe("4"))
+  // The board stays mounted, hidden, so its column limits still hold for the list's edits.
+  expect(document.querySelector("[aria-label='Issue board']")?.closest("[hidden]")).toBeTruthy()
+})
+
+test("project board: an agent moves an issue by its name, the progress follows, and Undo puts it back", async () => {
+  const moves: string[] = []
+  await open(() => <ProjectBoardTemplate contentElement="div" onMove={(id, column) => void moves.push(column)} />)
+  const result = await bridge.run("Issue board", "moveCard", "Search results layout", "Done")
+  expect(result.ok, result.error?.message).toBe(true)
+  await settle()
+  expect(within(issueColumn("Done")).getByRole("option", { name: "Search results layout" })).toBeTruthy()
+  expect(screen.getByRole("meter", { name: "Sprint progress" }).getAttribute("aria-valuetext")).toBe("5 of 14 issues done")
+  await waitFor(() => expect(toastTitles()).toContain("Moved “Search results layout” to Done"))
+  await userEvent.click(screen.getByRole("button", { name: "Undo" }))
+  await settle()
+  expect(within(issueColumn("Done")).queryByRole("option", { name: "Search results layout" })).toBeNull()
+  expect(screen.getByRole("meter", { name: "Sprint progress" }).getAttribute("aria-valuetext")).toBe("4 of 14 issues done")
+  expect(moves).toEqual(["done", expect.any(String)])
+})
+
+test("project board: New issue adds one at the end of its column, and the next starts empty", async () => {
+  const created: string[] = []
+  await open(() => <ProjectBoardTemplate contentElement="div" onCreate={(issue, column) => void created.push(`${issue.title} ${column}`)} />)
+  await userEvent.click(screen.getByRole("button", { name: "New issue" }))
+  const form = await screen.findByRole("form", { name: "New issue" })
+  await userEvent.type(within(form).getByRole("textbox", { name: "Title" }), "Write the launch post")
+  await userEvent.click(within(form).getByRole("button", { name: "Add issue" }))
+  await waitFor(() => expect(toastTitles().some((t) => t?.startsWith("Added “Write the launch post”"))).toBe(true))
+  expect(created).toHaveLength(1)
+  const column = created[0]!.split(" ").at(-1)!
+  const lane = within(issueBoard()).getAllByRole("listbox").find((l) => l.querySelector("[role=option]:last-child")?.textContent?.includes("Write the launch post"))
+  expect(lane, `the new issue ends its column (${column})`).toBeTruthy()
+  // A second New issue starts empty.
+  await userEvent.click(screen.getByRole("button", { name: "New issue" }))
+  const again = await screen.findByRole("form", { name: "New issue" })
+  expect((within(again).getByRole("textbox", { name: "Title" }) as HTMLInputElement).value).toBe("")
+})
+
+test("project board: the list opens an issue in the card dialog, which edits it in both views", async () => {
+  const saved: string[] = []
+  await open(() => <ProjectBoardTemplate contentElement="div" onSave={(issue) => void saved.push(issue.title)} />)
+  await bridge.run("View", "setValue", "list")
+  await waitFor(() => expect(screen.getByRole("grid", { name: "Issue list" })).toBeTruthy())
+  const grid = screen.getByRole("grid", { name: "Issue list" })
+  const cell = within(grid).getByText("Fix the contact form on Safari")
+  await userEvent.click(cell)
+  await userEvent.keyboard("{Enter}")
+  const dialog = await screen.findByRole("dialog")
+  const titleBox = within(dialog).getAllByRole("textbox")[0] as HTMLInputElement
+  await userEvent.clear(titleBox)
+  await userEvent.type(titleBox, "Fix the Safari contact form")
+  await userEvent.click(within(dialog).getByRole("button", { name: /^Save/ }))
+  await waitFor(() => expect(saved).toEqual(["Fix the Safari contact form"]))
+  await waitFor(() => expect(within(grid).getByText("Fix the Safari contact form")).toBeTruthy())
+  await bridge.run("View", "setValue", "board")
+  expect(within(issueBoard()).getByRole("option", { name: "Fix the Safari contact form" })).toBeTruthy()
+})

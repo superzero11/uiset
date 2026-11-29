@@ -3194,3 +3194,11 @@ vercel-labs/ui#905 (2026-11-19).
   refuses it, Restore goes back to the checkpoint, Retry on an earlier answer waits while
   another runs, and chats are numbered with one always left to type into. 11 mutations, all
   caught. Writes land at the next flush in Solid, so "an answer runs" is a plain flag too.
+- 2026-11-29 — **Solid, phase 4: the project board template**, on the board kit, the data grid
+  and the same sample project. React's tests run on it, plus three (the agent's move with
+  Undo, New issue and a fresh form, the list opening the card dialog that edits both views),
+  and React's five project board browser tests pass on Solid's page. 11 mutations: 10
+  caught (one check, the board kept mounted but hidden in the list, came to React's test too);
+  the fresh form on each opening is also what the dialog does by unmounting, so it changes
+  nothing. Solid's template pages are 80rem wide now, as the IDE's: at 1440 the board's four
+  columns fit beside its sidebar, as on React's page (a shared browser test checks it).

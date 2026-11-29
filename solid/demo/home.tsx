@@ -85,6 +85,9 @@ function Home() {
               <a href="./chat-app.html">Chat app template</a>
             </li>
             <li>
+              <a href="./project-board.html">Project board template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>
