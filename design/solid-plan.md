@@ -266,8 +266,45 @@ in one release with `@uiset/web`.
    (move it to the release's date). The push check now refuses until npm has both packages
    on beta.20. The control sweep of the changed pages was stopped by the memory guard (free
    17%) three times; it runs in the release's full suite.
-5. The release, 0.8.0: full suite, both builds and install tests, the owner publishes
-   `@uiset/web` and `@uiset/solid`, then the push.
+5. **The release, 0.8.0** (planned for 2026-11-30, the owner's call), `@uiset/web` and
+   `@uiset/solid` together:
+
+   **Prepare (about 15 minutes, light).**
+   - `private: true` off in `scripts/solid-package.ts`; `web/package.json` to 0.8.0; then
+     `node scripts/solid-package.ts`, so `@uiset/solid` follows at 0.8.0.
+   - CHANGELOG: `## Unreleased` becomes `## 0.8.0 (date)`, "On UI SDK `0.1.0-beta.20`".
+   - What's new: "UISet for Solid 2" takes the release's date (lint `content/whats-new`).
+   - Roadmap: UI SDK beta.20 and Solid move to shipped; HISTORY "Release 0.8.0, prepared".
+   - `pnpm registry:build`, lint, typecheck; commit.
+
+   **Make room, then ask for the heavy run.** The memory guard stopped every browser run on
+   2026-11-29 at 17% free, with the dev servers and the browser pane closed: before it, stop
+   them again and, if the owner can, close other apps.
+
+   **The heavy run, one thing at a time (about 3.5 to 4 hours).**
+   - Lint, typecheck, unit (about 1,650); `pnpm web:build`; `pnpm solid:build` (checks the
+     packed tarball).
+   - Chrome: React (`chromium`, about 100 minutes at 2 workers; it presses every control on
+     every page, so it includes the sweep the guard deferred, item 2), `web` (5), `solid` (8).
+   - WebKit: React (`webkit`, about 55 minutes at 1 worker), `web-webkit` (6), and
+     `solid-webkit` (about 25), which hasn't run since beta.20 and the 13 Solid wrappers
+     changed (item 1).
+   - Firefox, only once the owner says so: `scripts/test-firefox-docker.sh` for `firefox`
+     and `web-firefox`, then `PROJECTS=solid-firefox` (item 1).
+   - New tests' first runs and mutations: the indicator and the long word (`motion.spec.ts`,
+     `components.spec.ts`); each fails with its CSS taken out.
+   - Failures rerun once at 1 worker; real ones fixed and their specs run again.
+
+   **Install tests (about 2 minutes).** `scripts/install-test.sh` (every registry item in a
+   fresh React app) and `scripts/install-test-solid.sh` on the 0.8.0 tarball (item 4).
+
+   **Publish (the owner), then push.** `npm login`, then `npm publish` in `web/` and in
+   `solid/` (each builds first). Wait until npm lists both at 0.8.0 with beta.20 peers; then
+   `pnpm lint --push` passes, and the push (the owner's go-ahead) deploys uiset.dev. Check
+   the live `/docs/solid` and the registry, then HISTORY's publish entry.
+
+   **After it, not in it:** a UI SDK issue for the Solid ToggleGroup tear (the owner's
+   yes), smaller declarations, why 37 Firefox axe scans crash its page.
 
 ### Decisions for the owner
 
