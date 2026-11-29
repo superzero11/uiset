@@ -14,10 +14,14 @@ const looks = [
   ["ink", "light"],
 ] as const
 
-/** Adds a test per look: open `path` in it, wait for `ready`, and expect no axe violations on the page. */
-function axeInEveryLook(kit: string, path: string, ready: (page: Page) => Locator) {
+/**
+ * Adds a test per look: open `path` in it, wait for `ready`, and expect no axe violations on the page.
+ * `firefoxCrash` marks the scans `fixme` in Firefox, where axe crashes Playwright's page on some.
+ */
+function axeInEveryLook(kit: string, path: string, ready: (page: Page) => Locator, firefoxCrash = false) {
   for (const [skin, theme] of looks) {
-    test(`the Solid ${kit} page passes axe in ${skin}, ${theme}`, { tag: "@engine" }, async ({ page }) => {
+    test(`the Solid ${kit} page passes axe in ${skin}, ${theme}`, { tag: "@engine" }, async ({ page, browserName }) => {
+      test.fixme(firefoxCrash && browserName === "firefox", "Playwright's Firefox crashes (\"Page crashed\") while axe scans this page, in Docker, on every try; Chrome and WebKit pass this scan, and Firefox passes this page's other tests (HISTORY.md decision log, 2026-11-29)")
       await page.emulateMedia({ reducedMotion: "reduce", colorScheme: theme })
       await page.goto(`${path}?skin=${skin}&theme=${theme}`)
       await expect(ready(page)).toBeVisible({ timeout: 20_000 })

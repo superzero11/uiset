@@ -73,7 +73,8 @@ test("asking, approving, refusing and undoing say nothing on the console", async
 
 for (const skin of ["base", "blueprint", "studio", "phosphor", "ink"]) {
   for (const theme of ["light", "dark"] as const) {
-    test(`the Agent Console passes axe in ${skin}, ${theme}, with a request waiting`, { tag: "@engine" }, async ({ page }) => {
+    test(`the Agent Console passes axe in ${skin}, ${theme}, with a request waiting`, { tag: "@engine" }, async ({ page, browserName }) => {
+      test.fixme(browserName === "firefox", "Playwright's Firefox crashes (\"Page crashed\") while axe scans this page, in Docker, on every try; Chrome and WebKit pass this scan, and Firefox passes this page's other tests (HISTORY.md decision log, 2026-11-29)")
       await page.emulateMedia({ reducedMotion: "reduce", colorScheme: theme })
       await page.goto(`/agent-console.html?skin=${skin}&theme=${theme}`)
       await console_(page).getByRole("button", { name: "Turn on the weekly digest" }).click()

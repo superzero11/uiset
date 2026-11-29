@@ -3229,3 +3229,8 @@ vercel-labs/ui#905 (2026-11-19).
   there, everything passed but the Agent Console's ten axe scans and the canvas page's six,
   which crash Playwright's Firefox page ("Page crashed"), as the address and payments scans
   do (2026-11-28). Left: Firefox from test 184, and the owner's call on those 16 scans.
+- 2026-11-29 — **The 16 Firefox scans marked `fixme`, the owner's call; Firefox done.** The
+  Agent Console's and canvas page's axe scans crash Playwright's Firefox page, as the address
+  and payments scans do; Chrome and WebKit run them. The rest of Solid's Firefox run (rich
+  text, root, scheduler, schema form, Studio, templates, terminal): 158 passed, 5 skipped.
+  Every Solid engine test now passes in WebKit and Firefox. Open: why the scans crash.

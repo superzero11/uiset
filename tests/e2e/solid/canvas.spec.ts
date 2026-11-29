@@ -9,7 +9,7 @@ canvasTests({
   open: (page, search = "") => page.goto(`/canvas.html${search}`).then(() => undefined),
   kit: (page) => page.goto("/canvas.html").then(() => undefined),
 })
-axeInEveryLook("canvas", "/canvas.html", (page) => node(page, /^Search docs/))
+axeInEveryLook("canvas", "/canvas.html", (page) => node(page, /^Search docs/), true)
 
 function watch(page: Page) {
   const said: string[] = []
