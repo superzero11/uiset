@@ -1055,8 +1055,8 @@ Svelte components under UISet's stylesheet. Every code block in them ran in a re
 
 Solid renders custom elements as they are; listen with `on:valuechange`. UI SDK's Solid
 adapter works with `uiset.css` too, since the same `data-slot` attributes mean the same
-styles. UISet written in Solid 2, `@uiset/solid`, is a preview, not on npm yet: see
-[Solid](./solid.md).
+styles. Solid 2 also has UISet written in Solid, `@uiset/solid`, a preview: see [Solid](./solid.md).
+These elements suit Solid 1, or a page that mixes frameworks.
 
 ## React and the web
 

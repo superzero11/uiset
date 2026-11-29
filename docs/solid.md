@@ -5,10 +5,11 @@ in Solid, on UI SDK's Solid components (`@ui-sdk/solid`). It shares its styleshe
 logic with the React registry and the Web Components build, so an item looks and behaves the
 same in all three, agents included.
 
-**A preview: `@uiset/solid` isn't on npm yet.** It comes in a later release, once every kit
-and template is in; 0.7.0 doesn't include it ([roadmap](./roadmap.md)). Until then, use the
-[Web Components build](./web-components.md#vue-svelte-and-solid) in Solid apps. Written so
-far:
+**A preview, from 0.8.0.** It has everything React has, tested the same way, and it's on
+npm beside `@uiset/web`, at the same version. It stays a preview while Solid 2, UI SDK's
+Solid components and Solid's testing library are this new: tell us what doesn't work in
+your app ([issues](https://github.com/superzero11/uiset/issues)). Solid 1 apps use the
+[Web Components build](./web-components.md#vue-svelte-and-solid). In it:
 
 - The `UISet` root, with the five skins, the key color, Base's light and dark, motion, sound
   and haptics.
@@ -71,19 +72,26 @@ far:
   inbox, the chat app, the project board and the calendar app, beside the IDE's
   ([Templates in Solid](./templates.md#solid)).
 
-Each component's docs page has its example in Solid under the Solid tab. Until a kit or
-template is in, use its element from the
-[Web Components build](./web-components.md#vue-svelte-and-solid) in the same app: both read
-the same `uiset.css`.
+Each component's docs page has its example in Solid under the Solid tab.
 
 ## Install
 
-Solid 2 only: `solid-js` and `@solidjs/web` 2.0 or later. It isn't on npm yet; once it's
-published, it installs beside `@ui-sdk/solid` and `@ui-sdk/core` at the UI SDK version UISet
-pins (0.1.0-beta.20 today), and the install command will be here.
+Solid 2 only: `solid-js` and `@solidjs/web` 2.0 or later. For a new app, run Solid's starter
+and choose Solid 2.0:
 
-UISet pins UI SDK exactly. With Vite, leave `@ui-sdk/core` out of pre-bundling, as UI SDK's
-Solid docs say: a second copy of it makes UI SDK's components throw in development.
+```bash
+npm init solid@latest
+```
+
+Then add UISet, with UI SDK's Solid components and its core at the version UISet pins:
+
+```bash
+npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+```
+
+UISet pins UI SDK exactly, so install those two at that version. With Vite, leave
+`@ui-sdk/core` out of pre-bundling, as UI SDK's Solid docs say: a second copy of it makes
+UI SDK's components throw in development. With Solid's start mode, rendered on the server:
 
 ```ts
 // vite.config.ts
@@ -91,10 +99,16 @@ import solid from "@solidjs/vite-plugin"
 import { defineConfig } from "vite"
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [solid({ start: true, ssr: true })],
   optimizeDeps: { exclude: ["@ui-sdk/core"] },
 })
 ```
+
+Solid's Vite plugin compiles `@uiset/solid` with your app, from its source (the `solid`
+export condition), and each item brings its own styles. A tool that doesn't know that
+condition, like esbuild alone, takes the compiled build instead: import
+`@uiset/solid/uiset.css` once, and render on the client, since a compiled build can't
+hydrate a server's HTML.
 
 ## Components
 
@@ -154,7 +168,8 @@ await agent.act({ steps: [{ ref: "Save", action: "press" }] })
 ## Server rendering
 
 `@uiset/solid` serves its source to Solid's compiler (the `solid` export condition), so
-SolidStart renders it on the server and hydrates it like your own components. Every item
+Solid's start mode (`ssr: true`) renders it on the server and hydrates it like your own
+components. Every item
 renders with `@solidjs/web`'s `renderToString` too, with no asset manifest: a part that loads
 its code later, like a schema form's phone field, draws a plain field on the server and
 while the page hydrates, then swaps in once its code is in.

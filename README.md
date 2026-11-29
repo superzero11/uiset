@@ -283,6 +283,14 @@ Vue, Svelte, Solid, Angular and plain HTML. See the
 npm install @uiset/web @ui-sdk/web
 ```
 
+Solid 2 has its own package, written in Solid and rendered on the server too:
+[@uiset/solid](https://www.npmjs.com/package/@uiset/solid), a preview
+([Solid guide](https://uiset.dev/docs/solid)).
+
+```bash
+npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+```
+
 ```html
 <script type="module">
   import "@uiset/web"
@@ -313,8 +321,6 @@ A UI library is only as good as its worst state. These run before every change:
 UISet grows with UI SDK, in the open ([roadmap](https://uiset.dev/docs/roadmap)):
 
 - **More skins:** Cockpit, Paper and Print, each with its own sound.
-- **Solid 2, natively:** `@uiset/solid`, every component, kit and template written in Solid:
-  a preview in the docs now, on npm in a later release.
 - **Framework guides:** an Angular setup with the Web Components build, beside Vue's and
   Svelte's.
 - **More templates:** onboarding, a settings console wired for agents, and a docs site.

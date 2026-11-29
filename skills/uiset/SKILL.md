@@ -1,6 +1,6 @@
 ---
 name: uiset
-description: Builds interfaces with UISet, the themes, components, kits and templates for Vercel's UI SDK installed with the shadcn CLI. Covers installing items, wrapping an app in <UISet> and choosing a skin (base, blueprint, studio, phosphor, ink) or key color, picking the right kit (chat, rich text, data grid, charts, board, scheduler, canvas, IDE, mobile, terminal, agent console, payments, address) or page template, styling your own parts so they follow every skin, keeping controls named for agents, and the Web Components build for Vue, Svelte, Solid and plain HTML. Use whenever a project has components/ui/uiset.tsx or @uiset/web, or the user mentions UISet.
+description: Builds interfaces with UISet, the themes, components, kits and templates for Vercel's UI SDK installed with the shadcn CLI. Covers installing items, wrapping an app in <UISet> and choosing a skin (base, blueprint, studio, phosphor, ink) or key color, picking the right kit (chat, rich text, data grid, charts, board, scheduler, canvas, IDE, mobile, terminal, agent console, payments, address) or page template, styling your own parts so they follow every skin, keeping controls named for agents, the Web Components build for Vue, Svelte, Solid and plain HTML, and @uiset/solid, written in Solid 2. Use whenever a project has components/ui/uiset.tsx, @uiset/web or @uiset/solid, or the user mentions UISet.
 ---
 
 # Build with UISet
@@ -93,8 +93,8 @@ import { UISet } from "@/components/ui/uiset"
 | A region that scrolls                  | `scroll-area`: `ScrollBox` with `axis` and `viewport`; `data-frame="none"` inside a panel. Not `overflow: auto` on a div |
 | Charts                                 | `line-chart`, `bar-chart`, `scatter-chart`, `heatmap`, `segmented-bar`, `sparkline` |
 | Let an agent act in the app            | UI SDK's `createAgent`, plus `agent-console` for approvals and undo |
-| Vue, Svelte, Solid or plain HTML       | `@uiset/web`: `<uiset-root>` and the `<uiset-*>` elements (docs/web-components.md) |
-| Solid 2, written in Solid              | `@uiset/solid`, a preview not yet on npm (a later release): the `UISet` root, every component, the charts, the motion pieces, the tag, phone and masked inputs, inline edit, the schema form, upload, the table, the code block, the sortable list and tree, the chat kit, rich text, the data grid, the board, the scheduler, the canvas, the IDE with its app template, the mobile kit, the terminal, Studio, the Agent Console, payments, address, the app shell, and the checkout, invoice, pricing, auth, settings, dashboard, admin, inbox, chat app, project board and calendar app templates (`@uiset/solid/<item>`); until it's on npm, use `@uiset/web` (docs/solid.md) |
+| Vue, Svelte, Solid 1 or plain HTML     | `@uiset/web`: `<uiset-root>` and the `<uiset-*>` elements (docs/web-components.md) |
+| Solid 2, written in Solid              | `@uiset/solid`, a preview: the `UISet` root, every component, all fourteen kits and twelve templates at `@uiset/solid/<item>` (templates at `@uiset/solid/templates/<name>`), with React's props (`class`, not `className`). Install it beside `@ui-sdk/solid` and `@ui-sdk/core` at UISet's UI SDK pin, and with Vite exclude `@ui-sdk/core` from `optimizeDeps`; it renders on the server in Solid's start mode (docs/solid.md) |
 
 ## Check your work
 

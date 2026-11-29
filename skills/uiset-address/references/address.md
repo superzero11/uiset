@@ -122,7 +122,7 @@ attributes. It fires `valuechange`. An agent fills it the same way.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/address` has `AddressFields` in Solid 2, with React's props (`class`, not
 `className`), and the same `checkAddress`, `emptyAddress`, `addressLines`, `fillAddress` and

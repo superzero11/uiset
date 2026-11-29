@@ -70,7 +70,7 @@ socket.onmessage = (event) => shell.print(event.data)
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/terminal` has the same `Terminal`, with React's props (`class`, not
 `className`), `createTerminalController` and `words`. The screen and the session are the

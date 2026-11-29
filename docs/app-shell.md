@@ -296,7 +296,7 @@ count badge and code block don't have web versions yet.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/app-shell` has `AppShell`, `SidebarNav`, `SidebarGroup` and `SidebarItem` in
 Solid 2, with React's props, and the kit's other parts are each at `@uiset/solid/<item>`

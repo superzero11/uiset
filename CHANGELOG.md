@@ -10,6 +10,23 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 
 ## Unreleased
 
+### Added
+
+- **Solid 2, natively: `@uiset/solid`, a preview.** UISet written in Solid 2 on UI SDK's
+  `@ui-sdk/solid`, on npm beside `@uiset/web` and at its version, sharing its stylesheet and
+  logic with React and Web Components: the `UISet` root (skins, key color, theme, motion,
+  sound, haptics), UI SDK's 55 components with UISet's defaults and its own parts, the
+  charts, the motion pieces, the inputs, the schema form, upload, the table, the code block,
+  the sortable list and tree, all fourteen kits and all twelve templates, with React's props
+  (`class`, not `className`). Its source goes to Solid's compiler (the `solid` export
+  condition), so Solid's start mode renders it on the server and hydrates it; a compiled
+  build and `uiset.css` serve tools without that condition. Checked as React is: behavior
+  and agents through UI SDK's bridge, browser tests in Chrome, WebKit and Firefox, axe in
+  every look, and the packed package installed into a fresh Solid 2 app. A preview while
+  Solid 2 is this new. Install it beside UI SDK's Solid components at UISet's pin:
+  `npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20`
+  ([Solid](./docs/solid.md)).
+
 ### Changed
 
 - **UI SDK `0.1.0-beta.20`** (from beta.16). Every item now pins `@ui-sdk/core`,
@@ -34,32 +51,6 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 - **`agent-check` and the Agent Console** leave the snapshot's new `closed` entry out, as they
   do its `more` entry: it isn't a control. `agent-check` scored pages with closed tabs or
   sections below 100 on beta.20 without it.
-
-### In progress
-
-- **Solid on UI SDK beta.20: default parts hydrate.** Thirteen Solid wrappers (select,
-  checkbox, switch, radio, rating, progress, meter, calendar, color picker, number input,
-  one-time code, pagination, password input) chose their default parts inside their
-  children, which beta.20 built on a pass the server didn't make: every server-rendered
-  page with one logged hydration key misses and rebuilt those parts. They now choose the
-  default first, as plain JSX, and lint `solid/default-children-as-jsx` keeps it that way.
-
-- **Solid: Studio.** The knob, fader, level meter, step sequencer and patch bay in Solid, on the
-  Studio kit's shared primitives, a preview in the docs like the rest of `@uiset/solid`.
-- **Solid: the Agent Console.** The console, steps, approval cards, activity with Undo and the
-  snapshot in Solid, on the same approvals, highlight and tool router as React's.
-- **Solid: Payments.** The payment fields, order summary and Pay button in Solid, on the same
-  sums, words and masks as React's.
-- **Solid: Address.** `AddressFields` in Solid, on the same countries' formats, checks and
-  agent fill as React's.
-- **Solid: the app shell.** `AppShell` and the sidebar's parts in Solid, on the same remembered
-  sidebar as React's. Every kit is now in Solid; the templates are next.
-- **Solid: the checkout, invoice, pricing, auth, settings, dashboard, admin, inbox, chat app, project board and calendar app templates.** On the
-  payments and address kits, the app shell, the data grid, the charts, the board, the scheduler
-  and the form parts, with React's browser and agent tests. Every template is now in Solid.
-- **Solid's chart legend** kept its buttons only while the chart's series stayed the same
-  objects; a page that builds them in the prop (`plans.map(…)`) rebuilt every button on each
-  data change, and Solid warned. The legend is keyed by series key now.
 
 ## 0.7.1 (2026-11-29)
 

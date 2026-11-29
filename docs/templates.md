@@ -111,7 +111,7 @@ else yield { type: "tool", id: "deploy", name: "deploy_preview", status: "denied
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 Every template is in Solid 2, each at `@uiset/solid/templates/<name>` with React's props
 (`class`, not `className`) and the same sample data: `ide-app` (with the [IDE](./ide.md#solid)),

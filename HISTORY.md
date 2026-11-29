@@ -3335,3 +3335,17 @@ vercel-labs/ui#905 (2026-11-19).
   package needed nothing. Mutation: without the `solid` condition the app's server takes the
   client-only compiled build and stops, "Client-only API called on the server side", and the
   test fails there with the server's log. It installs from npm, so it runs at a release.
+- 2026-11-29 — **Solid, phase 5, step 4: the docs say how to install it.** `docs/solid.md`:
+  Solid's starter (`npm init solid@latest`, Solid 2.0), then `npm install @uiset/solid
+  @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20`, start mode with UI SDK's
+  `optimizeDeps`, and the compiled build with `uiset.css` for tools without the `solid`
+  condition. Every page that said "isn't on npm yet" (15 kit and template pages,
+  installation, the introduction, the Web Components guide, the README, the docs index, the
+  site's Solid tab and nav) now points to the install, and the label stays "a preview", the
+  owner's call. The core skill's Solid row and description name `@uiset/solid`. CHANGELOG:
+  one Added entry for the package, folding the eight in-progress Solid entries; What's new:
+  "UISet for Solid 2". Screenshots of What's new and the Install section in six looks, sent.
+  `pnpm lint --push` refuses now: npm has no `@uiset/solid`, and `@uiset/web` 0.7.1 takes
+  beta.16. The control sweep of the changed pages was stopped three times by the memory
+  guard (free 17% as its server started, with the dev servers and the browser pane closed);
+  it runs in the release's full suite.

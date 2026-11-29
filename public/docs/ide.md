@@ -73,7 +73,7 @@ npx shadcn@latest add @uiset/ide-app   # the whole page
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/ide` has the same parts in Solid 2, with React's props (`class`, not
 `className`): `FileTree`, `EditorTabs`, `CodeEditor`, `CommandPalette`, `ProblemsList`,

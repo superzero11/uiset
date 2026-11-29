@@ -330,7 +330,7 @@ See [Web Components](./web-components.md#chat).
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid` has the kit in Solid 2, part for part and named as React's:
 `@uiset/solid/chat`, `chat-parts`, `chat-response`, `chat-message-parts`, `chat-composer` and

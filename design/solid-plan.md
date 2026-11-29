@@ -256,7 +256,16 @@ in one release with `@uiset/web`.
    takes the compiled build and stops ("Client-only API called on the server side"), and
    the test says so. About 30 seconds; it installs from npm, so it runs at a release, not in
    `pnpm check`.
-4. Docs, README, skills, What's new, CHANGELOG.
+4. Docs, README, skills, What's new, CHANGELOG. **Done (2026-11-29):** `docs/solid.md` has the
+   install again (Solid's starter, then `@uiset/solid` with `@ui-sdk/solid` and
+   `@ui-sdk/core` at the pin), start mode with UI SDK's `optimizeDeps`, and when to take the
+   compiled build and `uiset.css`; the 15 kit and template pages, installation, the
+   introduction, the Web Components guide, the README, the docs index, the site's Solid tab
+   and the core skill say how to install it, still a preview; CHANGELOG **Added** folds the
+   in-progress Solid entries into one; What's new has "UISet for Solid 2" dated 2026-11-29
+   (move it to the release's date). The push check now refuses until npm has both packages
+   on beta.20. The control sweep of the changed pages was stopped by the memory guard (free
+   17%) three times; it runs in the release's full suite.
 5. The release, 0.8.0: full suite, both builds and install tests, the owner publishes
    `@uiset/web` and `@uiset/solid`, then the push.
 

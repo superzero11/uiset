@@ -24,12 +24,6 @@ import { Specimen } from "../specimen"
 const whatsNew = [
   {
     date: "2026-11-28",
-    title: "Tag, phone and masked inputs",
-    href: "/docs/kits/forms#tag-input",
-    what: "Tags people type, paste or pick; a phone number with its country, formatted as it's typed and kept as E.164; and fields that format cards, expiry dates, IBANs and amounts. Each checks itself, and agents fill them in any format.",
-  },
-  {
-    date: "2026-11-28",
     title: "Payments and addresses",
     href: "/docs/kits/payments",
     what: "Ways to pay as radio cards, a card that names its brand, a bank account with its mandate, an order summary with discount codes, and addresses whose fields follow their country, for 252 countries. Card numbers stay secret to agents.",
@@ -39,6 +33,12 @@ const whatsNew = [
     title: "Checkout and invoice",
     href: "/templates/checkout",
     what: "A checkout an agent fills and a person pays, and an invoice that writes each address as its country does, says when it's due and prints without its buttons. React and Web Components.",
+  },
+  {
+    date: "2026-11-29",
+    title: "UISet for Solid 2",
+    href: "/docs/solid",
+    what: "Every component, kit and template written in Solid 2, as @uiset/solid: rendered on the server with Solid's start mode, named for agents, and checked in Chrome, WebKit and Firefox. A preview while Solid 2 is new.",
   },
 ]
 
@@ -55,7 +55,7 @@ const faq = [
   },
   {
     q: "Do I have to use React?",
-    a: "No. Every kit and template also ships as Web Components, which work in Vue, Svelte, Solid, Angular and plain HTML. The React and web versions share the same styles and behavior.",
+    a: "No. Every kit and template also ships as Web Components, which work in Vue, Svelte, Solid, Angular and plain HTML, and as @uiset/solid, written in Solid 2 (a preview). All three share the same styles and behavior.",
   },
   {
     q: "Do I need Tailwind?",

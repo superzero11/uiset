@@ -25,7 +25,7 @@ npx shadcn@latest add @uiset/uiset
 - [Web Components](./web-components.md): Every kit and template as custom elements, for plain HTML, Vue, Svelte and Solid.
 - [Vue](./vue.md): UISet in a Vue 3 app, through the Web Components build.
 - [Svelte](./svelte.md): UISet in a Svelte 5 app, through the Web Components build.
-- [Solid](./solid.md): UISet written in Solid 2, as @uiset/solid: a preview, not on npm yet, with the root, every component and nine kits in.
+- [Solid](./solid.md): UISet written in Solid 2, as @uiset/solid, a preview: every component, kit and template, rendered on the server too.
 - [Templates](./templates.md): Whole pages built only from UISet items.
 - [Theming](./theming.md): Skins, the key color, dark mode, nesting, sound and haptics, and the theme builder.
 - [Coming from shadcn/ui](./migrate-from-shadcn.md): What maps to what, and how to move a shadcn/ui app over.
@@ -191,8 +191,8 @@ See [Templates](./templates.md) for each one's props and sample data.
 
 UISet is the components, kits, page templates and themes for Vercel's UI SDK. It's
 open source, installs with the shadcn CLI, and works in React and, through Web Components,
-in Vue, Svelte, Solid, Angular and plain HTML. A Solid 2 package written in Solid is a
-preview, coming to npm in a later release ([Solid](./solid.md)).
+in Vue, Svelte, Solid, Angular and plain HTML. Solid 2 also has a package written in Solid,
+`@uiset/solid`, a preview ([Solid](./solid.md)).
 
 ```bash
 npx shadcn@latest add @uiset/uiset
@@ -363,8 +363,8 @@ your own files:
 ## Web Components
 
 For Vue, Svelte, Solid, Angular or plain HTML, use the Web Components build: one module and
-one stylesheet, with UI SDK as a peer. Solid 2 is getting its own package, written in Solid:
-a preview, not on npm yet, coming in a later release ([Solid](./solid.md)).
+one stylesheet, with UI SDK as a peer. Solid 2 also has its own package, written in Solid:
+`@uiset/solid`, a preview ([Solid](./solid.md)); this build suits Solid 1.
 
 ```bash
 npm install @uiset/web @ui-sdk/web
@@ -1758,8 +1758,8 @@ Svelte components under UISet's stylesheet. Every code block in them ran in a re
 
 Solid renders custom elements as they are; listen with `on:valuechange`. UI SDK's Solid
 adapter works with `uiset.css` too, since the same `data-slot` attributes mean the same
-styles. UISet written in Solid 2, `@uiset/solid`, is a preview, not on npm yet: see
-[Solid](./solid.md).
+styles. Solid 2 also has UISet written in Solid, `@uiset/solid`, a preview: see [Solid](./solid.md).
+These elements suit Solid 1, or a page that mixes frameworks.
 
 ## React and the web
 
@@ -3122,10 +3122,11 @@ in Solid, on UI SDK's Solid components (`@ui-sdk/solid`). It shares its styleshe
 logic with the React registry and the Web Components build, so an item looks and behaves the
 same in all three, agents included.
 
-**A preview: `@uiset/solid` isn't on npm yet.** It comes in a later release, once every kit
-and template is in; 0.7.0 doesn't include it ([roadmap](./roadmap.md)). Until then, use the
-[Web Components build](./web-components.md#vue-svelte-and-solid) in Solid apps. Written so
-far:
+**A preview, from 0.8.0.** It has everything React has, tested the same way, and it's on
+npm beside `@uiset/web`, at the same version. It stays a preview while Solid 2, UI SDK's
+Solid components and Solid's testing library are this new: tell us what doesn't work in
+your app ([issues](https://github.com/superzero11/uiset/issues)). Solid 1 apps use the
+[Web Components build](./web-components.md#vue-svelte-and-solid). In it:
 
 - The `UISet` root, with the five skins, the key color, Base's light and dark, motion, sound
   and haptics.
@@ -3188,19 +3189,26 @@ far:
   inbox, the chat app, the project board and the calendar app, beside the IDE's
   ([Templates in Solid](./templates.md#solid)).
 
-Each component's docs page has its example in Solid under the Solid tab. Until a kit or
-template is in, use its element from the
-[Web Components build](./web-components.md#vue-svelte-and-solid) in the same app: both read
-the same `uiset.css`.
+Each component's docs page has its example in Solid under the Solid tab.
 
 ## Install
 
-Solid 2 only: `solid-js` and `@solidjs/web` 2.0 or later. It isn't on npm yet; once it's
-published, it installs beside `@ui-sdk/solid` and `@ui-sdk/core` at the UI SDK version UISet
-pins (0.1.0-beta.20 today), and the install command will be here.
+Solid 2 only: `solid-js` and `@solidjs/web` 2.0 or later. For a new app, run Solid's starter
+and choose Solid 2.0:
 
-UISet pins UI SDK exactly. With Vite, leave `@ui-sdk/core` out of pre-bundling, as UI SDK's
-Solid docs say: a second copy of it makes UI SDK's components throw in development.
+```bash
+npm init solid@latest
+```
+
+Then add UISet, with UI SDK's Solid components and its core at the version UISet pins:
+
+```bash
+npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+```
+
+UISet pins UI SDK exactly, so install those two at that version. With Vite, leave
+`@ui-sdk/core` out of pre-bundling, as UI SDK's Solid docs say: a second copy of it makes
+UI SDK's components throw in development. With Solid's start mode, rendered on the server:
 
 ```ts
 // vite.config.ts
@@ -3208,10 +3216,16 @@ import solid from "@solidjs/vite-plugin"
 import { defineConfig } from "vite"
 
 export default defineConfig({
-  plugins: [solid()],
+  plugins: [solid({ start: true, ssr: true })],
   optimizeDeps: { exclude: ["@ui-sdk/core"] },
 })
 ```
+
+Solid's Vite plugin compiles `@uiset/solid` with your app, from its source (the `solid`
+export condition), and each item brings its own styles. A tool that doesn't know that
+condition, like esbuild alone, takes the compiled build instead: import
+`@uiset/solid/uiset.css` once, and render on the client, since a compiled build can't
+hydrate a server's HTML.
 
 ## Components
 
@@ -3271,7 +3285,8 @@ await agent.act({ steps: [{ ref: "Save", action: "press" }] })
 ## Server rendering
 
 `@uiset/solid` serves its source to Solid's compiler (the `solid` export condition), so
-SolidStart renders it on the server and hydrates it like your own components. Every item
+Solid's start mode (`ssr: true`) renders it on the server and hydrates it like your own
+components. Every item
 renders with `@solidjs/web`'s `renderToString` too, with no asset manifest: a part that loads
 its code later, like a schema form's phone field, draws a plain field on the server and
 while the page hydrates, then swaps in once its code is in.
@@ -3392,7 +3407,7 @@ else yield { type: "tool", id: "deploy", name: "deploy_preview", status: "denied
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 Every template is in Solid 2, each at `@uiset/solid/templates/<name>` with React's props
 (`class`, not `className`) and the same sample data: `ide-app` (with the [IDE](./ide.md#solid)),
@@ -4715,7 +4730,7 @@ count badge and code block don't have web versions yet.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/app-shell` has `AppShell`, `SidebarNav`, `SidebarGroup` and `SidebarItem` in
 Solid 2, with React's props, and the kit's other parts are each at `@uiset/solid/<item>`
@@ -5582,7 +5597,7 @@ pay.addEventListener("pay", async () => {
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/payments` has `PaymentFields`, `OrderSummary` and `PayButton` in Solid 2, with
 React's props (`class`, not `className`), and the same `checkPayment`, `emptyPayment`,
@@ -5742,7 +5757,7 @@ attributes. It fires `valuechange`. An agent fills it the same way.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/address` has `AddressFields` in Solid 2, with React's props (`class`, not
 `className`), and the same `checkAddress`, `emptyAddress`, `addressLines`, `fillAddress` and
@@ -6038,7 +6053,7 @@ person's selection); agents format through Markdown instead.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/rich-text` is the same editor in Solid 2, with React's props (`class`, not
 `className`) and the same exports: `RichTextEditor`, `RichTextContent` and the Markdown and
@@ -6391,7 +6406,7 @@ See [Web Components](./web-components.md#chat).
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid` has the kit in Solid 2, part for part and named as React's:
 `@uiset/solid/chat`, `chat-parts`, `chat-response`, `chat-message-parts`, `chat-composer` and
@@ -6584,7 +6599,7 @@ applies to both.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/data-grid` is the same grid in Solid 2, with React's props (`class`, not
 `className`) and the same parts: `DataGrid`, `DataGridToolbar` and its pieces, and
@@ -6868,7 +6883,7 @@ Theming, Motion), and jump under reduced motion.
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/board` is the same board in Solid 2, with React's props (`class`, not
 `className`) and parts: `Board`, `BoardToolbar`, `BoardCardDialog`, `BoardCardFace` and
@@ -6995,7 +7010,7 @@ const [schedule] = useState(createScheduleController)
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/scheduler` is the same scheduler in Solid 2, with React's props (`class`, not
 `className`) and parts: `Schedule`, `MonthView`, `SchedulerToolbar`, `EventDialog` and
@@ -7125,7 +7140,7 @@ const [selected, setSelected] = useState<string[]>([])
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/canvas` is the same canvas in Solid 2, with React's props (`class`, not
 `className`) and parts: `Canvas`, `CanvasToolbar`, `CanvasInspector`, `canvasBounds` and
@@ -7274,7 +7289,7 @@ npx shadcn@latest add @uiset/ide-app   # the whole page
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/ide` has the same parts in Solid 2, with React's props (`class`, not
 `className`): `FileTree`, `EditorTabs`, `CodeEditor`, `CommandPalette`, `ProblemsList`,
@@ -7435,7 +7450,7 @@ function Inbox() {
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/mobile` has the same parts in Solid 2, with React's props (`class`, not
 `className`): `SwipeList`, `WheelPicker`, `TimeWheel`, `Sheet`, `ActionSheet` with
@@ -7574,7 +7589,7 @@ socket.onmessage = (event) => shell.print(event.data)
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/terminal` has the same `Terminal`, with React's props (`class`, not
 `className`), `createTerminalController` and `words`. The screen and the session are the
@@ -7701,7 +7716,7 @@ export function Synth() {
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid` has the five parts in Solid 2, with React's props (`class`, not `className`):
 `@uiset/solid/knob` (`Knob`, and `KnobRoot`, `KnobIndicator` and `KnobValue` to build your own),
@@ -7875,7 +7890,7 @@ The step waits for **Allow** in the console, even when the agent opened a modal 
 
 ## Solid
 
-A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
+A preview; [Solid](./solid.md#install) has the install and setup.
 
 `@uiset/solid/agent-console` has the parts in Solid 2, with React's props (`class`, not
 `className`): `AgentConsole`, `AgentStep`, `AgentApprovals`, `AgentActivity` and
