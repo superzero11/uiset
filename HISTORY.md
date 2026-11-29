@@ -3290,3 +3290,9 @@ vercel-labs/ui#905 (2026-11-19).
   pass. The dialog's exit is back in every skin (screenshots held halfway, sent); Ink's is
   0ms by design. Still on beta.16's terms: `solid/src/chat.tsx` keeps its ToggleGroup
   controller workaround (EFFECT_RELAY_TEAR); to check whether beta.20 still needs it.
+- 2026-11-29 — UI SDK issue [#1570](https://github.com/vercel-labs/ui/issues/1570) filed (the
+  owner's yes): the agent's naming spreads `el.labels` for every component, so an element
+  whose `labels` isn't a NodeList, like one `createParts` makes from a primitive option
+  named `labels`, breaks the whole snapshot. A 20-line Vitest repro on `definePrimitive`,
+  `createParts` and `createAgent` (`research/upstream/labels-option-repro.test.ts`). No
+  earlier issue matched. UISet already renamed its patch bay's option to `names`.
