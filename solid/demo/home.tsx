@@ -88,6 +88,9 @@ function Home() {
               <a href="./project-board.html">Project board template</a>
             </li>
             <li>
+              <a href="./calendar-app.html">Calendar app template</a>
+            </li>
+            <li>
               <a href="./ssr/root">The root, server-rendered</a>
             </li>
           </ul>

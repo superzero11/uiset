@@ -113,11 +113,11 @@ else yield { type: "tool", id: "deploy", name: "deploy_preview", status: "denied
 
 A preview: `@uiset/solid` isn't on npm yet; it comes in a later release ([Solid](./solid.md)).
 
-The templates in Solid 2 so far, each at `@uiset/solid/templates/<name>` with React's props
+Every template is in Solid 2, each at `@uiset/solid/templates/<name>` with React's props
 (`class`, not `className`) and the same sample data: `ide-app` (with the [IDE](./ide.md#solid)),
-`checkout`, `invoice`, `pricing`, `auth`, `settings`, `dashboard`, `admin`, `inbox`, `chat-app` and `project-board`. Each has its page in the Solid demo, rendered on the server too, and runs
+`checkout`, `invoice`, `pricing`, `auth`, `settings`, `dashboard`, `admin`, `inbox`, `chat-app`, `project-board` and `calendar-app`. Each has its page in the Solid demo, rendered on the server too, and runs
 React's browser tests for its template (axe in every look, a phone's width, its own flows)
-and its agent tests through the bridge. The rest come one by one. In Solid, a new password
+and its agent tests through the bridge. In Solid, a new password
 checks its length with `pattern` as well as `minlength`: `@ui-sdk/solid`'s password input
 loses the browser's "too short" check.
 

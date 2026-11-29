@@ -18,10 +18,12 @@ hydration, a quiet console, every control pressed, screenshots in six looks besi
   2026-11-28, after 0.7.0), the Agent Console, payments, address and the app shell.
   From the board on, each kit's browser tests are one body (`tests/e2e/<kit>-tests.ts`) run on
   React's page and on Solid's.
+- Phase 4, done (2026-11-29), all twelve templates: the IDE app, checkout, invoice, pricing,
+  auth, settings, dashboard, admin, inbox, chat app, project board and calendar app, each
+  running React's browser tests (`tests/e2e/templates-tests.ts`) and agent tests.
 
 **Left**, as `solid/to-port.json` lists it (lint `content/solid-parity`):
 
-- Templates, one (the other eleven are in): calendar app.
 - Checks: axe in all five skins on the Solid kit pages (only the root, components and chat
   pages have it); the `@engine` tests in WebKit and Firefox; React's contrast tests for
   canvas, scheduler and terminal, which the memory guard stopped each time.

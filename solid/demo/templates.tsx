@@ -9,6 +9,7 @@ import { AdminTemplate } from "../src/templates/admin"
 import { InboxTemplate } from "../src/templates/inbox"
 import { ChatAppTemplate } from "../src/templates/chat-app"
 import { ProjectBoardTemplate } from "../src/templates/project-board"
+import { CalendarAppTemplate } from "../src/templates/calendar-app"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -67,6 +68,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Project board in Solid",
     description: "The project board template in Solid 2: the sprint's progress, issues as a board with column limits and Undo or as a list, search and a person filter, the card dialog and New issue, in the app shell, as on the React template page.",
     render: () => <ProjectBoardTemplate contentElement="div" />,
+  },
+  "calendar-app": {
+    title: "Calendar app in Solid",
+    description: "The calendar app template in Solid 2: a day, a week or a month of events to draw, move and resize, a small month to jump around, calendars to show or hide, what's next, and the event dialog with Undo, in the app shell, as on the React template page.",
+    render: () => <CalendarAppTemplate contentElement="div" />,
   },
 }
 

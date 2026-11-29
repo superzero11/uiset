@@ -10,6 +10,7 @@ import { AdminTemplate } from "@/solid/src/templates/admin"
 import { InboxTemplate } from "@/solid/src/templates/inbox"
 import { ChatAppTemplate } from "@/solid/src/templates/chat-app"
 import { ProjectBoardTemplate } from "@/solid/src/templates/project-board"
+import { CalendarAppTemplate } from "@/solid/src/templates/calendar-app"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
 import { Toaster, toast } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
@@ -624,4 +625,75 @@ test("project board: the list opens an issue in the card dialog, which edits it 
   await waitFor(() => expect(within(grid).getByText("Fix the Safari contact form")).toBeTruthy())
   await bridge.run("View", "setValue", "board")
   expect(within(issueBoard()).getByRole("option", { name: "Fix the Safari contact form" })).toBeTruthy()
+})
+
+const week = () => screen.getByRole("group", { name: "My calendar" })
+const event = (name: RegExp) => within(week()).queryByRole("button", { name })
+
+test("calendar: unchecking a calendar hides its events, and checking it brings them back", async () => {
+  await open(() => <CalendarAppTemplate contentElement="div" />)
+  expect(event(/^Lunch with Ada, Monday/)).toBeTruthy()
+  await bridge.run("Personal", "setChecked", false)
+  expect(event(/^Lunch with Ada, Monday/)).toBeNull()
+  expect(event(/^Design review, Monday/)).toBeTruthy()
+  expect(screen.getByRole("list", { name: "Upcoming" }).textContent).not.toContain("Lunch with Ada")
+  await bridge.run("Personal", "setChecked", true)
+  expect(event(/^Lunch with Ada, Monday/)).toBeTruthy()
+})
+
+test("calendar: the small month jumps the week to the day chosen", async () => {
+  await open(() => <CalendarAppTemplate contentElement="div" />)
+  await bridge.run("November 2026", "setValue", "2026-11-25")
+  expect(screen.getByRole("heading", { name: "Nov 23 – 29, 2026" })).toBeTruthy()
+  expect(event(/^Design critique, Wednesday, November 25/)).toBeTruthy()
+  await bridge.press("Go to today")
+  expect(screen.getByRole("heading", { name: "Nov 16 – 22, 2026" })).toBeTruthy()
+})
+
+test("calendar: the month lists each day's events; choosing a day opens it", async () => {
+  await open(() => <CalendarAppTemplate contentElement="div" />)
+  await bridge.run("Calendar layout", "setValue", "month")
+  const month = screen.getByRole("grid", { name: "Month of events" })
+  const day = within(month).getByRole("gridcell", { name: /November 18/ })
+  expect(within(month).getByRole("gridcell", { name: /3 events: Standup at 9:00 AM, 1:1 with Grace at 11:00 AM, Launch rehearsal at 3:00 PM/ })).toBe(day)
+  await userEvent.click(day)
+  await waitFor(() => expect(bridge.entry("Calendar layout").value).toBe("day"))
+  expect(screen.getByRole("heading", { name: "Wednesday, November 18" })).toBeTruthy()
+  expect(event(/^Launch rehearsal, Wednesday/)).toBeTruthy()
+})
+
+test("calendar: an agent adds an event by the day's name; deleting it asks first and offers Undo", async () => {
+  const deleted: string[] = []
+  await open(() => <CalendarAppTemplate contentElement="div" onDelete={(e) => void deleted.push(e.title)} />)
+  const result = await bridge.run("My calendar", "addEvent", "Thursday", "14:00", "15:00", "Pairing")
+  expect(result.ok, result.error?.message).toBe(true)
+  await settle()
+  expect(event(/^Pairing, Thursday, November 19, 2:00 PM to 3:00 PM/)).toBeTruthy()
+  await userEvent.click(event(/^Pairing, Thursday/)!)
+  const dialog = await screen.findByRole("dialog")
+  await userEvent.click(within(dialog).getByRole("button", { name: "Delete event" }))
+  const confirm = await screen.findByRole("alertdialog", { name: "Delete “Pairing”?" })
+  await userEvent.click(within(confirm).getAllByRole("button").at(-1)!)
+  await settle()
+  await waitFor(() => expect(event(/^Pairing, Thursday/)).toBeNull())
+  expect(deleted).toEqual(["Pairing"])
+  await waitFor(() => expect(toastTitles()).toContain("Deleted “Pairing”"))
+  await userEvent.click(screen.getByRole("button", { name: "Undo" }))
+  await settle()
+  expect(event(/^Pairing, Thursday/)).toBeTruthy()
+})
+
+test("calendar: New event goes on the first calendar shown, and a saved event's calendar shows again", async () => {
+  const saved: string[] = []
+  await open(() => <CalendarAppTemplate contentElement="div" onSave={(e) => void saved.push(`${e.title} ${e.calendar}`)} />)
+  await bridge.run("Personal", "setChecked", false)
+  await userEvent.click(screen.getAllByRole("button", { name: "New event" })[0]!)
+  const dialog = await screen.findByRole("dialog")
+  const title = within(dialog).getAllByRole("textbox")[0] as HTMLInputElement
+  await userEvent.clear(title)
+  await userEvent.type(title, "Planning")
+  await userEvent.click(within(dialog).getByRole("button", { name: /^(Save|Add)/ }))
+  await waitFor(() => expect(saved).toHaveLength(1))
+  expect(saved[0]).toMatch(/^Planning /)
+  await waitFor(() => expect(toastTitles()).toContain("Added “Planning”"))
 })

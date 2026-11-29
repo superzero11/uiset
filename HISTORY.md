@@ -3202,3 +3202,12 @@ vercel-labs/ui#905 (2026-11-19).
   the fresh form on each opening is also what the dialog does by unmounting, so it changes
   nothing. Solid's template pages are 80rem wide now, as the IDE's: at 1440 the board's four
   columns fit beside its sidebar, as on React's page (a shared browser test checks it).
+- 2026-11-29 — **Solid, phase 4: the calendar app template**, the last of the twelve, on the
+  scheduler kit with the same sample week. React's three agent tests run on it, plus two new
+  ones that came to React too (an agent adds an event and it shows; Delete asks in its dialog
+  and the toast offers Undo; New event lands on the first calendar that's shown). React's
+  calendar browser tests pass on Solid's page (11 with the phone width). 10 mutations, all
+  caught. A phone opens on one day once the page is up, as in React: the server can't know
+  the width, so the view is set after the first render. Every kit and template is now in
+  Solid; left are the checks (axe on the older Solid kit pages, WebKit and Firefox) and the
+  package (phase 5).

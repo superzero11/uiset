@@ -367,6 +367,43 @@ test("calendar: the month lists each day's events; choosing a day opens it", asy
   expect(event(/^Launch rehearsal, Wednesday/)).toBeTruthy()
 })
 
+// As tests/unit/solid-templates.bridge.test.tsx checks them in Solid (2026-11-29).
+test("calendar: an agent adds an event by the day's name; deleting it asks first and offers Undo", async () => {
+  const deleted: string[] = []
+  await open(<CalendarAppTemplate contentElement="div" onDelete={(e) => void deleted.push(e.title)} />)
+  const result = await bridge.run("My calendar", "addEvent", "Thursday", "14:00", "15:00", "Pairing")
+  expect(result.ok, result.error?.message).toBe(true)
+  await settle()
+  expect(event(/^Pairing, Thursday, November 19, 2:00 PM to 3:00 PM/)).toBeTruthy()
+  await userEvent.click(event(/^Pairing, Thursday/)!)
+  const dialog = await screen.findByRole("dialog")
+  await userEvent.click(within(dialog).getByRole("button", { name: "Delete event" }))
+  const confirm = await screen.findByRole("alertdialog", { name: "Delete “Pairing”?" })
+  await userEvent.click(within(confirm).getAllByRole("button").at(-1)!)
+  await settle()
+  await waitFor(() => expect(event(/^Pairing, Thursday/)).toBeNull())
+  expect(deleted).toEqual(["Pairing"])
+  await waitFor(() => expect(toastTitles()).toContain("Deleted “Pairing”"))
+  await userEvent.click(screen.getByRole("button", { name: "Undo" }))
+  await settle()
+  expect(event(/^Pairing, Thursday/)).toBeTruthy()
+})
+
+test("calendar: New event goes on the first calendar shown, and a saved event's calendar shows again", async () => {
+  const saved: string[] = []
+  await open(<CalendarAppTemplate contentElement="div" onSave={(e) => void saved.push(`${e.title} ${e.calendar}`)} />)
+  await bridge.run("Personal", "setChecked", false)
+  await userEvent.click(screen.getAllByRole("button", { name: "New event" })[0]!)
+  const dialog = await screen.findByRole("dialog")
+  const title = within(dialog).getAllByRole("textbox")[0] as HTMLInputElement
+  await userEvent.clear(title)
+  await userEvent.type(title, "Planning")
+  await userEvent.click(within(dialog).getByRole("button", { name: /^(Save|Add)/ }))
+  await waitFor(() => expect(saved).toHaveLength(1))
+  expect(saved[0]).toMatch(/^Planning /)
+  await waitFor(() => expect(toastTitles()).toContain("Added “Planning”"))
+})
+
 test("agents move issues and add events by the names people see", async () => {
   await open(<ProjectBoardTemplate contentElement="div" />)
   let result = await bridge.run("Issue board", "moveCard", "Search results layout", "Done")

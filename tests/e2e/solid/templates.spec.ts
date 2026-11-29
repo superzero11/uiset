@@ -6,7 +6,7 @@ import { templatesTests } from "../templates-tests"
 // every control pressed.
 
 /** The templates in Solid so far, in the order they were ported. */
-const ported = ["checkout", "invoice", "pricing", "auth", "settings", "dashboard", "admin", "inbox", "chat-app", "project-board"]
+const ported = ["checkout", "invoice", "pricing", "auth", "settings", "dashboard", "admin", "inbox", "chat-app", "project-board", "calendar-app"]
 
 templatesTests({ goto: (page, template, search) => page.goto(`/${template}.html${search}`) }, ported)
 
@@ -50,6 +50,7 @@ const mark: Record<string, { html: string; ready: (page: Page) => Locator; contr
   inbox: { html: 'aria-label="Mail folders"', ready: (page) => page.getByRole("listbox", { name: "Inbox messages" }), controls: 10 },
   "chat-app": { html: 'aria-label="Conversation"', ready: (page) => page.getByRole("textbox", { name: "Message" }), controls: 6 },
   "project-board": { html: 'aria-label="Sprint progress"', ready: (page) => page.getByRole("group", { name: "Issue board" }), controls: 10 },
+  "calendar-app": { html: 'aria-label="Calendar navigation"', ready: (page) => page.getByRole("group", { name: "My calendar" }), controls: 10 },
 }
 
 for (const template of ported) {
