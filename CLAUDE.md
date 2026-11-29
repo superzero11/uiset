@@ -102,6 +102,6 @@ on a browser test when engines can differ (layout, CSS, contrast, motion, scroll
 UISet wrote itself): only those run in WebKit and Firefox.
 Local Playwright uses installed Google Chrome (`channel: "chrome"`); CI installs Chromium.
 The e2e suite also runs in WebKit and Firefox (projects `webkit`, `firefox`, `web-webkit`,
-`web-firefox`). On this Mac Playwright's Firefox won't start, so run it with
-`scripts/test-firefox-docker.sh`. Tests that need Chromium-only Playwright features
+`web-firefox`, `solid-webkit`, `solid-firefox`). On this Mac Playwright's Firefox won't start,
+so run it with `scripts/test-firefox-docker.sh` (`PROJECTS=solid-firefox` for Solid's pages). Tests that need Chromium-only Playwright features
 (clipboard permissions, CDP touch and IME) skip elsewhere, and say why.

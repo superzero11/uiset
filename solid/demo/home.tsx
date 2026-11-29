@@ -10,7 +10,7 @@ function Home() {
     <DemoPage title="UISet for Solid" description="The UISet root in Solid 2, dressing UI SDK's own Solid parts in every skin.">
       <nav class="web-demo-pages" aria-label="Pages">
         <div>
-          <h2>In Solid so far</h2>
+          <h2>In Solid</h2>
           <ul>
             <li>
               <a href="./components.html">Components</a>

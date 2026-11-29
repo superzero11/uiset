@@ -24,9 +24,11 @@ hydration, a quiet console, every control pressed, screenshots in six looks besi
 
 **Left**, as `solid/to-port.json` lists it (lint `content/solid-parity`):
 
-- Checks: the `@engine` tests in WebKit and Firefox (345 on Solid's pages). Axe runs in all
-  six looks on every Solid kit page (`tests/e2e/solid/axe-looks.ts` for the six that had
-  none), and React's contrast tests for canvas, scheduler and terminal pass (2026-11-29).
+- Checks: Firefox, from test 184 of 345 on (the guard stopped the first run there for swap),
+  and the Agent Console's and canvas's axe scans, which crash Playwright's Firefox page as the
+  payments and address scans do. WebKit passes all 345 (2026-11-29); axe runs in all six
+  looks on every Solid kit page (`tests/e2e/solid/axe-looks.ts` for the six that had none),
+  and React's contrast tests for canvas, scheduler and terminal pass.
 - Phase 5: the package itself (`package.json`, entries, the `solid` condition and a build,
   exact peers), `scripts/install-test.sh` with a fresh SolidStart app, What's new, the README,
   and the push check for both packages. `docs/solid.md` gets its `npm install` command back

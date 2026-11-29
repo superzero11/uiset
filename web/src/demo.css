@@ -61,7 +61,12 @@
     list-style: none;
   }
 
+  /* 24px tall whatever the skin's font: rows sit 4px apart, and in WebKit Blueprint's and
+     Phosphor's text drew the links shorter, too close for WCAG 2.5.8 (axe target-size). */
   a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 1.5rem;
     color: var(--ui-foreground);
     text-underline-offset: 0.2em;
   }

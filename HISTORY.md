@@ -3219,3 +3219,13 @@ vercel-labs/ui#905 (2026-11-19).
   React's four contrast tests the memory guard stopped on 2026-11-25 (scheduler event
   edges, the canvas's selected node, the terminal's ANSI colors and its badges and dim text)
   ran one at a time and pass. Left for Solid: the `@engine` tests in WebKit and Firefox.
+- 2026-11-29 — **Solid in WebKit and Firefox.** WebKit: all 345 of Solid's `@engine` tests
+  pass. The first run had 14 failures: 12 page loads past 30 seconds with swap nearly full,
+  which passed on a rerun, and the Solid home page's links failing axe's target-size in
+  Blueprint and Phosphor. The demo pages' links (`web/src/demo.css`, shared with the Web
+  Components demo) were plain text with rows 4px apart, and WebKit drew them under 24px in
+  those skins' fonts; each is 24px tall now. Firefox, in Docker (`PROJECTS=solid-firefox
+  scripts/test-firefox-docker.sh`): the guard stopped the run at test 183 for swap; up to
+  there, everything passed but the Agent Console's ten axe scans and the canvas page's six,
+  which crash Playwright's Firefox page ("Page crashed"), as the address and payments scans
+  do (2026-11-28). Left: Firefox from test 184, and the owner's call on those 16 scans.
