@@ -14,21 +14,22 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 
 ## Now
 
-**The inputs asked for most: shipped in 0.7.0 (2026-11-28).** The tag input (and a schema form's
-`tags` field), the phone input (a country picker, E.164, right to left; a schema form's
-`phone` field) and input masks (cards, expiry dates and codes, IBANs, amounts, patterns; a
-schema form's `mask` and `currency`), each in React and Web Components, with agents. M
+**The inputs asked for most: shipped in 0.7.0 (2026-11-28).** The tag input, the phone input (a
+country picker, E.164, right to left) and input masks (cards, expiry dates, IBANs, amounts,
+patterns), each a schema form field too, in React and Web Components, with agents. M
 
 **Checkout and invoices: shipped in 0.7.0 (2026-11-28).** The payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**Solid 2.0, natively: resumed after 0.7.0.** `@uiset/solid`: the root, every component and
-all fourteen kits and all twelve templates written and checked in Chrome, WebKit and
-Firefox, a preview in the docs; the package left ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md)). L
+**UI SDK beta.20, next.** It fixes #928 and reworks the agent bridge, so UISet's agent tests
+move with it in React, Web Components and Solid, before the Solid package. M
 
-**Tests through the agent bridge, in place.** Behavior runs in Vitest through UI SDK's agent
-bridge (1,499 tests in about three minutes); Chrome runs 1,149 browser tests (Solid's 198 too),
-WebKit and Firefox 791 each. Left: WebKit's big pages at one worker, and 21 Firefox axe scans. M
+**Solid 2.0, natively: the package left.** Every component, kit and template is written and
+checked, a preview in the docs. Next: `@uiset/solid` on npm, tested in a fresh Solid 2 app
+with server rendering, out with `@uiset/web` as 0.8.0 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md#phase-5-the-package)). L
+
+**Tests through the agent bridge, in place.** 1,651 behavior tests through UI SDK's bridge;
+in browsers, Chrome 1,394, WebKit 1,151, Firefox the same but 37 axe scans that crash it. M
 
 ## Next, in order
 
@@ -76,23 +77,22 @@ adapters, and a skin that follows the season where the person is (started, then 
 ## Following UI SDK
 
 UI SDK is in public beta. UISet pins its exact version and moves with each release once the
-tests for what the release changes pass. UISet is on 0.1.0-beta.16. Problems we find in UI
-SDK go upstream with a test that shows them. Open now:
-[#780](https://github.com/vercel-labs/ui/issues/780) (a wheel in a drawer in WebKit),
-[#905](https://github.com/vercel-labs/ui/issues/905) (a tree reorder that knows which items
-take children), [#927](https://github.com/vercel-labs/ui/issues/927) (a scroll area that
-stops following after a sub-pixel move; a contributor's fix waits for a pull request) and
-[#928](https://github.com/vercel-labs/ui/issues/928) (a press on the page lost while a modal
-closes; its cause is found). Fixed in beta.14:
+tests for what it changes pass: on 0.1.0-beta.16, beta.20 next. Problems we find go upstream
+with a test that shows them. Open now: [#780](https://github.com/vercel-labs/ui/issues/780) (a
+wheel in a drawer in WebKit), [#905](https://github.com/vercel-labs/ui/issues/905) (a tree
+reorder that knows which items take children), [#927](https://github.com/vercel-labs/ui/issues/927)
+(a scroll area that stops following after a sub-pixel move) and
+[#928](https://github.com/vercel-labs/ui/issues/928) (a press lost while a modal closes; fixed
+in beta.20 through its duplicate #1498, closed once UISet checks it). Fixed in beta.14:
 [#929](https://github.com/vercel-labs/ui/issues/929) (a closing popup still counted by the
 agent bridge). Fixed in beta.12 and beta.13, with UISet's workarounds gone: UI SDK's #848,
 #856, #857, #887 and #888 (details in HISTORY.md).
 
 ## Waiting on others
 
-- registry.directory is reviewing UISet's entry.
 - [bytefer/awesome-shadcn-ui#61](https://github.com/bytefer/awesome-shadcn-ui/pull/61), quiet
-  since 2026-11-16. birobirobiro/awesome-shadcn-ui listed UISet on 2026-11-18.
+  since 2026-11-16. birobirobiro/awesome-shadcn-ui listed UISet on 2026-11-18, and
+  registry.directory on 2026-11-28.
 
 ## Shipped so far
 

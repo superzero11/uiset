@@ -3247,3 +3247,13 @@ vercel-labs/ui#905 (2026-11-19).
 - 2026-11-29 — `@uiset/web` 0.7.1 on npm (the owner published; `latest`, 109 files, 386.0 kB),
   then main pushed: the 0.7.1 fixes, and Solid's twelve templates and checks in the docs as a
   preview.
+- 2026-11-29 — **Phase 5 planned, then corrected.** The first draft said SolidStart has no Solid
+  2 release, from `@solidjs/start` on npm (still Solid 1). The owner pointed to UI SDK's Solid
+  installation page: Solid 2's SolidStart is `@solidjs/vite-plugin` 3's start mode
+  (`solid({ start: true, ssr: true })`, `npm init solid@latest`), and the plugin documents how
+  to publish a library: JSX source under a `solid` condition plus a compiled client build, no
+  server build. The plan follows it, and the install test is a fresh start-mode app. The
+  last two community watches added the order: UI SDK beta.20 (out 2026-11-29, `latest`) fixes
+  #928 and reworks the agent bridge, and an exact pin on beta.16 would fail beside a fresh
+  `@ui-sdk/solid`, so beta.20 comes first, then the package, released with `@uiset/web` as
+  0.8.0 (the owner to confirm). The roadmap's registry.directory and #928 lines are current.
