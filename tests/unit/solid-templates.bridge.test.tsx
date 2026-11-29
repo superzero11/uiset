@@ -6,8 +6,9 @@ import { AuthDemo } from "@/solid/demo/kits/auth-demo"
 import { SignInForm } from "@/solid/src/templates/auth"
 import { SettingsTemplate } from "@/solid/src/templates/settings"
 import { DashboardTemplate } from "@/solid/src/templates/dashboard"
+import { AdminTemplate } from "@/solid/src/templates/admin"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
-import { Toaster } from "@/solid/src/toast"
+import { Toaster, toast } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
 import { createSolidBridge, settle } from "./solid-bridge"
 
@@ -19,11 +20,14 @@ const bridge = createSolidBridge()
 
 // jsdom has no media queries: every template lays out wide, as at 1440.
 beforeAll(() => {
+  // jsdom has no element scrolling; a grid scrolls a clicked row into view.
+  Element.prototype.scrollTo ??= function () {} as typeof Element.prototype.scrollTo
   window.matchMedia = ((query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia
 })
 
 afterEach(() => {
   window.location.hash = ""
+  toast.dismiss?.()
 })
 
 async function open(template: () => JSX.Element) {
@@ -300,4 +304,94 @@ test("dashboard: with no orders in the range it says so and how to find some", a
   await open(() => <DashboardTemplate contentElement="div" orders={[]} now={new Date(Date.UTC(2026, 10, 15, 18))} />)
   expect(screen.getByRole("heading", { name: "No orders in the last 30 days" })).toBeTruthy()
   expect(screen.queryByRole("grid", { name: "Recent orders" })).toBeNull()
+})
+
+const toastTitles = () => [...document.querySelectorAll("[data-slot=toast-title]")].map((t) => t.textContent)
+
+test("admin: create a customer in the drawer, then find them", async () => {
+  await open(() => <AdminTemplate contentElement="div" />)
+  await bridge.press("New customer")
+  await waitFor(() => expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy())
+  const form = screen.getByRole("form", { name: "New customer" })
+  await bridge.press("Add customer")
+  await waitFor(() => expect(within(form).getByText("Enter a name.")).toBeTruthy())
+  await bridge.run("Full name", "setValue", "Joan Clarke")
+  await bridge.run("Email", "setValue", "joan@example.com")
+  await bridge.run("Company", "setValue", "Codebreak Ltd")
+  await bridge.press("Add customer")
+  await waitFor(() => expect(toastTitles()).toContain("Added Joan Clarke"))
+  await bridge.run("Customers", "filter", "joan")
+  await waitFor(() => expect(screen.getByRole("grid", { name: "Customers" }).textContent).toContain("Codebreak Ltd"))
+  expect(screen.getByText(/^9 accounts\./)).toBeTruthy()
+})
+
+test("admin: an agent filters the list; a second New customer starts empty", async () => {
+  await open(() => <AdminTemplate contentElement="div" />)
+  const result = await bridge.run("Customers", "filter", "hopper")
+  expect(result.ok, result.error?.message).toBe(true)
+  await waitFor(() => expect(document.querySelector(".data-grid-footer")?.textContent).toContain("1 of 8 rows"))
+  await bridge.press("New customer")
+  await waitFor(() => expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy())
+  await bridge.run("Full name", "setValue", "Draft")
+  await userEvent.click(screen.getByRole("button", { name: "Cancel" }))
+  await waitFor(() => expect(screen.queryByRole("form", { name: "New customer" })).toBeNull())
+  await bridge.press("New customer")
+  await waitFor(() => expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy())
+  expect((within(screen.getByRole("form", { name: "New customer" })).getByRole("textbox", { name: "Full name" }) as HTMLInputElement).value).toBe("")
+})
+
+test("admin: deleting the checked customers asks first, and agents need a person for it", async () => {
+  const deleted: string[][] = []
+  await open(() => <AdminTemplate contentElement="div" onDelete={(ids) => void deleted.push(ids)} />)
+  const grid = screen.getByRole("grid", { name: "Customers" })
+  const boxes = within(grid).getAllByRole("checkbox")
+  await userEvent.click(boxes[1]!)
+  await userEvent.click(boxes[2]!)
+  await userEvent.click(screen.getByRole("button", { name: "Delete selected" }))
+  const dialog = await screen.findByRole("alertdialog", { name: "Delete 2 customers?" })
+  const confirm = within(dialog).getByRole("button", { name: "Delete 2 customers" })
+  expect(confirm.getAttribute("data-agent-confirm")).toBe("Deletes 2 customers for good")
+  await userEvent.click(confirm)
+  await waitFor(() => expect(toastTitles()).toContain("Deleted 2 customers"))
+  expect(deleted).toHaveLength(1)
+  expect(deleted[0]).toHaveLength(2)
+  expect(screen.getByText(/^6 accounts\./)).toBeTruthy()
+})
+
+test("admin: an inline edit keeps the form's rules, and a valid one saves", async () => {
+  const { sampleCustomers } = await import("@/registry/uiset/ui/templates/admin-sample")
+  const saved: string[] = []
+  await open(() => <AdminTemplate contentElement="div" onSave={(c) => void saved.push(`${c.name}: ${c.seats}`)} />)
+  const name = sampleCustomers[0]!.name
+  const refused = await bridge.run("Customers", "editCell", name, "Seats", "900")
+  expect(refused.ok).toBe(false)
+  await waitFor(() => expect(toastTitles()).toContain("Seats go from 1 to 500; contact sales for more."))
+  expect(saved).toEqual([])
+  const done = await bridge.run("Customers", "editCell", name, "Seats", "12")
+  expect(done.ok, done.error?.message).toBe(true)
+  expect(saved).toEqual([`${name}: 12`])
+})
+
+test("admin: a save closes the drawer; a failed one says so and keeps it open", async () => {
+  let fail = true
+  await open(() => (
+    <AdminTemplate
+      contentElement="div"
+      onSave={async () => {
+        if (fail) throw new Error("offline")
+      }}
+    />
+  ))
+  await bridge.press("New customer")
+  await waitFor(() => expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy())
+  await bridge.run("Full name", "setValue", "Joan Clarke")
+  await bridge.run("Email", "setValue", "joan@example.com")
+  await bridge.run("Company", "setValue", "Codebreak Ltd")
+  await bridge.press("Add customer")
+  await waitFor(() => expect(toastTitles()).toContain("Couldn't save Joan Clarke. Try again."))
+  expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy()
+  fail = false
+  await bridge.press("Add customer")
+  await waitFor(() => expect(toastTitles()).toContain("Added Joan Clarke"))
+  await waitFor(() => expect(screen.queryByRole("form", { name: "New customer" })).toBeNull())
 })

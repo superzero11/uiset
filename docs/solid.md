@@ -67,7 +67,7 @@ far:
   agent in one step ([Address](./address.md#solid)).
 - The app shell: a sidebar that collapses to icons with Mod+B and remembers it, and a drawer
   on narrow screens ([App shell](./app-shell.md#solid)).
-- Templates, one by one: checkout, invoice, pricing, auth, settings and the dashboard so far,
+- Templates, one by one: checkout, invoice, pricing, auth, settings, the dashboard and admin so far,
   beside the IDE's
   ([Templates](./templates.md#solid)).
 

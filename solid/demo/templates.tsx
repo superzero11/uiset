@@ -5,6 +5,7 @@ import { InvoiceTemplate } from "../src/templates/invoice"
 import { PricingTemplate } from "../src/templates/pricing"
 import { SettingsTemplate } from "../src/templates/settings"
 import { DashboardTemplate } from "../src/templates/dashboard"
+import { AdminTemplate } from "../src/templates/admin"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -43,6 +44,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Dashboard in Solid",
     description: "The dashboard template in Solid 2: a date range that scopes the figures with their trends, a line chart, a stacked bar chart, the plan mix and the recent orders, all from one list of orders, as on the React template page.",
     render: () => <DashboardTemplate contentElement="div" />,
+  },
+  admin: {
+    title: "Admin in Solid",
+    description: "The admin template in Solid 2: customers in a data grid to search, filter, edit in place or in a drawer, delete with a confirmation and export, in the app shell, as on the React template page.",
+    render: () => <AdminTemplate contentElement="div" />,
   },
 }
 

@@ -3168,3 +3168,9 @@ vercel-labs/ui#905 (2026-11-19).
     and Solid warned (`UNSTABLE_LIST_IDENTITY`) when the date range changed. Keyed by series
     key now. jsdom doesn't reproduce it; the browser sweep of the dashboard fails without the
     fix and passes with it.
+- 2026-11-29 — **Solid, phase 4: the admin template**: customers in a data grid with a
+  drawer to create and edit, bulk delete and export. React's test runs on it, plus four: an
+  agent's filter and a fresh form on each opening, the checked delete with its confirmation,
+  inline edits that keep the form's rules, and a save that closes the drawer or says it
+  failed (that one in React too). 12 mutations: 11 caught; the fresh form on each opening is
+  also what the drawer does by unmounting its content, so that one changes nothing.

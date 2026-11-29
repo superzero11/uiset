@@ -91,6 +91,31 @@ test("admin: create a customer in the drawer, then find them", async () => {
   await waitFor(() => expect(screen.getByRole("grid", { name: "Customers" }).textContent).toContain("Codebreak Ltd"))
 })
 
+// As tests/unit/solid-templates.bridge.test.tsx checks it in Solid (2026-11-29).
+test("admin: a save closes the drawer; a failed one says so and keeps it open", async () => {
+  let fail = true
+  await open(
+    <AdminTemplate
+      contentElement="div"
+      onSave={async () => {
+        if (fail) throw new Error("offline")
+      }}
+    />,
+  )
+  await bridge.press("New customer")
+  await waitFor(() => expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy())
+  await bridge.run("Full name", "setValue", "Joan Clarke")
+  await bridge.run("Email", "setValue", "joan@example.com")
+  await bridge.run("Company", "setValue", "Codebreak Ltd")
+  await bridge.press("Add customer")
+  await waitFor(() => expect(toastTitles()).toContain("Couldn't save Joan Clarke. Try again."))
+  expect(screen.getByRole("form", { name: "New customer" })).toBeTruthy()
+  fail = false
+  await bridge.press("Add customer")
+  await waitFor(() => expect(toastTitles()).toContain("Added Joan Clarke"))
+  await waitFor(() => expect(screen.queryByRole("form", { name: "New customer" })).toBeNull())
+})
+
 test("chat app: a suggestion streams an answer with reasoning, a tool and sources", async () => {
   await open(<ChatAppTemplate />)
   await bridge.press("Suggestions", "Explain AbortController")
