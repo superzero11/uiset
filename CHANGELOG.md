@@ -29,6 +29,10 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   objects; a page that builds them in the prop (`plans.map(…)`) rebuilt every button on each
   data change, and Solid warned. The legend is keyed by series key now.
 
+## 0.7.1 (2026-11-29)
+
+On UI SDK `0.1.0-beta.16`.
+
 ### Fixed
 
 - **A stacked table labelled cells after a wide one with the wrong column.** On a phone, the

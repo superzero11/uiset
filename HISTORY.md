@@ -3234,3 +3234,13 @@ vercel-labs/ui#905 (2026-11-19).
   and payments scans do; Chrome and WebKit run them. The rest of Solid's Firefox run (rich
   text, root, scheduler, schema form, Studio, templates, terminal): 158 passed, 5 skipped.
   Every Solid engine test now passes in WebKit and Firefox. Open: why the scans crash.
+- 2026-11-29 — **Release 0.7.1, prepared.** Fixes only: the stacked table's labels after a wide
+  cell (`table` and `<uiset-table>`), payment and address fields keeping focus while a fix is
+  typed, and the checkout's and Address demo's problems clearing on a new country. The full
+  suite ran first: lint, typecheck, 1,651 unit tests, the web build; Chrome 581 of 595 for
+  React, 372 for Web Components and 427 for Solid; WebKit 496 of 502 for React (5 skipped)
+  and 303 for Web Components. The 15 failures passed on a rerun at one worker: 13 board and
+  canvas page loads that stalled, one Studio cable drag in WebKit, and one real one, the Solid
+  docs' "Templates" link sharing its name with the site's own Templates link (now "Templates
+  in Solid"). Firefox and Solid's WebKit and Firefox runs were today's, not this run's.
+  `@uiset/web` 0.7.1: 109 files, 386.0 kB. The owner publishes.

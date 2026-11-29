@@ -3186,7 +3186,7 @@ far:
   on narrow screens ([App shell](./app-shell.md#solid)).
 - Every template: checkout, invoice, pricing, auth, settings, the dashboard, admin, the
   inbox, the chat app, the project board and the calendar app, beside the IDE's
-  ([Templates](./templates.md#solid)).
+  ([Templates in Solid](./templates.md#solid)).
 
 Each component's docs page has its example in Solid under the Solid tab. Until a kit or
 template is in, use its element from the
