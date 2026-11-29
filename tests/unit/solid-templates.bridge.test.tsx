@@ -8,6 +8,7 @@ import { SettingsTemplate } from "@/solid/src/templates/settings"
 import { DashboardTemplate } from "@/solid/src/templates/dashboard"
 import { AdminTemplate } from "@/solid/src/templates/admin"
 import { InboxTemplate } from "@/solid/src/templates/inbox"
+import { ChatAppTemplate } from "@/solid/src/templates/chat-app"
 import { PricingTemplate } from "@/solid/src/templates/pricing"
 import { Toaster, toast } from "@/solid/src/toast"
 import { UISet } from "@/solid/src/uiset"
@@ -468,3 +469,87 @@ test("inbox: a reply starts with the sender and Re:, and sending adds it to Sent
   await settle()
   expect(within(screen.getByRole("listbox", { name: "Sent messages" })).getAllByRole("option")[0]!.textContent).toContain("Thanks!")
 })
+
+test("chat app: a suggestion streams an answer with reasoning, a tool and sources", async () => {
+  await open(() => <ChatAppTemplate />)
+  await bridge.press("Suggestions", "Explain AbortController")
+  const thread = screen.getByRole("region", { name: "Conversation" })
+  await waitFor(() => expect(thread.textContent).toContain("Here's a short answer"), { timeout: 10_000 })
+  expect(within(thread).getByText("Searched the docs")).toBeTruthy()
+  await waitFor(() => expect(within(thread).getAllByText(/2 sources/i).length).toBeGreaterThan(0), { timeout: 10_000 })
+  // The chat takes its first message as its title.
+  expect(screen.getByRole("button", { name: "Open Explain AbortController" })).toBeTruthy()
+}, 30_000)
+
+test("chat app: what's written while it answers waits in the queue and goes next; Stop holds it", async () => {
+  await open(() => <ChatAppTemplate />)
+  const box = screen.getByRole("textbox", { name: "Message" })
+  await userEvent.type(box, "First question{Enter}")
+  await waitFor(() => expect(screen.getByRole("button", { name: "Stop" })).toBeTruthy())
+  await userEvent.type(box, "Second question{Enter}")
+  await waitFor(() => expect(screen.getByRole("region", { name: "Conversation" }).textContent).toContain("Second question"), { timeout: 20_000 })
+  const thread = screen.getByRole("region", { name: "Conversation" })
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Stop" })).toBeNull(), { timeout: 20_000 })
+  expect(within(thread).getAllByText(/question$/).map((p) => p.textContent)).toEqual(["First question", "Second question"])
+}, 45_000)
+
+test("chat app: new chats are numbered, and deleting the last one starts another", async () => {
+  await open(() => <ChatAppTemplate />)
+  await userEvent.click(screen.getByRole("button", { name: "New chat" }))
+  await settle()
+  expect(screen.getByRole("button", { name: "Open Untitled chat 2" })).toBeTruthy()
+  expect(screen.getByRole("button", { name: "Open Untitled chat 1" })).toBeTruthy()
+  for (const title of ["Untitled chat 2", "Untitled chat 1"]) {
+    await userEvent.click(screen.getByRole("button", { name: `More for ${title}` }))
+    await userEvent.click(await screen.findByRole("menuitem", { name: "Delete" }))
+    const confirm = await screen.findByRole("alertdialog", { name: `Delete “${title}”?` })
+    await userEvent.click(within(confirm).getAllByRole("button").at(-1)!)
+    await waitFor(() => expect(screen.queryByRole("alertdialog")).toBeNull())
+  }
+  // There's always a chat to type into.
+  expect(screen.getByRole("button", { name: "Open Untitled chat 3" })).toBeTruthy()
+})
+
+test("chat app: an agent's deploy waits for a person; Deny refuses it; Restore goes back to the checkpoint", async () => {
+  const restored: string[] = []
+  await open(() => <ChatAppTemplate onRestore={(c) => void restored.push(c.label ?? c.id)} />)
+  await userEvent.type(screen.getByRole("textbox", { name: "Message" }), "Fix the date format{Enter}")
+  const thread = screen.getByRole("region", { name: "Conversation" })
+  const deny = await within(thread).findByRole("button", { name: /^Deny/ }, { timeout: 15_000 })
+  await userEvent.click(deny)
+  await waitFor(() => expect(thread.textContent).toContain("Okay, no preview."), { timeout: 15_000 })
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Stop" })).toBeNull(), { timeout: 15_000 })
+  expect(thread.textContent).toContain("now takes the locale")
+  await userEvent.click(within(thread).getByRole("button", { name: /^Restore Before the fix/ }))
+  await settle()
+  expect(restored).toEqual(["Before the fix"])
+  expect(thread.textContent).not.toContain("now takes the locale")
+}, 45_000)
+
+test("chat app: Stop holds the queue until Send now", async () => {
+  await open(() => <ChatAppTemplate />)
+  const box = screen.getByRole("textbox", { name: "Message" })
+  await userEvent.type(box, "First question{Enter}")
+  await waitFor(() => expect(screen.getByRole("button", { name: "Stop" })).toBeTruthy())
+  await userEvent.type(box, "Second question{Enter}")
+  await userEvent.click(screen.getByRole("button", { name: "Stop" }))
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Stop" })).toBeNull(), { timeout: 10_000 })
+  await settle(300)
+  const thread = screen.getByRole("region", { name: "Conversation" })
+  expect(thread.textContent).not.toContain("Second question")
+  await userEvent.click(screen.getByRole("button", { name: /^Send now/ }))
+  await waitFor(() => expect(thread.textContent).toContain("Second question"), { timeout: 10_000 })
+}, 45_000)
+
+test("chat app: Retry on an earlier answer waits while another runs: one answer at a time", async () => {
+  await open(() => <ChatAppTemplate />)
+  const box = screen.getByRole("textbox", { name: "Message" })
+  const thread = screen.getByRole("region", { name: "Conversation" })
+  await userEvent.type(box, "First question{Enter}")
+  await waitFor(() => expect(screen.queryByRole("button", { name: "Stop" })).toBeNull(), { timeout: 15_000 })
+  await userEvent.type(box, "Second question{Enter}")
+  await waitFor(() => expect(screen.getByRole("button", { name: "Stop" })).toBeTruthy())
+  await userEvent.click(within(thread).getAllByRole("button", { name: /^Retry message/ })[0]!)
+  await settle()
+  expect(within(thread).getAllByText(/question$/).map((p) => p.textContent)).toEqual(["First question", "Second question"])
+}, 45_000)

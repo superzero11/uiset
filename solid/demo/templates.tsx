@@ -7,6 +7,7 @@ import { SettingsTemplate } from "../src/templates/settings"
 import { DashboardTemplate } from "../src/templates/dashboard"
 import { AdminTemplate } from "../src/templates/admin"
 import { InboxTemplate } from "../src/templates/inbox"
+import { ChatAppTemplate } from "../src/templates/chat-app"
 import { AuthDemo } from "./kits/auth-demo"
 import { DemoPage } from "./demo-page"
 
@@ -55,6 +56,11 @@ const templates: Record<string, TemplatePage> = {
     title: "Inbox in Solid",
     description: "The inbox template in Solid 2: folders, a message list you arrow through, the message with star, archive and delete (with Undo), search, and compose, in the app shell, as on the React template page.",
     render: () => <InboxTemplate contentElement="div" />,
+  },
+  "chat-app": {
+    title: "Chat app in Solid",
+    description: "The chat app template in Solid 2: chats on the side, a thread that streams reasoning, tool calls, sources and an agent's checkpoints, and a composer with commands, mentions, attachments, a model picker, usage and a queue, as on the React template page.",
+    render: () => <ChatAppTemplate />,
   },
 }
 

@@ -3188,3 +3188,9 @@ vercel-labs/ui#905 (2026-11-19).
     shows no default on an email field with `multiple` when the default is written after it).
     The address is a value now, seeded each time the composer opens. jsdom doesn't reproduce
     it; the new browser test fails without the fix.
+- 2026-11-29 — **Solid, phase 4: the chat app template**, on the chat kit with the same sample
+  assistant and agent. React's test runs on it, plus five that came to React too: the queue
+  goes next, Stop holds it until Send now, an agent's deploy waits for a person and Deny
+  refuses it, Restore goes back to the checkpoint, Retry on an earlier answer waits while
+  another runs, and chats are numbered with one always left to type into. 11 mutations, all
+  caught. Writes land at the next flush in Solid, so "an answer runs" is a plain flag too.
