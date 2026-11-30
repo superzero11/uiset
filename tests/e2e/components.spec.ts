@@ -44,9 +44,15 @@ for (const skin of skins) {
 // than its line, like a URL, wraps inside its box in every skin's frame.
 test("a long unbroken word wraps inside a dialog's title, an alert and a checkbox's label", { tag: "@engine" }, async ({ page }) => {
   const word = "https://deployments.example.com/projects/marketing-site/previews/feature-branch-1234567890"
+  // Measures the text, not the element: a block title's box stays inside its dialog while its
+  // words run out of it.
   const pastEdge = (inner: string, outer: string) =>
     page.evaluate(
-      ([i, o]) => document.querySelector(i!)!.getBoundingClientRect().right - document.querySelector(o!)!.getBoundingClientRect().right,
+      ([i, o]) => {
+        const text = document.createRange()
+        text.selectNodeContents(document.querySelector(i!)!)
+        return text.getBoundingClientRect().right - document.querySelector(o!)!.getBoundingClientRect().right
+      },
       [inner, outer],
     )
 
