@@ -59,7 +59,7 @@ export const whatsNewCurrent: RepoRule = {
   why: "2026-11-20: 0.6.0 (motion per skin and the Motion pieces) was ready to release while the home page's What's new still led with Nov 18–19 items, and missed 0.5.0's sortable lists; the owner caught it. A release that adds something has an entry in What's new dated on or after it.",
   checkRepo(ctx) {
     const release = latestAddingRelease(ctx.read("CHANGELOG.md") ?? "")
-    const path = "src/site/pages/home.tsx"
+    const path = "src/site/whats-new.ts"
     const home = ctx.read(path)
     if (!release || !home) return []
     const at = home.indexOf("const whatsNew")

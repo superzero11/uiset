@@ -64,7 +64,7 @@ Project skills live in `.claude/skills/` (installed with `npx skills add`, pinne
 1. **Docs, llms files, skills and What's new move with the code**, in the same commit: the
    docs page, the core skill (`skills/uiset`) when it's affected, `pnpm registry:build`, which
    regenerates `public/llms*.txt` and the kit skills' references, and, for a release that
-   adds something, its entry in the home page's What's new (`src/site/pages/home.tsx`). A
+   adds something, its entry in the home page's What's new (`src/site/whats-new.ts`). A
    local hook refuses a commit while generated files are stale; lint `content/whats-new`
    refuses a dated release that adds things while What's new is older.
 2. **Verify by eye and show it**: screenshots of the change in all five skins (Base,

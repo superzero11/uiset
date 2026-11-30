@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
+import { whatsNew } from "../../src/site/whats-new"
 
 // The home page's What's new row (UI SDK's Timeline, laid out horizontally by base.css). Layout
 // needs a real browser: jsdom has no boxes. The footer's link to the URL checker is tested in
@@ -18,10 +19,10 @@ test("What's new puts the latest releases on one line, each linking to its page"
   await page.setViewportSize({ width: 1280, height: 900 })
   const list = await home(page)
   const items = list.getByRole("listitem")
+  expect(whatsNew).toHaveLength(3)
   await expect(items).toHaveCount(3)
-  await expect(list.getByRole("link", { name: "Tag, phone and masked inputs" })).toHaveAttribute("href", "/docs/kits/forms#tag-input")
-  await expect(list.getByRole("link", { name: "Payments and addresses" })).toHaveAttribute("href", "/docs/kits/payments")
-  await expect(list.getByRole("link", { name: "Checkout and invoice" })).toHaveAttribute("href", "/templates/checkout")
+  for (const [i, entry] of whatsNew.entries())
+    await expect(items.nth(i).getByRole("link", { name: entry.title })).toHaveAttribute("href", entry.href)
 
   // The markers share one line, and each connector runs from its marker to the next one.
   const markers = list.locator('[data-slot="timeline-marker"]')

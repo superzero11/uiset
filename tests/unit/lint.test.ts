@@ -266,14 +266,14 @@ describe("the runner", () => {
 
   test("content/whats-new wants an entry for a release that adds something", () => {
     const changelog = "# Changelog\n\n## 0.7.0 (unreleased)\n\n### Added\n\n## 0.6.0 (2026-11-20)\n\n### Added\n\n- **Motion.**\n\n## 0.5.1 (2026-11-19)\n\n### Fixed\n"
-    const home = (date: string) => `const whatsNew = [\n  { date: "2026-11-18", title: "A" },\n  { date: "${date}", title: "B" },\n]`
-    expect(whatsNewCurrent.checkRepo(repo({ "CHANGELOG.md": changelog, "src/site/pages/home.tsx": home("2026-11-19") }))).toEqual([
-      expect.objectContaining({ path: "src/site/pages/home.tsx", line: 1, rule: "content/whats-new" }),
+    const home = (date: string) => `export const whatsNew = [\n  { date: "2026-11-18", title: "A" },\n  { date: "${date}", title: "B" },\n]`
+    expect(whatsNewCurrent.checkRepo(repo({ "CHANGELOG.md": changelog, "src/site/whats-new.ts": home("2026-11-19") }))).toEqual([
+      expect.objectContaining({ path: "src/site/whats-new.ts", line: 1, rule: "content/whats-new" }),
     ])
-    expect(whatsNewCurrent.checkRepo(repo({ "CHANGELOG.md": changelog, "src/site/pages/home.tsx": home("2026-11-20") }))).toEqual([])
+    expect(whatsNewCurrent.checkRepo(repo({ "CHANGELOG.md": changelog, "src/site/whats-new.ts": home("2026-11-20") }))).toEqual([])
     // A patch release that only fixes things doesn't need an entry.
     const patch = "## 0.6.1 (2026-11-22)\n\n### Fixed\n\n" + changelog
-    expect(whatsNewCurrent.checkRepo(repo({ "CHANGELOG.md": patch, "src/site/pages/home.tsx": home("2026-11-20") }))).toEqual([])
+    expect(whatsNewCurrent.checkRepo(repo({ "CHANGELOG.md": patch, "src/site/whats-new.ts": home("2026-11-20") }))).toEqual([])
   })
 
   test("the baseline lets known problems stay, fails new ones, and says when it can shrink", () => {
