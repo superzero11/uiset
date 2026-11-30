@@ -1,7 +1,6 @@
 {
   "name": "@uiset/solid",
-  "version": "0.7.1",
-  "private": true,
+  "version": "0.8.0",
   "description": "UISet's skins, components, kits and templates for Solid 2, written in Solid on UI SDK's @ui-sdk/solid.",
   "license": "MIT",
   "type": "module",

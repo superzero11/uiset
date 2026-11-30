@@ -4081,7 +4081,7 @@ Then hand it back to the person to review the branch.
 
 # Roadmap
 
-Updated 2026-11-29. What we're building, what comes next, and what we won't do. What
+Updated 2026-11-30. What we're building, what comes next, and what we won't do. What
 shipped is in the [changelog](https://github.com/superzero11/uiset/blob/main/CHANGELOG.md), and
 the decisions behind it in [HISTORY.md](https://github.com/superzero11/uiset/blob/main/HISTORY.md).
 Sizes: S small, M medium, L large.
@@ -4102,12 +4102,12 @@ patterns), each a schema form field too, in React and Web Components, with agent
 **Checkout and invoices: shipped in 0.7.0 (2026-11-28).** The payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**UI SDK beta.20: done, out with 0.8.0.** It fixes #928, so dialogs animate out again, and
+**UI SDK beta.20: ready for 0.8.0 (2026-11-30).** It fixes #928, so dialogs animate out again, and
 reworks the agent bridge; the patch bay's `labels` became `names` for it. M
 
-**Solid 2.0, natively: the package left.** Every component, kit and template is written and
-checked, a preview in the docs. Next: `@uiset/solid` on npm, tested in a fresh Solid 2 app
-with server rendering, out with `@uiset/web` as 0.8.0 ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md#phase-5-the-package)). L
+**Solid 2.0, natively: ready for 0.8.0 (2026-11-30).** `@uiset/solid`, a preview: every
+component, kit and template written in Solid 2, rendered on the server in Solid's start
+mode, installed and checked in a fresh Solid 2 app, beside `@uiset/web` ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md#phase-5-the-package)). L
 
 **Tests through the agent bridge, in place.** 1,651 behavior tests through UI SDK's bridge;
 in browsers, Chrome 1,394, WebKit 1,151, Firefox the same but 37 axe scans that crash it. M

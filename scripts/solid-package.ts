@@ -106,8 +106,6 @@ export function solidPackage(read: (path: string) => string | undefined, all: st
     name: "@uiset/solid",
     // One version with @uiset/web: they're released together.
     version: web.version,
-    // Off at the release that publishes it (design/solid-plan.md, phase 5).
-    private: true,
     description: "UISet's skins, components, kits and templates for Solid 2, written in Solid on UI SDK's @ui-sdk/solid.",
     license: "MIT",
     type: "module",

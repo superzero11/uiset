@@ -3365,3 +3365,8 @@ vercel-labs/ui#905 (2026-11-19).
   comment saying so. Two browser tests are written (the indicator, the long word) but not
   run: the memory guard stopped every browser run tonight at 17% free; they and their
   mutation checks run in the release's suite.
+- 2026-11-30 — **Release 0.8.0, prepared** (the owner: "start the release"). `@uiset/web` and
+  `@uiset/solid` at 0.8.0, on UI SDK beta.20 (still `latest` this morning); `@uiset/solid`
+  is no longer private. CHANGELOG dated; What's new's "UISet for Solid 2" dated 2026-11-30;
+  the roadmap says ready for 0.8.0 until npm has both. Next, the heavy run, once the owner
+  says so (design/solid-plan.md, phase 5, step 5).
