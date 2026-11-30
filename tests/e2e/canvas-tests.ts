@@ -35,9 +35,11 @@ function canvasTests(target: Target) {
     await page.mouse.down()
     await page.mouse.move(before.x + 80, before.y + 50, { steps: 6 })
     await page.mouse.move(before.x + 100, before.y + 92, { steps: 6 })
-    // Mid-drag, the wires already follow: they're live, not waiting for the drop.
-    const midDrag = await canvas(page).locator('path[data-slot="canvas-wire"]').evaluateAll((paths) => paths.map((p) => p.getAttribute("d")))
-    expect(midDrag).not.toEqual(wireBefore)
+    // Mid-drag, the wires already follow: they're live, not waiting for the drop. Polled, since
+    // the next frame can land after the move under load (solid-webkit, 0.8.0 run).
+    await expect
+      .poll(() => canvas(page).locator('path[data-slot="canvas-wire"]').evaluateAll((paths) => paths.map((p) => p.getAttribute("d"))))
+      .not.toEqual(wireBefore)
     await page.mouse.up()
     const after = (await search.boundingBox())!
     expect(after.y - before.y).toBeGreaterThan(40)
