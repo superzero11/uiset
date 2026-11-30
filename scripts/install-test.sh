@@ -174,7 +174,7 @@ createRoot(document.getElementById("root")!).render(
     </Dialog>
     <Button variant="outline">Go</Button>
     <UISet skin="studio">
-      <PatchBay aria-label="Patch bay" labels={{ "a:out": "A out", "b:in": "B in" }}>
+      <PatchBay aria-label="Patch bay" names={{ "a:out": "A out", "b:in": "B in" }}>
         <Knob label="Cutoff" min={80} max={8000} scale="log" defaultValue={900} />
         <PatchBayJack port="a:out" label="A out" />
         <PatchBayJack port="b:in" label="B in" />

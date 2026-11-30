@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import { lint, type FileRule, type RepoContext, type RepoRule } from "../../scripts/lint/core.ts"
-import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, relativeImports, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
+import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, relativeImports, renamedApis, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
 import { rules } from "../../scripts/lint/rules/index.ts"
 import { rulesOfHooks } from "../../scripts/lint/hooks.ts"
 import { facts } from "../../src/site/facts.ts"
@@ -124,6 +124,17 @@ describe("code rules", () => {
     `{\n  "dependencies": {\n    "@ui-sdk/react": "^0.1.0-beta.9"\n  }\n}`,
     `{\n  "dependencies": {\n    "@ui-sdk/react": "0.1.0-beta.9",\n    "react": "^19.3.1"\n  }\n}`,
   )
+  fileRule(
+    renamedApis,
+    "scripts/install-test.sh",
+    `cat > src/main.tsx <<'EOF'\n      <PatchBay aria-label="Patch bay" labels={{ "a:out": "A out" }}>\nEOF`,
+    `cat > src/main.tsx <<'EOF'\n      <PatchBay aria-label="Patch bay" names={{ "a:out": "A out" }}>\nEOF`,
+  )
+  test("api/renamed reads a property set on the element, and leaves the changelog's how-to alone", () => {
+    expect(renamedApis.check(`const bay = document.querySelector("uiset-patch-bay")\nbay.labels = { "a:out": "A" }`, "docs/web-components.md")).toHaveLength(1)
+    expect(renamedApis.check(`input.labels[0]`, "web/src/forms.ts")).toEqual([])
+    expect(renamedApis.appliesTo("CHANGELOG.md")).toBe(false)
+  })
   fileRule(axeWaits, "tests/e2e/board.spec.ts", `import AxeBuilder from "@axe-core/playwright"`, `import AxeBuilder from "./axe"`)
   // lint-ignore tests/no-only: the sample tests/no-only must catch
   fileRule(noOnly, "tests/e2e/board.spec.ts", `test.only("a card moves", async () => {})`, `test("a card moves", async () => {})`)

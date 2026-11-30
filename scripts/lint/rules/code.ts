@@ -190,6 +190,21 @@ export const noOnly: FileRule = {
     })),
 }
 
+/** UISet APIs renamed in a release: the old spelling, and what to write instead. */
+const renamed = [
+  { since: "0.8.0", old: /<PatchBay\b[^>]*\blabels=/g, use: "<PatchBay names={…}>: `labels` became `names` in 0.8.0" },
+  { since: "0.8.0", old: /\b\w*[bB]ay\.labels\s*=/g, use: "bay.names = …: the patch bay's `labels` became `names` in 0.8.0" },
+]
+
+export const renamedApis: FileRule = {
+  id: "api/renamed",
+  why: "2026-12-01: beta.20 renamed the patch bay's `labels` to `names` everywhere tsc looks, but scripts/install-test.sh writes its app from a heredoc tsc never sees, so the 0.8.0 install test failed on `<PatchBay labels=…>`. A renamed UISet API is listed here, and its old spelling is refused in code, docs and scripts.",
+  appliesTo: (path) =>
+    /\.(ts|tsx|md|sh|html|mjs)$/.test(path) && !/^(CHANGELOG|HISTORY)\.md$|^public\/|^scripts\/lint\/|^tests\/unit\/lint\.test\.ts$/.test(path),
+  check: (text) =>
+    renamed.flatMap((api) => [...text.matchAll(api.old)].map((m) => ({ line: lineOf(text, m.index!), message: `Renamed in ${api.since}. Write ${api.use}.` }))),
+}
+
 const arrayCallback = /\.(?:find|findIndex|findLast|map|flatMap|filter|some|every|forEach|reduce|sort)\(/g
 
 export const hooksAtTopLevel: FileRule = {
