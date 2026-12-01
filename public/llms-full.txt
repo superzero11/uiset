@@ -4102,10 +4102,10 @@ patterns), each a schema form field too, in React and Web Components, with agent
 **Checkout and invoices: shipped in 0.7.0 (2026-11-28).** The payments and address kits (252
 countries), and the checkout and invoice templates on them, React and Web Components. M
 
-**UI SDK beta.20: ready for 0.8.0 (2026-11-30).** It fixes #928, so dialogs animate out again, and
+**UI SDK beta.20: shipped in 0.8.0 (2026-12-01).** It fixes #928, so dialogs animate out again, and
 reworks the agent bridge; the patch bay's `labels` became `names` for it. M
 
-**Solid 2.0, natively: ready for 0.8.0 (2026-11-30).** `@uiset/solid`, a preview: every
+**Solid 2.0, natively: shipped in 0.8.0 (2026-12-01).** `@uiset/solid`, a preview: every
 component, kit and template written in Solid 2, rendered on the server in Solid's start
 mode, installed and checked in a fresh Solid 2 app, beside `@uiset/web` ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md#phase-5-the-package)). L
 

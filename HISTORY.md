@@ -3397,3 +3397,10 @@ vercel-labs/ui#905 (2026-11-19).
   `scripts/solid-package.ts`, which writes `solid/package.json`, didn't. It writes it now
   (627 files still pack), and lint `package/public` refuses a scoped package that isn't
   private and doesn't set it. The owner publishes `@uiset/solid` again.
+- 2026-12-01 — **0.8.0 released: `@uiset/solid` on npm**, its first publish (the owner
+  published; public, `latest`, 627 files, 933.3 kB packed, shasum 911d811), beside
+  `@uiset/web` 0.8.0. The release takes the day both reached npm, 2026-12-01, in the
+  CHANGELOG and What's new (0.7.0 did the same); the roadmap has UI SDK beta.20 and Solid
+  shipped, and the Solid plan's phase 5 is done. Left after it: a UI SDK issue for the Solid
+  ToggleGroup tear (the owner's yes), smaller declarations, and why 39 Firefox axe scans
+  crash its page.

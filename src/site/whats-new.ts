@@ -15,7 +15,7 @@ export const whatsNew = [
     what: "A checkout an agent fills and a person pays, and an invoice that writes each address as its country does, says when it's due and prints without its buttons. React and Web Components.",
   },
   {
-    date: "2026-11-30",
+    date: "2026-12-01",
     title: "UISet for Solid 2",
     href: "/docs/solid",
     what: "Every component, kit and template written in Solid 2, as @uiset/solid: rendered on the server with Solid's start mode, named for agents, and checked in Chrome, WebKit and Firefox. A preview while Solid 2 is new.",

@@ -267,7 +267,8 @@ in one release with `@uiset/web`.
    on beta.20. The control sweep of the changed pages was stopped by the memory guard (free
    17%) three times; it runs in the release's full suite.
 5. **The release, 0.8.0** (planned for 2026-11-30, the owner's call), `@uiset/web` and
-   `@uiset/solid` together:
+   `@uiset/solid` together. **Done (2026-12-01):** both on npm at 0.8.0; the run and its
+   fixes are in HISTORY.md's decision log, 2026-12-01.
 
    **Prepare (about 15 minutes, light).**
    - `private: true` off in `scripts/solid-package.ts`; `web/package.json` to 0.8.0; then
@@ -304,7 +305,7 @@ in one release with `@uiset/web`.
    the live `/docs/solid` and the registry, then HISTORY's publish entry.
 
    **After it, not in it:** a UI SDK issue for the Solid ToggleGroup tear (the owner's
-   yes), smaller declarations, why 37 Firefox axe scans crash its page.
+   yes), smaller declarations, why 39 Firefox axe scans crash its page.
 
 ### Decisions for the owner
 
