@@ -205,6 +205,23 @@ export const renamedApis: FileRule = {
     renamed.flatMap((api) => [...text.matchAll(api.old)].map((m) => ({ line: lineOf(text, m.index!), message: `Renamed in ${api.since}. Write ${api.use}.` }))),
 }
 
+export const publicPackages: FileRule = {
+  id: "package/public",
+  why: "2026-12-01: @uiset/solid's first publish (0.8.0) failed with E402, \"You must sign up for private packages\": npm takes a new scoped package as private unless its package.json sets publishConfig.access to \"public\". web/package.json had it; scripts/solid-package.ts, which writes solid/package.json, didn't. Every scoped package that isn't private sets it.",
+  appliesTo: (path) => /(^|\/)package\.json$/.test(path),
+  check(text, path) {
+    let pkg: { name?: string; private?: boolean; publishConfig?: { access?: string } }
+    try {
+      pkg = JSON.parse(text)
+    } catch {
+      return []
+    }
+    if (!pkg.name?.startsWith("@") || pkg.private || pkg.publishConfig?.access === "public") return []
+    const where = path === "solid/package.json" ? " in scripts/solid-package.ts, which writes this file" : ""
+    return [{ line: lineOf(text, Math.max(0, text.indexOf('"name"'))), message: `${pkg.name} is scoped, so npm refuses it as a private package (E402) without "publishConfig": { "access": "public" }. Add it${where}.` }]
+  },
+}
+
 const arrayCallback = /\.(?:find|findIndex|findLast|map|flatMap|filter|some|every|forEach|reduce|sort)\(/g
 
 export const hooksAtTopLevel: FileRule = {

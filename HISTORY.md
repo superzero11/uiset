@@ -3390,3 +3390,10 @@ vercel-labs/ui#905 (2026-11-19).
   worker, as the input mask's does on every try (2026-11-28). Chrome and WebKit run them,
   and all seven sections pass in Chrome today. Open, with the others: why axe crashes
   Firefox's page.
+- 2026-12-01 — `@uiset/web` 0.8.0 on npm (the owner published; `latest`, 109 files, shasum
+  eba6dff, beta.20 peers). `@uiset/solid`'s first publish failed with E402, "You must sign
+  up for private packages": npm takes a new scoped package as private unless its
+  package.json sets `publishConfig.access` to "public". `web/package.json` had it;
+  `scripts/solid-package.ts`, which writes `solid/package.json`, didn't. It writes it now
+  (627 files still pack), and lint `package/public` refuses a scoped package that isn't
+  private and doesn't set it. The owner publishes `@uiset/solid` again.

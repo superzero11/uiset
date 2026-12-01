@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import { lint, type FileRule, type RepoContext, type RepoRule } from "../../scripts/lint/core.ts"
-import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, relativeImports, renamedApis, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
+import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, publicPackages, relativeImports, renamedApis, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
 import { rules } from "../../scripts/lint/rules/index.ts"
 import { rulesOfHooks } from "../../scripts/lint/hooks.ts"
 import { facts } from "../../src/site/facts.ts"
@@ -134,6 +134,17 @@ describe("code rules", () => {
     expect(renamedApis.check(`const bay = document.querySelector("uiset-patch-bay")\nbay.labels = { "a:out": "A" }`, "docs/web-components.md")).toHaveLength(1)
     expect(renamedApis.check(`input.labels[0]`, "web/src/forms.ts")).toEqual([])
     expect(renamedApis.appliesTo("CHANGELOG.md")).toBe(false)
+  })
+  fileRule(
+    publicPackages,
+    "web/package.json",
+    `{\n  "name": "@uiset/web",\n  "version": "0.8.0"\n}`,
+    `{\n  "name": "@uiset/web",\n  "version": "0.8.0",\n  "publishConfig": { "access": "public" }\n}`,
+  )
+  test("package/public leaves private and unscoped packages alone, and sends solid's to its generator", () => {
+    expect(publicPackages.check(`{ "name": "@uiset/demo", "private": true }`, "demo/package.json")).toEqual([])
+    expect(publicPackages.check(`{ "name": "uiset" }`, "package.json")).toEqual([])
+    expect(publicPackages.check(`{ "name": "@uiset/solid" }`, "solid/package.json")[0]?.message).toContain("scripts/solid-package.ts")
   })
   fileRule(axeWaits, "tests/e2e/board.spec.ts", `import AxeBuilder from "@axe-core/playwright"`, `import AxeBuilder from "./axe"`)
   // lint-ignore tests/no-only: the sample tests/no-only must catch

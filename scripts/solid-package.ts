@@ -126,6 +126,8 @@ export function solidPackage(read: (path: string) => string | undefined, all: st
     // root package.json's dependencies and devDependencies: as peers alone, @ui-sdk/solid was
     // pre-bundled with React's JSX ("React is not defined").
     devDependencies: Object.fromEntries(Object.keys(peers).sort().map((name) => [name, pinned[name] ?? fail(`package.json doesn't pin ${name}`)])),
+    // npm takes a new scoped package as private without it: 0.8.0's first publish got E402.
+    publishConfig: { access: "public" },
   }
 }
 
