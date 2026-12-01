@@ -3370,3 +3370,23 @@ vercel-labs/ui#905 (2026-11-19).
   is no longer private. CHANGELOG dated; What's new's "UISet for Solid 2" dated 2026-11-30;
   the roadmap says ready for 0.8.0 until npm has both. Next, the heavy run, once the owner
   says so (design/solid-plan.md, phase 5, step 5).
+- 2026-12-01 — **The 0.8.0 heavy run passed, after four fixes to tests and scripts.** The
+  owner let the guard stop only on danger. Lint, typecheck, 1,658 unit tests and both builds
+  pass; Chrome 1,394 passed, WebKit 1,142, Firefox (Docker, two workers) 1,067. The fixes:
+  What's new's entries moved to `src/site/whats-new.ts` and its test reads them, instead of
+  three hard-coded links that had gone stale; the canvas drag test polls for the wires (a
+  late frame in solid-webkit); the long-word test measures the text with a Range, since the
+  mutation check showed that removing the root's wrap rule didn't fail it (a block title's
+  box stays inside its dialog while its words run out); and `scripts/install-test.sh`, whose
+  app comes from a heredoc tsc never sees, still wrote `<PatchBay labels=…>`: it says `names`
+  now, and lint `api/renamed` flags the old name. The /check test's one failure was
+  `ERR_NETWORK_CHANGED`, and it passed on rerun. The four mutation checks (indicator, root
+  wrap, label wrap, alert shrink) each fail their test. The fresh-app install tests pass:
+  React (129 items) and Solid (13 checks). Neither package changed. The new long-word test
+  ran in Chrome and WebKit, not again in Firefox.
+- 2026-12-01 — **The tag and phone input scans marked `fixme` in Firefox, the owner's call.**
+  In the 0.8.0 run the phone input's axe scan on the forms kit page crashed Playwright's
+  Firefox page at two workers, and the tag input's crashed once in three tries at one
+  worker, as the input mask's does on every try (2026-11-28). Chrome and WebKit run them,
+  and all seven sections pass in Chrome today. Open, with the others: why axe crashes
+  Firefox's page.

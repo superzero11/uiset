@@ -4081,7 +4081,7 @@ Then hand it back to the person to review the branch.
 
 # Roadmap
 
-Updated 2026-11-30. What we're building, what comes next, and what we won't do. What
+Updated 2026-12-01. What we're building, what comes next, and what we won't do. What
 shipped is in the [changelog](https://github.com/superzero11/uiset/blob/main/CHANGELOG.md), and
 the decisions behind it in [HISTORY.md](https://github.com/superzero11/uiset/blob/main/HISTORY.md).
 Sizes: S small, M medium, L large.
@@ -4109,8 +4109,8 @@ reworks the agent bridge; the patch bay's `labels` became `names` for it. M
 component, kit and template written in Solid 2, rendered on the server in Solid's start
 mode, installed and checked in a fresh Solid 2 app, beside `@uiset/web` ([plan](https://github.com/superzero11/uiset/blob/main/design/solid-plan.md#phase-5-the-package)). L
 
-**Tests through the agent bridge, in place.** 1,651 behavior tests through UI SDK's bridge;
-in browsers, Chrome 1,394, WebKit 1,151, Firefox the same but 37 axe scans that crash it. M
+**Tests through the agent bridge, in place.** 1,658 behavior tests through UI SDK's bridge;
+in the 0.8.0 run, Chrome 1,394, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M
 
 ## Next, in order
 
