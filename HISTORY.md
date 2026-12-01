@@ -192,7 +192,10 @@ vercel-labs/ui#905 (2026-11-19).
     the new value and again after the `options` effect writes its `root attrs tick`. A stable
     value array doesn't help; an uncontrolled group doesn't tear. Chrome only (jsdom runs no
     frames). UISet's Solid chat feedback keeps the group's own value and applies the page's
-    through `createToggleGroupController`. Not filed yet (2026-11-24).
+    through `createToggleGroupController`. Filed as vercel-labs/ui#1672 (2026-12-01), after a
+    smaller repro: it tears only when a toggle's own props read the signal behind `value`,
+    as the chat's labels read their message; a plain controlled group and an uncontrolled
+    one don't. Still on beta.20 and beta.23.
 38. **A part's children given as a function are built again, whole, when anything at their
     top changes.** In Solid (beta.16, Solid 2.0.3), `usePart(handle, "root", …, { children:
     () => <>…<Show when={x()}>…</Show></> })` runs the function again when `x` changes, and
@@ -3404,3 +3407,11 @@ vercel-labs/ui#905 (2026-11-19).
   shipped, and the Solid plan's phase 5 is done. Left after it: a UI SDK issue for the Solid
   ToggleGroup tear (the owner's yes), smaller declarations, and why 39 Firefox axe scans
   crash its page.
+- 2026-12-01 — UI SDK issue [#1672](https://github.com/vercel-labs/ui/issues/1672) filed (the
+  owner's yes): a controlled `ToggleGroup` in Solid tears (`EFFECT_RELAY_TEAR`) when a
+  toggle's own props read the signal behind `value`. Taking the chat's workaround out
+  showed the tear on beta.20; a page of seven variants (`research/upstream/toggle-tear/`)
+  narrowed it to that, and it still tears on beta.23 (released 2026-11-30, not yet pinned).
+  No earlier issue matched; #582 was the same relay in `Command`. The chat keeps its
+  controller workaround until it's fixed. [#1570](https://github.com/vercel-labs/ui/issues/1570)
+  was closed upstream on 2026-11-29 (PR #1571).
