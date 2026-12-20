@@ -135,8 +135,12 @@ test("v-model on a wheel: its value is the listbox's, and a turn fires input onc
 test("a value an agent sets on a wheel stays while the sheet is still opening", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" })
   await page.getByRole("button", { name: "Alarms" }).click()
-  await page.getByRole("button", { name: "New alarm" }).click()
-  const set = await act(page, [{ ref: "Alarm time, hour", action: "setValue", args: ["3"] }])
+  // Both steps in one act, as an agent sends them: the hour is set while the sheet rises. (The
+  // snapshot lists only what's drawn, so the wheel isn't there in the click's own task.)
+  const set = await act(page, [
+    { ref: "New alarm", action: "press" },
+    { ref: "Alarm time, hour", action: "setValue", args: ["3"] },
+  ])
   expect(set.ok, set.error?.message).toBe(true)
   await page.waitForTimeout(1200)
   await expect(page.getByRole("dialog", { name: "New alarm" }).getByRole("button", { name: "Save alarm for 3:30 AM" })).toBeVisible()

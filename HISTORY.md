@@ -3489,3 +3489,10 @@ vercel-labs/ui#905 (2026-11-19).
   name, said so in the CHANGELOG. Checked: the chat unit tests (177) and, in Chrome, the chat
   and page-naming specs of React (9), web (30) and Solid (15). Mutation: names taken out, five
   tests across the three fail.
+- 2026-12-20 — **The full run in Chrome, React and web.** React's 597 pass (one worker: two
+  stopped on two minutes of warn pressure with 40% free and swap flat, then the last 171 run
+  apart). Web: 371 of 372; the one, an agent setting the alarm wheel while its sheet opens,
+  acted in the same task as the click that opened it, and beta.25's snapshot (6f2d219, read
+  afresh) lists only what's drawn, so the wheel came a frame later. One `act` with both steps,
+  press then set, works (UI SDK waits between steps) and the hour stays: the test now sends
+  both, as an agent would.
