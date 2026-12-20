@@ -14,7 +14,7 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 
 ## Now
 
-**UI SDK beta.26: ready for 0.9.0 (2026-12-20).** Six betas of fixes. The stepper moves onto
+**UI SDK beta.26: shipped in 0.9.0 (2026-12-20).** Six betas of fixes. The stepper moves onto
 UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
 viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 

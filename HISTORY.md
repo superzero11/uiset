@@ -3513,3 +3513,9 @@ vercel-labs/ui#905 (2026-11-19).
   start-mode app and an esbuild page, 13 checks in Chrome. `pnpm web:build` and both
   typechecks pass; What's new's spec and the home page's sweep (11) pass, and the row was
   looked at in the five site skins, light and dark, and at 390.
+- 2026-12-20 — **0.9.0 published: @uiset/web and @uiset/solid.** npm now asks for a browser
+  approval on every publish ("Authenticate your account at …"), as well as at `npm login`, and
+  Enter in the app's terminal doesn't open the browser: the link has to be opened by hand. A
+  publish run before the sign-in finished failed with E404, as before. A second
+  `@uiset/solid` publish failed with E409 ("Cannot publish over previously staged version"):
+  the first had gone through. npm stages a publish and lists it a few minutes later.
