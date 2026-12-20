@@ -7,7 +7,8 @@ folder. You need React 19 and a project the shadcn CLI can write to.
 
 ### 1. Set up the project
 
-If your project already uses shadcn/ui, skip this step. Otherwise run `init` once; it
+If your project already uses shadcn/ui, skip this step, and if it has shadcn/ui's components,
+add UISet [beside them](#beside-shadcnuis-components). Otherwise run `init` once; it
 writes `components.json`, which tells the CLI where components go and what `@/` means.
 
 ```bash
@@ -82,6 +83,54 @@ reach the same items: the GitHub repository, and the site's URL for each.
 npx shadcn@latest add superzero11/uiset/data-grid
 npx shadcn@latest add https://uiset.dev/r/data-grid.json
 ```
+
+### Beside shadcn/ui's components
+
+shadcn/ui's components live in `components/ui` too, and 41 of UISet's items share a file
+name with them (`button.tsx`, `select.tsx`, `dialog.tsx`…). In a project that has them, such
+as one made with `npx shadcn@latest init --base ui-sdk`, take UISet from its second address,
+which puts every file in `components/uiset/`. Add it to `components.json`:
+
+```json
+{
+  "registries": {
+    "@uiset": "https://uiset.dev/r/beside/{name}.json"
+  }
+}
+```
+
+The command on every docs page then works as it is, and leaves shadcn/ui's files alone:
+
+```bash
+npx shadcn@latest add @uiset/uiset @uiset/data-grid
+```
+
+Import UISet's parts from `components/uiset`, where the docs' examples say `components/ui`:
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { UISet } from "@/components/uiset/uiset"
+import { DataGrid } from "@/components/uiset/data-grid"
+```
+
+Wrap the parts made of UISet in `<UISet>`, not the whole app. Inside a root, UISet styles
+every UI SDK component, and shadcn/ui's are UI SDK components too: the two looks mix, and in
+Base shadcn/ui's outline button loses its text color. A page can have as many roots as it
+needs. With shadcn/ui's theme on the page, the base skin takes its colors and radius, so the
+two still look like one app.
+
+```tsx
+<header>
+  <Button>New order</Button> {/* shadcn/ui's, outside the root */}
+</header>
+<UISet skin="base">
+  <DataGrid label="Orders" rows={orders} columns={columns} getRowId={(o) => o.id} />
+</UISet>
+```
+
+In an app without server components, the CLI sometimes asks to overwrite
+one of UISet's own files in `components/uiset`: it keeps `"use client"` in one copy and drops
+it from another. Either answer is fine.
 
 ## Fonts
 

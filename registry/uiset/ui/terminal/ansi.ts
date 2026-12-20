@@ -82,8 +82,11 @@ class Screen {
   private partial = ""
   private nextId = 0
   private errorStyles = new WeakMap<Style, Style>()
+  private onTouch: () => void
 
-  constructor(private onTouch: () => void = () => {}) {}
+  constructor(onTouch: () => void = () => {}) {
+    this.onTouch = onTouch
+  }
 
   /** The text of a line, without styles. */
   static text(line: ScreenLine) {

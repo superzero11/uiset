@@ -94,6 +94,10 @@ brings only what it uses.
 npx shadcn@latest add @uiset/select @uiset/data-grid
 ```
 
+Already have shadcn/ui's components, from `shadcn init --base ui-sdk` say? One line in
+`components.json` puts UISet [beside them](https://uiset.dev/docs/installation#beside-shadcnuis-components),
+in `components/uiset/`, without touching theirs.
+
 The [installation guide](https://uiset.dev/docs/installation) covers fonts, the shadcn
 theme, and installing by hand. The [quick start](https://uiset.dev/docs/quick-start) builds a
 settings screen in a few minutes.

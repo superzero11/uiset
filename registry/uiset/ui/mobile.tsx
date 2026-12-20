@@ -10,7 +10,6 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type CSSProperties,
   type ReactNode,
 } from "react"
 import { Button } from "./button"

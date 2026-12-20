@@ -8,6 +8,28 @@ Registry items are source code copied into your app. To take a release, add the 
 again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 `@uiset/web` is a package: update it like any other.
 
+## Unreleased
+
+### Added
+
+- **UISet beside shadcn/ui's components.** shadcn/ui's components live in `components/ui`
+  too, and 41 of UISet's items share a file name with them (`button.tsx`, `select.tsx`,
+  `dialog.tsx`…), so adding UISet's `button` to a project with shadcn/ui's asked to
+  overwrite theirs. A second address, `https://uiset.dev/r/beside/{name}.json`, has the same
+  items with every file in `components/uiset/`. Point `@uiset` at it in `components.json`
+  and the same `npx shadcn@latest add @uiset/<item>` puts UISet beside shadcn/ui's
+  components without touching them. Checked in a fresh `shadcn init --base ui-sdk` app with
+  every shadcn/ui component and every UISet item (`scripts/install-test-shadcn.sh`).
+
+### Fixed
+
+- **Items pass a Vite app's own typecheck.** Vite's React template (`npm create vite`) adds
+  `noUnusedLocals`, `noUnusedParameters` and `erasableSyntaxOnly` to `strict`, and ten files
+  failed its `npm run build`: unused imports in `address`, `agent-console`, `mobile`,
+  `rich-text`, `terminal` and the admin and dashboard templates, an unused variable in the
+  line chart's plot, and a constructor parameter property in the terminal's screen. Add those
+  items again to take the fix. UISet's own typecheck now holds `registry/` to the same three.
+
 ## 0.9.0 (2026-12-20)
 
 On UI SDK `0.1.0-beta.26`.

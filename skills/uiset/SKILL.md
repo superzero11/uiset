@@ -1,6 +1,6 @@
 ---
 name: uiset
-description: Builds interfaces with UISet, the themes, components, kits and templates for Vercel's UI SDK installed with the shadcn CLI. Covers installing items, wrapping an app in <UISet> and choosing a skin (base, blueprint, studio, phosphor, ink) or key color, picking the right kit (chat, rich text, data grid, charts, board, scheduler, canvas, IDE, mobile, terminal, agent console, payments, address) or page template, styling your own parts so they follow every skin, keeping controls named for agents, the Web Components build for Vue, Svelte, Solid and plain HTML, and @uiset/solid, written in Solid 2. Use whenever a project has components/ui/uiset.tsx, @uiset/web or @uiset/solid, or the user mentions UISet.
+description: Builds interfaces with UISet, the themes, components, kits and templates for Vercel's UI SDK installed with the shadcn CLI. Covers installing items, wrapping an app in <UISet> and choosing a skin (base, blueprint, studio, phosphor, ink) or key color, picking the right kit (chat, rich text, data grid, charts, board, scheduler, canvas, IDE, mobile, terminal, agent console, payments, address) or page template, styling your own parts so they follow every skin, keeping controls named for agents, the Web Components build for Vue, Svelte, Solid and plain HTML, and @uiset/solid, written in Solid 2. Use whenever a project has components/ui/uiset.tsx (or components/uiset/uiset.tsx, beside shadcn/ui's components), @uiset/web or @uiset/solid, or the user mentions UISet.
 ---
 
 # Build with UISet
@@ -34,6 +34,15 @@ import { UISet } from "@/components/ui/uiset"
 
 <UISet skin="base">{children}</UISet>
 ```
+
+- A project with shadcn/ui's components in `components/ui` (one made with
+  `shadcn init --base ui-sdk`, say) shares 41 file names with UISet: never add UISet's items
+  there with `--overwrite`. Add `"registries": { "@uiset": "https://uiset.dev/r/beside/{name}.json" }`
+  to `components.json` instead: the same commands then put every UISet file in
+  `components/uiset/`, imported as `@/components/uiset/<item>` (docs/installation.md, "Beside
+  shadcn/ui's components"). There, wrap only the parts made of UISet in `<UISet>`: inside a
+  root, UISet styles every UI SDK component, shadcn/ui's too, and their looks mix (Base turns
+  shadcn/ui's outline button text white). A page can have many roots.
 
 - `skin`: `base` (adopts the page's shadcn theme, or `keyColor={{ l, c, h }}`),
   `blueprint`, `studio`, `phosphor` or `ink`. Themed skins name fonts to load (see

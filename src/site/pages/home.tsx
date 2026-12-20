@@ -29,7 +29,7 @@ const faq = [
   },
   {
     q: "How is it different from shadcn/ui?",
-    a: "shadcn/ui styles Radix UI. UISet styles UI SDK, so it inherits UI SDK’s behaviors and its agent bridge, and it adds kits shadcn/ui doesn’t have: a data grid, chat, a rich text editor, a scheduler, a board, a node canvas, an IDE and a terminal. It installs with the same CLI and picks up your shadcn theme.",
+    a: "shadcn/ui styles Radix UI, Base UI and React Aria, and UI SDK since December 2026. UISet is built on UI SDK alone, so every part works with its agent bridge, and it adds what shadcn/ui doesn’t have: kits (a data grid, chat, a rich text editor, a scheduler, a board, a node canvas, an IDE and a terminal), page templates, five skins with sound, and builds for Web Components and Solid. It installs with the same CLI, picks up your shadcn theme, and can sit beside shadcn/ui’s components.",
   },
   {
     q: "Do I have to use React?",
@@ -300,7 +300,10 @@ function HomePage() {
           <br />
           code you own
         </h2>
-        <p className="home-sub">The shadcn CLI copies each item&rsquo;s source into your project. MIT licensed, no Tailwind needed, and it works beside Tailwind.</p>
+        <p className="home-sub">
+          The shadcn CLI copies each item&rsquo;s source into your project. MIT licensed, no Tailwind needed, and it works beside Tailwind and{" "}
+          <a href="/docs/installation#beside-shadcnuis-components">beside shadcn/ui&rsquo;s components</a>.
+        </p>
         <ol className="home-steps">
           <li className="home-card">
             <h3>Add the root</h3>

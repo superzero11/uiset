@@ -9,6 +9,10 @@ screen reader and agent behavior come built in, and the API follows UI SDK's.
 If a coding agent is doing the move, give it the [Agent migration recipe](./agent-migration.md):
 the same steps, written for an agent, with a check after each one.
 
+To move without replacing anything, put UISet [beside shadcn/ui's components](./installation.md#beside-shadcnuis-components)
+instead: UISet's files land in `components/uiset/`, shadcn/ui's stay in `components/ui/`,
+and a screen moves over when its imports do. The steps below replace them in place.
+
 1. **Commit first.** UISet items have the same file names as shadcn's
    (`components/ui/button.tsx`), and the CLI asks before it overwrites one.
 2. **Add the root** and wrap the app. Your theme variables are picked up as they are:

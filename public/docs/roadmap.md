@@ -18,9 +18,10 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
 viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 
-**Works with shadcn's UI SDK base: next.** shadcn/ui ships UI SDK as a base (2026-12-03):
-UISet installs into a `shadcn init --base ui-sdk` app beside its components, checked, and
-the docs say so. S
+**Beside shadcn/ui's components: done (2026-12-20).** shadcn/ui ships UI SDK as a base, and
+41 of UISet's items share a file name with its components. A second address puts UISet in
+`components/uiset/` beside them, checked in a fresh `shadcn init --base ui-sdk` app with
+every item of both. Ten items no longer fail a Vite app's strict typecheck. M
 
 **Tests through the agent bridge, in place.** 1,666 behavior tests through UI SDK's bridge;
 Chrome 1,396 in the 0.9.0 run; in 0.8.0's, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M

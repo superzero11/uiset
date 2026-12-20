@@ -9,7 +9,6 @@ import {
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogTitle,
-  AlertDialogTrigger,
 } from "../alert-dialog"
 import { AppShell, SidebarGroup, SidebarItem, SidebarNav } from "../app-shell"
 import { Badge } from "../badge"

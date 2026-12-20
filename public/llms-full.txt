@@ -240,10 +240,12 @@ needs.
 
 ## Compared with shadcn/ui
 
-shadcn/ui styles Radix UI; UISet styles UI SDK. If you know shadcn/ui, you know the
-workflow: the same CLI, the same folder, and UISet's base skin picks up your shadcn theme
-variables. What's different is underneath (UI SDK's behaviors and agent bridge) and what's
-included (the kits and templates). See [Coming from shadcn/ui](./migrate-from-shadcn.md).
+shadcn/ui styles Radix UI, Base UI and React Aria, and UI SDK since December 2026; UISet is
+built on UI SDK alone. If you know shadcn/ui, you know the workflow: the same CLI, the same
+folder, and UISet's base skin picks up your shadcn theme variables. In a project with
+shadcn/ui's components, UISet goes [beside them](./installation.md#beside-shadcnuis-components),
+in `components/uiset/`. What's different is underneath (UI SDK's behaviors and agent bridge)
+and what's included (the kits, templates and skins). See [Coming from shadcn/ui](./migrate-from-shadcn.md).
 
 ## Status
 
@@ -271,7 +273,8 @@ folder. You need React 19 and a project the shadcn CLI can write to.
 
 ### 1. Set up the project
 
-If your project already uses shadcn/ui, skip this step. Otherwise run `init` once; it
+If your project already uses shadcn/ui, skip this step, and if it has shadcn/ui's components,
+add UISet [beside them](#beside-shadcnuis-components). Otherwise run `init` once; it
 writes `components.json`, which tells the CLI where components go and what `@/` means.
 
 ```bash
@@ -346,6 +349,54 @@ reach the same items: the GitHub repository, and the site's URL for each.
 npx shadcn@latest add superzero11/uiset/data-grid
 npx shadcn@latest add https://uiset.dev/r/data-grid.json
 ```
+
+### Beside shadcn/ui's components
+
+shadcn/ui's components live in `components/ui` too, and 41 of UISet's items share a file
+name with them (`button.tsx`, `select.tsx`, `dialog.tsx`…). In a project that has them, such
+as one made with `npx shadcn@latest init --base ui-sdk`, take UISet from its second address,
+which puts every file in `components/uiset/`. Add it to `components.json`:
+
+```json
+{
+  "registries": {
+    "@uiset": "https://uiset.dev/r/beside/{name}.json"
+  }
+}
+```
+
+The command on every docs page then works as it is, and leaves shadcn/ui's files alone:
+
+```bash
+npx shadcn@latest add @uiset/uiset @uiset/data-grid
+```
+
+Import UISet's parts from `components/uiset`, where the docs' examples say `components/ui`:
+
+```tsx
+import { Button } from "@/components/ui/button"
+import { UISet } from "@/components/uiset/uiset"
+import { DataGrid } from "@/components/uiset/data-grid"
+```
+
+Wrap the parts made of UISet in `<UISet>`, not the whole app. Inside a root, UISet styles
+every UI SDK component, and shadcn/ui's are UI SDK components too: the two looks mix, and in
+Base shadcn/ui's outline button loses its text color. A page can have as many roots as it
+needs. With shadcn/ui's theme on the page, the base skin takes its colors and radius, so the
+two still look like one app.
+
+```tsx
+<header>
+  <Button>New order</Button> {/* shadcn/ui's, outside the root */}
+</header>
+<UISet skin="base">
+  <DataGrid label="Orders" rows={orders} columns={columns} getRowId={(o) => o.id} />
+</UISet>
+```
+
+In an app without server components, the CLI sometimes asks to overwrite
+one of UISet's own files in `components/uiset`: it keeps `"use client"` in one copy and drops
+it from another. Either answer is fine.
 
 ## Fonts
 
@@ -3718,6 +3769,10 @@ screen reader and agent behavior come built in, and the API follows UI SDK's.
 If a coding agent is doing the move, give it the [Agent migration recipe](./agent-migration.md):
 the same steps, written for an agent, with a check after each one.
 
+To move without replacing anything, put UISet [beside shadcn/ui's components](./installation.md#beside-shadcnuis-components)
+instead: UISet's files land in `components/uiset/`, shadcn/ui's stay in `components/ui/`,
+and a screen moves over when its imports do. The steps below replace them in place.
+
 1. **Commit first.** UISet items have the same file names as shadcn's
    (`components/ui/button.tsx`), and the CLI asks before it overwrites one.
 2. **Add the root** and wrap the app. Your theme variables are picked up as they are:
@@ -4103,9 +4158,10 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
 viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 
-**Works with shadcn's UI SDK base: next.** shadcn/ui ships UI SDK as a base (2026-12-03):
-UISet installs into a `shadcn init --base ui-sdk` app beside its components, checked, and
-the docs say so. S
+**Beside shadcn/ui's components: done (2026-12-20).** shadcn/ui ships UI SDK as a base, and
+41 of UISet's items share a file name with its components. A second address puts UISet in
+`components/uiset/` beside them, checked in a fresh `shadcn init --base ui-sdk` app with
+every item of both. Ten items no longer fail a Vite app's strict typecheck. M
 
 **Tests through the agent bridge, in place.** 1,666 behavior tests through UI SDK's bridge;
 Chrome 1,396 in the 0.9.0 run; in 0.8.0's, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M

@@ -51,10 +51,12 @@ needs.
 
 ## Compared with shadcn/ui
 
-shadcn/ui styles Radix UI; UISet styles UI SDK. If you know shadcn/ui, you know the
-workflow: the same CLI, the same folder, and UISet's base skin picks up your shadcn theme
-variables. What's different is underneath (UI SDK's behaviors and agent bridge) and what's
-included (the kits and templates). See [Coming from shadcn/ui](./migrate-from-shadcn.md).
+shadcn/ui styles Radix UI, Base UI and React Aria, and UI SDK since December 2026; UISet is
+built on UI SDK alone. If you know shadcn/ui, you know the workflow: the same CLI, the same
+folder, and UISet's base skin picks up your shadcn theme variables. In a project with
+shadcn/ui's components, UISet goes [beside them](./installation.md#beside-shadcnuis-components),
+in `components/uiset/`. What's different is underneath (UI SDK's behaviors and agent bridge)
+and what's included (the kits, templates and skins). See [Coming from shadcn/ui](./migrate-from-shadcn.md).
 
 ## Status
 

@@ -2,9 +2,7 @@
 
 import {
   announce,
-  createController,
   createInputHistory,
-  definePrimitive,
   isComposing,
   matchesShortcut,
 } from "@ui-sdk/core"

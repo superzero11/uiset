@@ -3519,3 +3519,33 @@ vercel-labs/ui#905 (2026-11-19).
   publish run before the sign-in finished failed with E404, as before. A second
   `@uiset/solid` publish failed with E409 ("Cannot publish over previously staged version"):
   the first had gone through. npm stages a publish and lists it a few minutes later.
+- 2026-12-20 — **Beside shadcn/ui's components: a second registry address** (the owner chose
+  it over moving every file for everyone, or docs only). In a fresh `shadcn init --base
+  ui-sdk` app (shadcn 4.24.1, Nova, `^0.1.0-beta.26`), 41 of UISet's files share a name with
+  shadcn/ui's in `components/ui`: adding `@uiset/button` asked to overwrite theirs, and
+  `--path` doesn't help, since UISet's files name their targets (`@ui/…`).
+  `scripts/registry-beside.ts` writes `public/r/beside/` after `shadcn build`: every target
+  `@components/uiset/…`, every dependency on a UISet item kept inside the copy (unit test,
+  mutation-checked both ways). One `registries` line in `components.json` sends `@uiset`
+  there. `scripts/install-test-shadcn.sh` adds every shadcn/ui component, then all 129 items
+  through that line: no file of the app or of shadcn/ui's changes, all 414 UISet files arrive
+  as the registry has them, the template's own tsconfig passes, and the page with both passes
+  10 checks in Chrome (layer order, the shared theme, both dialogs, axe on UISet's part).
+  What it found:
+  - **The Vite template's strict typecheck failed on ten items** (14 unused imports or
+    variables, one parameter property; `noUnusedLocals`, `noUnusedParameters`,
+    `erasableSyntaxOnly`). The plain install test writes its own lenient tsconfig, so it never
+    saw them. Fixed, and `pnpm typecheck` now runs `tsconfig.registry.json` with those three
+    on `registry/` (an unused import put back fails it).
+  - **Inside `<UISet>`, shadcn/ui's components take part of the skin**, as every UI SDK
+    component does: in Base their outline button's text turns white on white (UISet's
+    solid-button rule matches a button with no `data-variant`, and shadcn/ui's outline sets no
+    text color); in Phosphor they take its font and text color. The docs and the skill say to
+    wrap only UISet's parts; the install check keeps shadcn/ui's outline button readable
+    (mutation: moved inside a root, it and axe fail). Keeping UISet's styles off shadcn/ui's
+    parts inside a root is the owner's call.
+  - **The shadcn CLI drops `"use client"`** from a file that arrives as a dependency and keeps
+    it on one added itself (rsc off), then asks to overwrite UISet's own file. The docs say
+    either answer is fine; the test passes `--overwrite` and catches a real clash by checksums.
+  - The home page's FAQ said "shadcn/ui styles Radix UI"; since 2026-12-03 it styles UI SDK
+    too. The FAQ and the introduction now say so, and lead with what UISet adds.

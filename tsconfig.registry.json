@@ -1,0 +1,12 @@
+{
+  // registry/ is copied into people's apps, so it passes the strictest config those apps start
+  // with: Vite's React template (npm create vite) adds these three to `strict`.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["registry"],
+  "exclude": []
+}

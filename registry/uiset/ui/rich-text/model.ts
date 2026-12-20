@@ -156,7 +156,7 @@ function ensureDoc(doc: Doc): Doc {
   return doc
 }
 
-function withDoc(state: EditorState, doc: Doc, selection: Selection | null, stored: Marks | null = null): EditorState {
+function withDoc(_state: EditorState, doc: Doc, selection: Selection | null, stored: Marks | null = null): EditorState {
   const next = ensureDoc(doc)
   return { doc: next, selection: selection && { anchor: clampPosition(next, selection.anchor), focus: clampPosition(next, selection.focus) }, stored }
 }
@@ -673,7 +673,7 @@ function insertFragment(state: EditorState, blocks: Doc): EditorState {
   const firstVoid = isVoid(first) ? [{ ...first, id: newId() }] : []
   const lastVoid = isVoid(last) && pasted.length > 1 ? [{ ...last, id: newId() }] : []
   const doc = [...cleared.doc.slice(0, pos.block), head, ...firstVoid, ...middle, ...lastVoid, tail, ...cleared.doc.slice(pos.block + 1)].filter(
-    (b, i, all) => !(b === head && !isVoid(b) && blockLength(b) === 0 && isVoid(first) && all.length > 1),
+    (b, _i, all) => !(b === head && !isVoid(b) && blockLength(b) === 0 && isVoid(first) && all.length > 1),
   )
   const tailIndex = doc.indexOf(tail)
   return withDoc(cleared, doc, caret({ block: tailIndex, offset: blockLength(tail) - after.reduce((n, r) => n + runLength(r), 0) }))

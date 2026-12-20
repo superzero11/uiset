@@ -54,7 +54,7 @@ function areaPath(upper: readonly ([number, number] | null)[], lower: readonly [
   return d
 }
 
-function lineParts<Datum>({ data, x, series, format, locale, layout = "line" }: LineOptions<Datum>) {
+function lineParts<Datum>({ data, x, format, locale, layout = "line" }: LineOptions<Datum>) {
   const stacked = layout === "stacked"
   const filled = layout !== "line"
   const fmt = numberFormat(locale, format)

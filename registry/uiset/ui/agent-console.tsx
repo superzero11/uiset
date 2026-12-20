@@ -1,17 +1,12 @@
 "use client"
 
-import {
-  bindPersistentLayer,
-  createInputHistory,
-  createStickToBottom,
-} from "@ui-sdk/core"
+import { bindPersistentLayer } from "@ui-sdk/core"
 import type { AgentComponent } from "@ui-sdk/react/agent"
 import { describeEntry, type createHistory } from "@ui-sdk/react/history"
 import { elementOf } from "@ui-sdk/react/observe"
 import {
   useEffect,
   useId,
-  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
