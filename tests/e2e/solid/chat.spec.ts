@@ -204,7 +204,7 @@ test("every control on the Solid chat page can be pressed with no error or warni
   await open(page)
   // The conversation and composer first; Deny, Allow and Restore change the agent's turn, so
   // they go after, in order.
-  let pressed = await sweep(page, page.locator(".chat-main"), problems, /^Restore |^Allow$|^Deny$/)
+  let pressed = await sweep(page, page.locator(".chat-main"), problems, /^Restore |^Allow |^Deny /)
   // The sweep closed the pull request's call along the way; open, it asks again.
   const call = pr(page).getByRole("button", { name: /^Open a pull request/ })
   if ((await call.getAttribute("aria-expanded")) !== "true") await call.click()

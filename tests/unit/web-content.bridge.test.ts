@@ -109,8 +109,8 @@ test("Agent parts: a tool waits for approval, a checkpoint restores, the queue r
   const run = $("#agent-run")
   const tool = () => [...run.querySelectorAll(".chat-tool")].find((el) => el.textContent?.includes("Deploy preview"))!
   expect(tool().getAttribute("data-status")).toBe("approval")
-  expect(bridge.entry("Allow").confirm).toBe("Runs Deploy preview")
-  await bridge.press("Deny")
+  expect(bridge.entry("Allow Deploy preview").confirm).toBe("Runs Deploy preview")
+  await bridge.press("Deny Deploy preview")
   expect(tool().getAttribute("data-status")).toBe("denied")
   expect(bridge.entry(/^Restore Checkpoint/).confirm).toBe("Puts the conversation back to this checkpoint")
   // The person restores it.

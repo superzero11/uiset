@@ -40,17 +40,17 @@ beforeEach(async () => {
 
 test("the agent's pull request runs once allowed, and an agent must ask a person first", async () => {
   expect(onPage(/^Tester\s*, Type fast on a slow network\s*, Done in 9s$/)).toBeDefined()
-  expect(bridge.entry("Allow").confirm).toBe("Runs Open a pull request")
-  expect((await bridge.pressUnattended("Allow")).ok).toBe(false)
+  expect(bridge.entry("Allow Open a pull request").confirm).toBe("Runs Open a pull request")
+  expect((await bridge.pressUnattended("Allow Open a pull request")).ok).toBe(false)
   expect(pr()?.getAttribute("data-status")).toBe("approval")
-  expect((await bridge.press("Allow")).ok).toBe(true)
+  expect((await bridge.press("Allow Open a pull request")).ok).toBe(true)
   expect(bridge.asked).toEqual(["Runs Open a pull request"])
   await waitFor(() => expect(pr()?.getAttribute("data-status")).toBe("done"), { timeout: 5000 })
   expect(thread()).toContain("Opened pull request #482")
 })
 
 test("denied, it says so; Restore puts the turn back to the checkpoint, waiting again", async () => {
-  await bridge.press("Deny")
+  await bridge.press("Deny Open a pull request")
   expect(pr()?.getAttribute("data-status")).toBe("denied")
   expect(thread()).toContain("Okay, I won't open it.")
   expect(bridge.entry(/^Restore Before the rollout/).confirm).toBe("Puts the conversation back to this checkpoint")

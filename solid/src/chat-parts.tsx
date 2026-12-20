@@ -99,12 +99,13 @@ function ChatTool(props: {
         </Show>
         <Show when={props.status === "approval" && props.onApprove}>
           {(approve) => (
+            // Named by the tool, so an agent can tell two waiting calls apart.
             <div class="chat-dialog-actions">
-              <Button variant="outline" onClick={() => approve()(false)}>
+              <Button variant="outline" aria-label={`Deny ${shown()}`} onClick={() => approve()(false)}>
                 Deny
               </Button>
               {/* An agent asks a person before it lets a tool run. */}
-              <Button data-agent-confirm={`Runs ${shown()}`} onClick={() => approve()(true)}>
+              <Button aria-label={`Allow ${shown()}`} data-agent-confirm={`Runs ${shown()}`} onClick={() => approve()(true)}>
                 Allow
               </Button>
             </div>

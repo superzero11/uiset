@@ -248,8 +248,8 @@ test("a tool waiting for approval asks with Deny and Allow", async () => {
   render(() => <ChatTool name="deploy" title="Deploy preview" status="approval" input={{ branch: "fix" }} onApprove={onApprove} />)
   await tick()
   expect(screen.getByText("Needs your approval")).toBeTruthy()
-  expect(screen.getByRole("button", { name: "Allow" }).getAttribute("data-agent-confirm")).toBe("Runs Deploy preview")
-  await userEvent.click(screen.getByRole("button", { name: "Deny" }))
+  expect(screen.getByRole("button", { name: "Allow Deploy preview" }).getAttribute("data-agent-confirm")).toBe("Runs Deploy preview")
+  await userEvent.click(screen.getByRole("button", { name: "Deny Deploy preview" }))
   expect(onApprove).toHaveBeenCalledWith(false)
 })
 

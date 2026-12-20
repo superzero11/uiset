@@ -633,8 +633,9 @@ chat.addEventListener("retry", () => regenerate())
   draws an answer.
 - Under each answer: Copy, Retry (on the last answer, firing `retry`) and Good or Bad
   (`feedbackchange` with `{ value, id }`; `chat.feedback` is live). With `editable`, a user's
-  message has Edit (`edit`). A tool call in `approval-requested` shows Allow and Deny and
-  fires `approve` with `{ value, id, part }`; Allow carries `data-agent-confirm`.
+  message has Edit (`edit`). A tool call in `approval-requested` shows Allow and Deny, named
+  by the tool ("Allow Deploy preview"), and fires `approve` with `{ value, id, part }`; Allow
+  carries `data-agent-confirm`.
 - `suggestions` show in the empty state, and a click fires `suggestion`.
 - The log follows new text unless you've scrolled up, then offers Jump to latest.
 - `<uiset-chat-composer>` sends on Enter (Shift+Enter for a new line), shows Stop while

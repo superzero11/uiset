@@ -34,6 +34,10 @@ On UI SDK `0.1.0-beta.26`.
   components no longer log `RUN_WITH_ANCESTOR_OWNER` in development. Toasts now pause under
   the pointer and while the window is inactive (UI SDK's `pauseOnHover` and
   `pauseOnWindowBlur`, on by default); pass `false` to the region to turn either off.
+- **A tool call's Allow and Deny are named by the tool** ("Allow Open a pull request"), in
+  React, Solid and `<uiset-chat>`; the buttons still read Allow and Deny. With two calls
+  waiting on one page, an agent couldn't tell them apart: a step by "Allow" found both. A
+  test that finds them by the bare name needs the tool's.
 - **The stepper is UI SDK's Stepper.** UI SDK added one in beta.26, so `stepper` is now one of
   UI SDK's components, styled by the skin, with all its parts exported (`StepperList`,
   `StepperItem`, `StepperTrigger`, `StepperIndicator`, `StepperTitle`, `StepperDescription`,

@@ -676,8 +676,9 @@ class UISetChat extends Evented<UISetChatEvents>() {
       panel.push(h("section", null, h("h4", null, "Output"), toolCode(h("code", { translate: "no" }, json(part.output)), `${title} output, ${where}`)))
     if (status === "approval") {
       const decide = (approved: boolean) => this.emit("approve", { value: approved, id: message.id, part: index })
-      const allow = h("button", { type: "button", "data-variant": "solid", "data-agent-confirm": `Runs ${title}`, "data-focus-key": `${key}:allow` }, "Allow")
-      const deny = h("button", { type: "button", "data-variant": "outline", "data-focus-key": `${key}:deny` }, "Deny")
+      // Named by the tool, so an agent can tell two waiting calls apart.
+      const allow = h("button", { type: "button", "data-variant": "solid", "aria-label": `Allow ${title}`, "data-agent-confirm": `Runs ${title}`, "data-focus-key": `${key}:allow` }, "Allow")
+      const deny = h("button", { type: "button", "data-variant": "outline", "aria-label": `Deny ${title}`, "data-focus-key": `${key}:deny` }, "Deny")
       allow.addEventListener("click", () => decide(true))
       deny.addEventListener("click", () => decide(false))
       panel.push(h("div", { class: "chat-dialog-actions" }, h("ui-button", null, deny), h("ui-button", null, allow)))

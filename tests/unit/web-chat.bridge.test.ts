@@ -165,15 +165,15 @@ test("with several replies on the page, the check still scores 100", async () =>
   }
 })
 
-test("a tool call waiting on the person offers Allow and Deny, and reports the choice", async () => {
+test("a tool call waiting on the person offers Allow and Deny, named by the tool, and reports the choice", async () => {
   const bridge = await openWebPage("chat.html", "chat-demo.ts")
   const approved: unknown[] = []
   chat().addEventListener("approve", (e) => approved.push((e as CustomEvent).detail))
   chat().messages = [{ id: "a", role: "assistant", parts: [{ type: "tool-deploy", title: "Deploy to production", state: "approval-requested", input: { env: "prod" } }] }]
   await settle()
   expect(log().querySelector(".chat-tool")?.getAttribute("data-status")).toBe("approval")
-  expect(bridge.entry("Allow").confirm).toBe("Runs Deploy to production")
-  await bridge.press("Deny")
+  expect(bridge.entry("Allow Deploy to production").confirm).toBe("Runs Deploy to production")
+  await bridge.press("Deny Deploy to production")
   expect(approved).toEqual([{ value: false, id: "a", part: 0 }])
 })
 

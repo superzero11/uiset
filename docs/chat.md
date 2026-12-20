@@ -146,8 +146,10 @@ one-pixel rounding), and its controller brings you back from Jump to latest; the
   itself for `approval` and `error` unless you pass `defaultOpen`. `title` replaces
   `name` in the header; `input` and `output` show as JSON (strings as they are); `error`
   shows in place of the output.
-- With `status="approval"` and `onApprove(approved)`, `ChatTool` shows Deny and Allow.
-  Allow carries `data-agent-confirm`, so an agent asks a person before it lets a tool run.
+- With `status="approval"` and `onApprove(approved)`, `ChatTool` shows Deny and Allow,
+  named by the tool ("Allow Open a pull request"), so an agent can tell two waiting calls
+  apart. Allow carries `data-agent-confirm`, so an agent asks a person before it lets a tool
+  run.
 - `ChatSources` takes `sources` (`{ href, title, description? }`) and renders nothing for
   an empty list. `ChatCitation` takes `index` and one `source`: a link named "Source 1:
   title" whose hover card shows the title, host and description.

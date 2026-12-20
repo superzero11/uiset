@@ -150,12 +150,13 @@ function ChatTool({
           )
         )}
         {status === "approval" && onApprove && (
+          // Named by the tool, so an agent can tell two waiting calls apart.
           <div className="chat-dialog-actions">
-            <Button variant="outline" onClick={() => onApprove(false)}>
+            <Button variant="outline" aria-label={`Deny ${title ?? name}`} onClick={() => onApprove(false)}>
               Deny
             </Button>
             {/* An agent asks a person before it lets a tool run. */}
-            <Button data-agent-confirm={`Runs ${title ?? name}`} onClick={() => onApprove(true)}>
+            <Button aria-label={`Allow ${title ?? name}`} data-agent-confirm={`Runs ${title ?? name}`} onClick={() => onApprove(true)}>
               Allow
             </Button>
           </div>

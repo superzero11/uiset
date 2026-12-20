@@ -22,20 +22,20 @@ beforeEach(async () => {
 })
 
 test("a tool waiting for approval runs once allowed, and an agent must ask a person first", async () => {
-  expect(bridge.entry("Allow").confirm).toBe("Runs Deploy preview")
-  expect((await bridge.pressUnattended("Allow")).ok).toBe(false)
+  expect(bridge.entry("Allow Deploy preview").confirm).toBe("Runs Deploy preview")
+  expect((await bridge.pressUnattended("Allow Deploy preview")).ok).toBe(false)
   expect(bridge.find("Deploy preview, Needs your approval")).toBeDefined()
 
-  expect((await bridge.press("Allow")).ok).toBe(true)
+  expect((await bridge.press("Allow Deploy preview")).ok).toBe(true)
   expect(bridge.asked).toEqual(["Runs Deploy preview"])
   expect(status()).toBe("Allowed: deploying the preview.")
   await waitFor(() => expect(bridge.find("Deploy preview, Done")).toBeDefined(), { timeout: 2000 })
 })
 
 test("a denied tool says so and doesn't run", async () => {
-  await bridge.press("Deny")
+  await bridge.press("Deny Deploy preview")
   expect(bridge.find("Deploy preview, Not allowed")).toBeDefined()
-  expect(bridge.find("Allow")).toBeUndefined()
+  expect(bridge.find("Allow Deploy preview")).toBeUndefined()
 })
 
 test("a subagent's run shows its task and time, and opens to its own steps", async () => {
@@ -47,7 +47,7 @@ test("a subagent's run shows its task and time, and opens to its own steps", asy
 })
 
 test("a checkpoint restores, after an agent asks a person", async () => {
-  await bridge.press("Deny")
+  await bridge.press("Deny Deploy preview")
   const restore = bridge.entry(/^Restore Checkpoint/)
   expect(restore.confirm).toBe("Puts the conversation back to this checkpoint")
   expect((await bridge.pressUnattended(/^Restore Checkpoint/)).ok).toBe(false)

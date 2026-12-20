@@ -3479,3 +3479,13 @@ vercel-labs/ui#905 (2026-11-19).
   call it, and axe doesn't ask a radio group for a name, so the page still passes it. The
   heading wraps on a phone. The first run stopped after two minutes (memory pressure at warn
   for two minutes, with six Vite servers up); the projects now run one at a time.
+- 2026-12-20 — **A tool call's Allow and Deny are named by the tool.** The React run's
+  page-naming spec found two "Allow" and two "Deny" buttons on /docs/kits/chat: the kit
+  demo's pull request and the live example's deploy, both waiting. Neither file changed since
+  0.8.0; under beta.20 one of the two was out of the check's sight (beta.23 fixed a collapsible
+  panel that stayed inert after reopening, 22d4adc, the likely cause). The names now carry the
+  tool ("Allow Open a pull request", "Deny Deploy preview") in React, Solid and `<uiset-chat>`;
+  the visible text is unchanged. A breaking change for a test that finds them by the bare
+  name, said so in the CHANGELOG. Checked: the chat unit tests (177) and, in Chrome, the chat
+  and page-naming specs of React (9), web (30) and Solid (15). Mutation: names taken out, five
+  tests across the three fail.
