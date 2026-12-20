@@ -3505,3 +3505,11 @@ vercel-labs/ui#905 (2026-11-19).
   warning shows in Solid in a browser only (not jsdom, not React's adapter), so the check is
   the Solid sweep: without the cancel it fails, with it it passes. React's schema form spec
   (11) and its page's sweep pass.
+- 2026-12-20 — **Release 0.9.0, prepared: Chrome is enough** (the owner: no WebKit or
+  Firefox run for it). Both packages at 0.9.0 on UI SDK beta.26, CHANGELOG dated 2026-12-20,
+  What's new's "Toast timers and steppers" (Payments and addresses steps off: three fit),
+  the roadmap ready until npm has both. Both install tests pass: 129 items installed,
+  typechecked and built in a fresh React app; `uiset-solid-0.9.0.tgz` in a fresh Solid 2
+  start-mode app and an esbuild page, 13 checks in Chrome. `pnpm web:build` and both
+  typechecks pass; What's new's spec and the home page's sweep (11) pass, and the row was
+  looked at in the five site skins, light and dark, and at 390.

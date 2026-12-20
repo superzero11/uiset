@@ -4099,16 +4099,16 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 
 ## Now
 
-**UI SDK beta.26, as 0.9.0: in progress (2026-12-20).** Six betas of fixes, and UI SDK's new
-parts styled in every skin: a stepper (UISet's moves onto it), a toast's progress bar and
-pause, a dialog viewport and a menu arrow. The workarounds for what UI SDK fixed go. M
+**UI SDK beta.26: ready for 0.9.0 (2026-12-20).** Six betas of fixes. The stepper moves onto
+UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
+viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 
 **Works with shadcn's UI SDK base: next.** shadcn/ui ships UI SDK as a base (2026-12-03):
 UISet installs into a `shadcn init --base ui-sdk` app beside its components, checked, and
 the docs say so. S
 
-**Tests through the agent bridge, in place.** 1,658 behavior tests through UI SDK's bridge;
-in the 0.8.0 run, Chrome 1,394, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M
+**Tests through the agent bridge, in place.** 1,666 behavior tests through UI SDK's bridge;
+Chrome 1,396 in the 0.9.0 run; in 0.8.0's, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M
 
 ## Next, in order
 
@@ -4162,7 +4162,7 @@ adapters, and a skin that follows the season where the person is (started, then 
 ## Following UI SDK
 
 UI SDK is in public beta. UISet pins its exact version and moves with each release once the
-tests for what it changes pass: on 0.1.0-beta.20 from 0.8.0, moving to beta.26. Problems we
+tests for what it changes pass: on 0.1.0-beta.26 from 0.9.0. Problems we
 find go upstream with a test that shows them. Open now: [#905](https://github.com/vercel-labs/ui/issues/905)
 (a tree reorder that knows which items take children). Fixed upstream since 0.8.0:
 [#1570](https://github.com/vercel-labs/ui/issues/1570) (beta.23), [#1672](https://github.com/vercel-labs/ui/issues/1672)
