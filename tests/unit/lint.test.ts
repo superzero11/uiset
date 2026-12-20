@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { describe, expect, test } from "vitest"
 import { lint, type FileRule, type RepoContext, type RepoRule } from "../../scripts/lint/core.ts"
 import { axeWaits, exampleFrames, hooksAtTopLevel, internalPrimitives, noDeferredFocus, noDialogInForm, seriesMixHue, skinScope, solidChildrenOnce, solidDefaultChildren, noHandRolledRoles, noImportant, noOnly, pinUiSdk, publicPackages, relativeImports, renamedApis, shellStyles, toastsVisible } from "../../scripts/lint/rules/code.ts"
@@ -178,6 +179,12 @@ describe("code rules", () => {
     expect(sdkCssFresh.checkRepo(stale)).toEqual([expect.objectContaining({ path: "registry/uiset/ui/uiset/sdk.css", rule: "content/sdk-css" })])
     const fresh = repo({ ...files, "registry/uiset/ui/uiset/sdk.css": scopedSdkCss(web, "0.1.0-beta.27") })
     expect(sdkCssFresh.checkRepo(fresh)).toEqual([])
+  })
+  test("content/sdk-css reads UI SDK's installed web.css when the staged files don't have it", () => {
+    // The commit hook lints git's index, which has no node_modules (2026-12-20: it said "missing").
+    const committed = readFileSync("registry/uiset/ui/uiset/sdk.css", "utf8")
+    expect(sdkCssFresh.checkRepo(repo({ "package.json": "{}", "registry/uiset/ui/uiset/sdk.css": committed }, { staged: true }))).toEqual([])
+    expect(sdkCssFresh.checkRepo(repo({ "package.json": "{}", "registry/uiset/ui/uiset/sdk.css": `${committed}/* edited */\n` }, { staged: true }))).toHaveLength(1)
   })
   test("content/skin-schemes catches a blanket light-and-dark claim, a wrong Scheme cell and a theme doc that leaves a skin out", () => {
     const skins = {
