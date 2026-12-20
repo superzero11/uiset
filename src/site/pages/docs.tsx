@@ -332,6 +332,14 @@ const sdkExtras: Record<string, ReactNode> = {
       <code>&lt;uiset-stepper&gt;</code>, with <code>steps</code> and <code>value</code>, firing <code>valuechange</code>.
     </li>
   ),
+  toast: (
+    <li>
+      <code>Toaster</code>: the region with a toast laid out, ready to render once: title and description, the action, Dismiss, and UI SDK&rsquo;s{" "}
+      <code>ToastProgress</code>, a bar that runs out with the toast&rsquo;s timer and stops while it&rsquo;s paused. Toasts pause under the pointer and while the window
+      is inactive. Under reduced motion, and in Ink, the bar isn&rsquo;t drawn (it can&rsquo;t move there); the timer still runs. Web Components: put{" "}
+      <code>&lt;ui-toast-progress&gt;</code> in your toast&rsquo;s template.
+    </li>
+  ),
   "scroll-area": (
     <>
       <li>

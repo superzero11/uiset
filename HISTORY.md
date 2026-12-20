@@ -3456,3 +3456,18 @@ vercel-labs/ui#905 (2026-11-19).
   (the agent test fails), `goTo` for the next step (an unhandled error fails the run), the web
   cancel removed (the web test fails). Left in the move: UI SDK's new toast progress, dialog
   viewport, menu arrow and select scroll arrows in every skin, and the behaviour checks.
+- 2026-12-20 — **The move, second part: UI SDK's new parts.** `DialogViewport`, `MenuArrow`,
+  `SelectScrollUpArrow`, `SelectScrollDownArrow` and `ToastProgress` are exported in React
+  and Solid. `Toaster` draws `ToastProgress` (and the web demo pages' toast templates
+  `<ui-toast-progress>`): UI SDK's stylesheet draws the bar; UISet rounds its starting
+  corner. Under reduced motion every animation is 0s, so the bar emptied at once: it isn't
+  drawn there, with `data-motion="reduce"` or in Ink (no motion by design); the timer still
+  runs. Toasts now pause under the pointer and while the window is inactive (beta.26's
+  default). The dialog viewport checked in Blueprint on a long web dialog: it scrolls over
+  the page in the skin. The arrows draw the icon put in them and no skin styles them, as
+  with the popover, select and tooltip arrows: a question for the owner, not done. Also: the
+  Agent Console demo kept streaming after it left the page, and an update landing after the
+  test's teardown failed a unit run ("window is not defined"); it stops updating once gone.
+  Checked: 1,666 unit tests (the toast bar in React and Solid, with a mutation: no bar, the
+  test fails), both typechecks, lint, the control sweep of the touched pages, the bar in ten
+  looks (React) and on a web page.

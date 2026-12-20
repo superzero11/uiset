@@ -26,6 +26,8 @@ export {
   SelectItemText,
   SelectItems,
   SelectList,
+  SelectScrollDownArrow,
+  SelectScrollUpArrow,
   SelectSelectAll,
   SelectSeparator,
   SelectStatus,

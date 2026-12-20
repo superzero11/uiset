@@ -901,6 +901,12 @@
   --uiset-time: var(--uiset-dialog-time);
 }
 
+/* A toast's countdown bar (UI SDK's ToastProgress, drawn by its stylesheet) follows the
+   toast's rounded corner where it starts. */
+[data-uiset] [data-slot="toast-progress"] {
+  border-end-start-radius: calc(var(--ui-radius) - 1px);
+}
+
 /* A toast doesn't grow; it comes in from its edge. A swiped one follows the finger. */
 [data-uiset] [data-slot="toast"] {
   &[data-starting-style],
@@ -996,6 +1002,15 @@
   [data-uiset] [data-slot]:active {
     scale: none;
   }
+
+  /* A toast's countdown bar can't run here, and a bar that doesn't move would mislead. */
+  [data-uiset] [data-slot="toast-progress"] {
+    display: none;
+  }
+}
+
+[data-uiset][data-motion="reduce"] [data-slot="toast-progress"] {
+  display: none;
 }
 
 [data-uiset][data-motion="reduce"] {

@@ -141,6 +141,12 @@ test("the toaster shows a toast; an empty region stays out of the agent's view",
   toast("Project created", { description: "Atlas is ready." })
   expect(await screen.findByText("Project created")).toBeTruthy()
   expect(screen.getByText("Atlas is ready.")).toBeTruthy()
+  // UI SDK beta.26: a bar runs out with the toast's timer; a toast that stays has none.
+  toast("Upload failed", { duration: Infinity })
+  await screen.findByText("Upload failed")
+  const progress = (text: string) => screen.getByText(text).closest('[data-slot="toast"]')!.querySelector('[data-slot="toast-progress"]')
+  expect(progress("Project created")).toBeTruthy()
+  expect(progress("Upload failed")).toBeNull()
 })
 
 test("a scroll box wraps its content in a viewport with a scrollbar, both scrollbars for both axes", async () => {

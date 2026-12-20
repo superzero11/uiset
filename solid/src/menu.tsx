@@ -1,5 +1,6 @@
 export {
   Menu,
+  MenuArrow,
   MenuCheckboxItem,
   MenuContent,
   MenuContextTrigger,

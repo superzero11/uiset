@@ -36,3 +36,22 @@ test("an agent sees a toast while it shows, and presses its action", async () =>
   expect(result.ok, JSON.stringify(result)).toBe(true)
   expect(undo).toHaveBeenCalledOnce()
 })
+
+// UI SDK beta.26: the Toaster draws a bar that runs out with a toast's timer; a toast that
+// stays until it's dismissed has none.
+test("a timed toast shows how long it has left; one that stays doesn't", async () => {
+  render(
+    <UISet>
+      <Toaster />
+    </UISet>,
+  )
+  act(() => {
+    toast("Link copied", { duration: 4000 })
+    toast("Upload failed", { duration: Infinity })
+  })
+  await settle()
+  const toasts = [...document.querySelectorAll<HTMLElement>('[data-slot="toast"]')]
+  const progress = (text: string) => toasts.find((el) => el.textContent?.includes(text))?.querySelector('[data-slot="toast-progress"]')
+  expect(progress("Link copied")).toBeTruthy()
+  expect(progress("Upload failed")).toBeNull()
+})

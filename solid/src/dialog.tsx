@@ -6,6 +6,7 @@ export {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
+  DialogViewport,
 } from "@ui-sdk/solid/dialog"
 export {
   AlertDialog,

@@ -5,6 +5,7 @@ import {
   ToastAction,
   ToastClose,
   ToastDescription,
+  ToastProgress,
   ToastRegion,
   ToastTitle,
   toast,
@@ -27,6 +28,7 @@ function Toaster(
           </div>
           <ToastAction data-variant="solid" />
           <ToastClose aria-label="Dismiss" />
+          <ToastProgress />
         </Toast>
       )}
     </ToastRegion>
@@ -38,6 +40,7 @@ export {
   ToastAction,
   ToastClose,
   ToastDescription,
+  ToastProgress,
   ToastRegion,
   ToastTitle,
   Toaster,

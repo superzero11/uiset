@@ -108,6 +108,11 @@
       animation-iteration-count: 1;
     }
 
+    /* A toast's countdown bar would be motion: it isn't drawn. The timer still runs. */
+    & [data-slot="toast-progress"] {
+      display: none;
+    }
+
     & :not(.ide-code-input)::selection {
       background: var(--ink-ink);
       color: var(--ink-screen);

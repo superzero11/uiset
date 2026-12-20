@@ -1,6 +1,6 @@
 import type { AgentStep as BridgeStep } from "@ui-sdk/react/agent"
 import { elementOf } from "@ui-sdk/react/observe"
-import { useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import {
   AgentActivity,
   AgentApprovals,
@@ -50,6 +50,14 @@ function ConsoleDemo() {
   ])
   const [running, setRunning] = useState(false)
   const stopped = useRef(false)
+  // A reply still streaming when the demo leaves the page updates nothing after it's gone.
+  const gone = useRef(false)
+  useEffect(() => {
+    gone.current = false
+    return () => {
+      gone.current = true
+    }
+  }, [])
   const nextId = useRef(1)
   const pending = useSyncExternalStore(
     approvals.subscribe,
@@ -59,13 +67,14 @@ function ConsoleDemo() {
 
   const status = pending.length ? "waiting" : running ? "working" : "idle"
 
-  const update = (id: number, patch: (message: Message) => Partial<Message>) =>
-    setMessages((all) => all.map((m) => (m.id === id ? { ...m, ...patch(m) } : m)))
+  const update = (id: number, patch: (message: Message) => Partial<Message>) => {
+    if (!gone.current) setMessages((all) => all.map((m) => (m.id === id ? { ...m, ...patch(m) } : m)))
+  }
 
   async function stream(id: number, text: string) {
     const words = text.split(" ")
     for (let i = 1; i <= words.length; i++) {
-      if (stopped.current) break
+      if (stopped.current || gone.current) break
       update(id, () => ({ text: words.slice(0, i).join(" ") }))
       await wait(28)
     }

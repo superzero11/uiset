@@ -8,6 +8,7 @@ export {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
+  DialogViewport,
 } from "@ui-sdk/react/dialog"
 export {
   AlertDialog,

@@ -12,6 +12,17 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 
 On UI SDK `0.1.0-beta.26`.
 
+### Added
+
+- **A toast shows the time it has left.** `Toaster` draws UI SDK's `ToastProgress`, a bar
+  that runs out with the toast's timer and stops while it's paused; a toast that stays until
+  it's dismissed has none. Under reduced motion and in Ink the bar isn't drawn, and the
+  timer still runs. Web Components: add `<ui-toast-progress>` to your toast template.
+- **UI SDK's new parts, exported:** `DialogViewport` from `dialog` (a dialog taller than the
+  screen scrolls over the page; the skin dresses the dialog inside it), `MenuArrow` from
+  `menu`, `SelectScrollUpArrow` and `SelectScrollDownArrow` from `select` (each draws the icon
+  you put in it, as UI SDK shows), and `ToastProgress` from `toast`, in React and Solid.
+
 ### Changed
 
 - **UI SDK `0.1.0-beta.26`** (from beta.20). Every item now pins `@ui-sdk/core`,
@@ -20,7 +31,9 @@ On UI SDK `0.1.0-beta.26`.
   `@ui-sdk/*` versions in your package.json. Six betas of fixes come with it. The agent
   snapshot leaves out an empty component, with no name, state or actions, like an unnamed
   avatar, so agent-check no longer reports one as `unnamed`. On Solid 2.0.5, UISet's Solid
-  components no longer log `RUN_WITH_ANCESTOR_OWNER` in development.
+  components no longer log `RUN_WITH_ANCESTOR_OWNER` in development. Toasts now pause under
+  the pointer and while the window is inactive (UI SDK's `pauseOnHover` and
+  `pauseOnWindowBlur`, on by default); pass `false` to the region to turn either off.
 - **The stepper is UI SDK's Stepper.** UI SDK added one in beta.26, so `stepper` is now one of
   UI SDK's components, styled by the skin, with all its parts exported (`StepperList`,
   `StepperItem`, `StepperTrigger`, `StepperIndicator`, `StepperTitle`, `StepperDescription`,
