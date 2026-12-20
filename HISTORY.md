@@ -3496,3 +3496,12 @@ vercel-labs/ui#905 (2026-11-19).
   afresh) lists only what's drawn, so the wheel came a frame later. One `act` with both steps,
   press then set, works (UI SDK waits between steps) and the hour stays: the test now sends
   both, as an agent would.
+- 2026-12-20 — **Solid's run: 426 of 427, and the schema form cancels a step it doesn't
+  take.** The components page's sweep heard UI SDK warn that the schema form's stepper was
+  asked for step 1 and stayed at 0: a press on the next step goes through `next()`, which
+  refuses (or waits for the phone rules), and the stepper wasn't told. React and Solid now
+  call `details.cancel()` whenever the step isn't taken at once, as `<uiset-schema-form>`
+  already did; when the phone rules arrive and it moves, the controlled value follows. The
+  warning shows in Solid in a browser only (not jsdom, not React's adapter), so the check is
+  the Solid sweep: without the cancel it fails, with it it passes. React's schema form spec
+  (11) and its page's sweep pass.

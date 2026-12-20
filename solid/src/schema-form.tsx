@@ -346,8 +346,11 @@ function FormBody(props: {
             label={props.labels.steps}
             steps={[...list().map((s, index) => ({ value: String(index), label: s.title, description: s.description })), { value: String(list().length), label: props.labels.review }]}
             value={String(props.state.step)}
-            // The next step goes through Next, which shows what's missing; earlier ones are free.
-            onValueChange={(value) => (Number(value) === props.state.step + 1 ? props.api.next() : props.api.goTo(Number(value)))}
+            // The next step goes through Next, which shows what's missing; earlier ones are free. A
+            // step not taken at once is cancelled: the stepper stays where the form is.
+            onValueChange={(value, details) => {
+              if ((Number(value) === props.state.step + 1 ? props.api.next() : props.api.goTo(Number(value))) !== true) details.cancel()
+            }}
           />
         )}
       </Show>

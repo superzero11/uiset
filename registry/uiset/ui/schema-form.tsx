@@ -309,8 +309,11 @@ function FormBody({
           label={labels.steps}
           steps={[...steps.map((s, index) => ({ value: String(index), label: s.title, description: s.description })), { value: String(steps.length), label: labels.review }]}
           value={String(step)}
-          // The next step goes through Next, which shows what's missing; earlier ones are free.
-          onValueChange={(value) => (Number(value) === step + 1 ? api.next() : api.goTo(Number(value)))}
+          // The next step goes through Next, which shows what's missing; earlier ones are free. A
+          // step not taken at once is cancelled: the stepper stays where the form is.
+          onValueChange={(value, details) => {
+            if ((Number(value) === step + 1 ? api.next() : api.goTo(Number(value))) !== true) details.cancel()
+          }}
         />
       )}
       {review ? (
