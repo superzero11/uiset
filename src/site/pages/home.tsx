@@ -143,7 +143,7 @@ function HomePage() {
   usePageMeta({
     title: "UISet: components, kits, templates and themes for UI SDK",
     description:
-      "Build the whole interface on Vercel's UI SDK. UISet styles all 55 UI SDK components and adds kits (chat, rich text, data grid, charts, scheduler, board, canvas, IDE), page templates and five themes. Accessible, agent-ready, installed with the shadcn CLI.",
+      "Build the whole interface on Vercel's UI SDK. UISet styles all 56 UI SDK components and adds kits (chat, rich text, data grid, charts, scheduler, board, canvas, IDE), page templates and five themes. Accessible, agent-ready, installed with the shadcn CLI.",
     path: "/",
     structured: [
       { "@type": "WebSite", name: "UISet", url: SITE, description: "Components, kits, templates and themes for Vercel's UI SDK." },

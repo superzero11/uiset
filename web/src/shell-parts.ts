@@ -1,6 +1,6 @@
 // Small parts for Web Components that match their React twins: <uiset-search-field> (an icon,
 // a clear button, and a key that focuses it from anywhere), <uiset-copy-button> (copies and
-// says so), <uiset-stepper> (the steps of a flow, as buttons), <uiset-textarea-count> (a
+// says so), <uiset-stepper> (the steps of a flow, on UI SDK's stepper), <uiset-textarea-count> (a
 // textarea's count of its limit), <uiset-password-rules> (rules that tick off) and
 // <uiset-confirm-button> (asks for a second press). They use the same classes as React, so the same styles dress
 // both.
@@ -8,6 +8,7 @@ import { announce, ariaKeyshortcuts, formatShortcut } from "@ui-sdk/core"
 import { registerShortcut } from "@ui-sdk/core/shortcuts"
 import "@ui-sdk/web/button"
 import "@ui-sdk/web/input"
+import "@ui-sdk/web/stepper"
 import { iconElement } from "@/registry/uiset/ui/shell/icon-paths"
 import "@/registry/uiset/ui/shell/shell.css"
 import { attr, defineElement, ElementBase, Evented, h, reportInput, upgradeProperties } from "./dom"
@@ -165,21 +166,27 @@ class UISetCopyButton extends ElementBase {
   }
 }
 
-type Step = { value: string; label: string; description?: string }
+type Step = { value: string; label: string; description?: string; disabled?: boolean; completed?: boolean }
 
 /**
  * <uiset-stepper label="Progress" value="details" linear> shows `steps` ({ value, label,
- * description? }) as buttons, the current one with aria-current="step". Choosing one sets
- * `value` and fires `valuechange` with `{ value }`. With `linear` (on unless
- * linear="false"), steps after the current one can't be chosen until it's reached.
+ * description?, disabled?, completed? }) in UI SDK's <ui-stepper>: one tab stop, arrow keys
+ * between the steps, the current one with aria-current="step". Choosing one sets `value` and
+ * fires `valuechange` with `{ value }`. With `linear` (on unless linear="false"), people reach
+ * the steps before the current one and the next one.
  */
 /** What `<uiset-stepper>` fires: `valuechange` when a step is chosen. */
 type UISetStepperEvents = { valuechange: CustomEvent<{ value: string }> }
 
+type StepperElement = HTMLElement & { value: string | null }
+
 class UISetStepper extends Evented<UISetStepperEvents>() {
   static observedAttributes = ["label", "value", "linear"]
   #steps: Step[] = []
+  #root?: StepperElement
   #list?: HTMLElement
+  /** While the page hears a chosen step: UI SDK applies the change after its event. */
+  #choosing = false
 
   get steps() {
     return this.#steps
@@ -197,52 +204,61 @@ class UISetStepper extends Evented<UISetStepperEvents>() {
   }
 
   connectedCallback() {
-    if (!this.#list) {
-      this.#list = h("ol")
-      this.replaceChildren(h("nav", { class: "stepper" }, this.#list))
+    if (!this.#root) {
+      this.#list = h("ui-stepper-list")
+      this.#root = h("ui-stepper", {}, this.#list) as StepperElement
+      // UI SDK's own valuechange stays inside: the page hears this element's, with `{ value }`,
+      // for a step a person or an agent chose. Following `value` (sync) moves to the step it
+      // already names.
+      this.#root.addEventListener("valuechange", (event) => {
+        event.stopPropagation()
+        const { value } = (event as CustomEvent<{ value: string | null }>).detail
+        if (value === null || value === this.getAttribute("value")) return
+        this.#choosing = true
+        this.setAttribute("value", value)
+        this.dispatchEvent(new CustomEvent("valuechange", { detail: { value } }))
+        reportInput(this)
+        this.#choosing = false
+        // The page put its step back, like a form whose step has problems: UI SDK's stays too.
+        if (this.getAttribute("value") !== value) event.preventDefault()
+      })
+      this.replaceChildren(this.#root)
       upgradeProperties(this, ["steps", "value"])
     }
     this.draw()
   }
 
   attributeChangedCallback() {
-    if (this.#list) this.draw()
+    if (this.#list) this.sync()
   }
 
   private draw() {
-    const nav = this.#list!.parentElement!
-    attr(nav, "aria-label", this.getAttribute("label") ?? "Progress")
+    this.#list!.replaceChildren(
+      ...this.#steps.map((step, index) =>
+        h(
+          "ui-stepper-item",
+          { value: step.value, disabled: step.disabled ? "" : null, completed: step.completed ? "" : null },
+          h("ui-stepper-trigger", {}, h("button", { type: "button" }, h("ui-stepper-indicator", {}, h("span", { class: "stepper-number", "aria-hidden": "true" }, String(index + 1)), iconElement("check")))),
+          h("ui-stepper-title", {}, step.label, " ", h("span", { class: "uiset-visually-hidden", "data-done": "" }, "(done)")),
+          step.description ? h("ui-stepper-description", {}, step.description) : null,
+        ),
+      ),
+    )
+    this.sync()
+  }
+
+  private sync() {
+    const root = this.#root!
+    attr(root, "aria-label", this.getAttribute("label") ?? "Progress")
+    attr(root, "linear", this.getAttribute("linear") === "false" ? "false" : null)
     const value = this.getAttribute("value")
     const current = Math.max(0, this.#steps.findIndex((step) => step.value === value))
-    const linear = this.getAttribute("linear") !== "false"
-    // Focus stays on the step that had it, across a redraw.
-    const focused = this.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.step : undefined
-    this.#list!.replaceChildren(
-      ...this.#steps.map((step, index) => {
-        const state = index < current ? "complete" : index === current ? "current" : "upcoming"
-        const button = h(
-          "button",
-          {
-            type: "button",
-            "data-variant": "ghost",
-            class: "stepper-step",
-            "data-step": step.value,
-            "aria-current": state === "current" ? "step" : null,
-          },
-          h("span", { class: "stepper-mark", "aria-hidden": "true" }, state === "complete" ? iconElement("check") : String(index + 1)),
-          h("span", { class: "stepper-text" }, h("span", { class: "stepper-label" }, step.label), step.description ? h("span", { class: "stepper-description" }, step.description) : null),
-          state === "complete" ? h("span", { class: "uiset-visually-hidden" }, " (done)") : null,
-        ) as HTMLButtonElement
-        button.addEventListener("click", () => {
-          this.setAttribute("value", step.value)
-          this.dispatchEvent(new CustomEvent("valuechange", { detail: { value: step.value } }))
-          reportInput(this)
-        })
-        // UI SDK's button takes `disabled` on the wrapper, and marks the button for the skins.
-        return h("li", { "data-state": state }, h("ui-button", { disabled: linear && index > current }, button))
-      }),
-    )
-    if (focused) this.querySelector<HTMLElement>(`[data-step="${CSS.escape(focused)}"]`)?.focus()
+    if (!this.#choosing && this.#steps[current] && root.value !== this.#steps[current].value) root.value = this.#steps[current].value
+    // A done step's name says so: before the current one, or marked completed, as UI SDK marks it.
+    this.#steps.forEach((step, index) => {
+      const done = this.#list!.children[index]?.querySelector<HTMLElement>("[data-done]")
+      if (done) done.hidden = !(index < current || step.completed)
+    })
   }
 }
 

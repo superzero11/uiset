@@ -11,6 +11,11 @@ HTMLElement.prototype.showPopover = function () {}
 HTMLElement.prototype.hidePopover = function () {}
 Element.prototype.getAnimations = () => []
 Element.prototype.scrollIntoView = function () {}
+// jsdom has no element scrolling; since beta.26 a popup list scrolls its box as it opens.
+Element.prototype.scrollTo ??= function () {}
+// Nor media queries: the agent highlight reads prefers-reduced-motion.
+window.matchMedia ??= (query: string) =>
+  ({ matches: false, media: query, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false }) as MediaQueryList
 Element.prototype.checkVisibility = () => true
 Element.prototype.getClientRects = () => [] as unknown as DOMRectList
 // jsdom has no layout for ranges either; the rich text view measures the caret with one.

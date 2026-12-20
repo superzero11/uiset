@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,7 +6,7 @@ Props and callbacks are the same as below, as React props.
 
 ### Dialog
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the dialog is open. Pass it to control the dialog.
 - `defaultOpen?` (`boolean`): Whether the dialog starts open, when uncontrolled. Focus moves into it once it's on the page.
 - `onOpenChangeComplete?` (`((open: boolean) => void)`): Runs once the dialog has finished opening or closing, after any animation.
@@ -36,9 +36,15 @@ A trigger outside the dialog also takes `controller`.
 
 Dims the page behind a modal dialog. Renders a `div`.
 
+### DialogViewport
+
+A full-screen element around the content, which goes into the top layer in its place. Optional.
+
+- `keepMounted?` (`boolean`): Whether it stays in the page, hidden, while the dialog is closed, with the content and the backdrop.
+
 ### DialogContent
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the dialog closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the dialog stays in the page, hidden, while closed. Its content keeps its state between opens.
@@ -77,6 +83,11 @@ What render functions, state-based class names and slots receive, per part.
 - `open` (`boolean`): Whether the dialog is open. False while it animates out.
 - `nested` (`boolean`): Whether the dialog was opened from inside another dialog.
 - `nestedOpen` (`boolean`): Whether a dialog opened from inside this one is open.
+
+`DialogViewport`:
+
+- `open` (`boolean`): Whether the dialog is open. False while it animates out.
+- `presentation` (`"dialog" | "sheet"`): How the dialog presents this time it's open.
 
 `DialogContent`:
 
@@ -183,6 +194,7 @@ The trigger is a button that opens a dialog, and the dialog follows the [WAI-ARI
 - Tab keeps focus inside where the browser's Tab skips the buttons.
 - Shift+Tab from the first element wraps to the last.
 - … from inside an iframe that is the … element wraps around the dialog.
+- Tab from inside an iframe in a shadow root at the end wraps around the dialog.
 - Shift+Tab from the first element wraps to the checked radio of a group outside a form.
 - Tab reaches radios whose group's checked radio is behind the dialog.
 - Tab visits a positive tabindex first, like the browser.
@@ -260,6 +272,7 @@ Additional behaviors:
 
 - The page outside is inert while open and restored exactly after.
 - A live region outside the dialog keeps announcing while it's open.
+- Page content moved into the open dialog can be used, and keeps the page's own inert.
 
 **Non-modal dialogs that behave like the APG**
 
@@ -323,6 +336,15 @@ Runs in React, Vue and web components.
 
 - Stay usable while a modal dialog is open, and pressing them keeps it open.
 
+**Overlays from other code**
+
+- A modal dialog covers them.
+- Wrapped in a persistent top-layer element, they stay on top and usable.
+
+**A menu item that asks first**
+
+- Escape closes the alert dialog it opened before focus reaches it, and the menu waits for the answer.
+
 **Async actions**
 
 - Keep the alert dialog open and pending, then close with reason action.
@@ -335,6 +357,24 @@ Runs in React, Vue and web components.
 **Android's back gesture**
 
 - Closes the topmost dialog with reason back.
+
+Runs in React, Vue and web components.
+
+- The viewport goes into the top layer with the dialog in it.
+- The viewport covers the page and scrolls a dialog taller than it, and the page stays where it was.
+- A press on the viewport outside the dialog closes it as an outside press, and focus returns to the trigger.
+- A press inside the dialog keeps it open.
+- With closeOnOutsidePress false, a press on the viewport keeps it open.
+- Tab stays inside the dialog, and Escape closes it.
+- A dialog nested in the content goes into the top layer itself, above the viewport.
+- Kept mounted, the viewport stays in the page with its content, hidden, while the dialog is closed.
+- A dialog open from the start shows in its viewport.
+- A dialog open in server HTML hydrates in its viewport without mismatches.
+- Presented as a sheet, the dialog rises in the viewport the app placed.
+- A sheet in a container, which makes its own viewport there, warns about nothing.
+- An element between the viewport and the dialog stays between them.
+- Presented as a sheet behind such an element, the dialog rises in the same viewport.
+- In a container, the viewport moves there with such an element and the dialog still in it.
 
 Runs in React, Vue and web components.
 

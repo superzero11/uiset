@@ -17,7 +17,7 @@ const groups = [
   { title: "Root", names: ["uiset"], doc: "theming.md" },
   {
     title: "App frame and data display",
-    names: ["app-shell", "breadcrumbs", "page-header", "card", "badge", "stat", "empty-state", "skeleton", "description-list", "item-list", "alert", "kbd", "spinner", "stepper", "search-field", "copy-button", "table", "avatar-group", "code-block"],
+    names: ["app-shell", "breadcrumbs", "page-header", "card", "badge", "stat", "empty-state", "skeleton", "description-list", "item-list", "alert", "kbd", "spinner", "search-field", "copy-button", "table", "avatar-group", "code-block"],
     doc: "app-shell.md",
   },
   { title: "Forms", names: ["schema-form", "inline-edit", "tag-input", "phone-input", "input-mask", "upload"], doc: "forms.md" },

@@ -26,7 +26,7 @@ npx shadcn@latest add @uiset/<item>
 | An input mask (cards, IBAN, currency)  | Formatted as typed with the caret kept, checked, any pattern        | [`input-mask`](./forms.md#input-mask) |
 | A rich text editor                     | Headings, lists, links, images, mentions, Markdown in and out       | [`rich-text`](./rich-text.md) |
 | Charts                                 | Line, bar, scatter, heatmap and more, explored by keyboard, with a table view | [charts](./charts.md) |
-| A stepper or wizard                    | Steps with the current one marked and later ones locked             | `stepper`                  |
+| A stepper or wizard                    | UI SDK's Stepper: the current step marked, later ones out of reach   | `stepper`                  |
 | A kanban board                         | Cards moved by drag or keyboard, column limits, filters             | [`board`](./board.md)      |
 | A sortable list                        | Drag to reorder or use the keyboard; move a selection together      | [`sortable-list`](./lists.md) |
 | A sortable tree                        | Drag rows to reorder and nest them, or use the keyboard             | [`sortable-tree`](./lists.md#sortable-tree) |

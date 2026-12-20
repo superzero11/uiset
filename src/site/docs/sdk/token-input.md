@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -92,7 +92,7 @@ Create one with `createTokenInputController()` and pass it as `controller`.
 - `setValue(value, options?)` (`(value: TokenInputValue, options?: TokenInputChangeOptions | undefined) => boolean`): Replaces the value as one undoable step. Returns false when the change was canceled or nothing changed.
 - `getText(codec?)` (`(codec?: TokenCodec | undefined) => string`): The value as codec text, like `Ask [@Ada](mention:ada)`.
 - `getLabel()` (`() => string`): The value as people read it, with each token's label.
-- `insert(content, options?)` (`(content: string | Token | TokenInputValue, options?: (TokenInputChangeOptions & { at?: TextRange | "caret" | "end" | undefined; resolve?: PromiseLike<...> | undefined; }) | undefined) => boolean`): Inserts text, a token or a value at the caret, the end or a range, as one undoable step. With `resolve`, a token is pending until it settles: updated with what it resolves to, removed if it rejects. Returns false when the change was canceled.
+- `insert(content, options?)` (`(content: string | Token | TokenInputValue, options?: (TokenInputChangeOptions & { at?: TextRange | "caret" | "end" | undefined; resolve?: PromiseLike<...> | undefined; }) | undefined) => boolean`): Inserts text, a token or a value at the caret, the end or a range, as one undoable step. With `resolve`, a token is pending until it settles: updated with what it resolves to, removed if it rejects. A lone token gets a space after it unless whitespace follows, and the caret lands after that space. Returns false when the change was canceled.
 - `updateToken(id, patch)` (`(id: string, patch: Partial<Omit<Token, "id">>) => boolean`): Changes a token's status, data or label without an undo step or a caret move. Returns false when there's no such token or nothing changed.
 - `removeToken(id, options?)` (`(id: string, options?: TokenInputChangeOptions | undefined) => boolean`): Removes a token as one undoable step. Returns false when the change was canceled or nothing changed.
 - `undo()` (`() => boolean`): Undoes the last step. Returns false when there was none or the change was canceled.
@@ -138,6 +138,7 @@ Every line below is an automated test.
 
 - Renders text and tokens, each token as one chip.
 - Tokens it starts with show their rendered content once, and read as their label and kind.
+- Token labels and the form input add no overflow to the scroller around a scroll area.
 - Tokens and their remove parts mark a read-only or disabled input.
 - Is empty with a placeholder until something is typed.
 - Typing after a token goes after it.
@@ -180,5 +181,6 @@ Every line below is an automated test.
 - A form submits the codec text under the input's name.
 - Enter submits the form the input's form attribute names, not the one it's in.
 - Enter while an input method composes doesn't submit.
+- An input method composing right after a token keeps what it commits.
 
 Runs in React, Vue and web components.

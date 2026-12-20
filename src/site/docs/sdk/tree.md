@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -167,6 +167,7 @@ Every line below is an automated test.
 - A change can be canceled.
 - A default can expand nested branches.
 - A controller expands and collapses everything.
+- With keepMounted, groups collapsed as they expand are hidden.
 - Reveal expands an item's ancestors and focuses it.
 
 **Keyboard**

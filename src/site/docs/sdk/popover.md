@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,7 +6,7 @@ Props and callbacks are the same as below, as React props.
 
 ### Popover
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the popover is open. Pass it to control the popover.
 - `defaultOpen?` (`boolean`): Whether the popover starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<PopoverOpenChangeReason>) => void)`): Runs when the popover wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -41,7 +41,7 @@ A trigger outside the popover also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `initialFocus?` (`PopoverInitialFocus`): Where focus goes when the popover opens. Opening on hover never moves focus, and opening with touch focuses the popover itself so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the popover closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the popover stays in the page, hidden, while closed. Its content keeps its state between opens.
@@ -188,6 +188,7 @@ Every line below is an automated test.
 
 - Clicking outside closes the popover.
 - Clicking inside the popover keeps it open.
+- A press on empty space inside leaves focus where the browser put it.
 - An outside press reaches what it hits.
 - A press on empty space returns focus to the trigger.
 - Escape while an input method is composing text leaves the popover open.

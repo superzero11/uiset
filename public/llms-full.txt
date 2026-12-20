@@ -54,7 +54,6 @@ npx shadcn@latest add @uiset/uiset
 | `alert` | An inline message in four tones that names its tone, interrupts only when urgent, and can be dismissed. | [App frame and data display](./app-shell.md) |
 | `kbd` | Keys written the way this platform writes them. | [App frame and data display](./app-shell.md) |
 | `spinner` | A loading indicator that says what's loading. | [App frame and data display](./app-shell.md) |
-| `stepper` | Steps of a flow with the current one marked and later ones locked. | [App frame and data display](./app-shell.md) |
 | `search-field` | A search box with a clear button and a key that focuses it from anywhere. | [App frame and data display](./app-shell.md) |
 | `copy-button` | Copies a value and says so. | [App frame and data display](./app-shell.md) |
 | `table` | A plain HTML table in a scroll area: sticky headings, a sticky first column, and rows that stack into labelled blocks on narrow screens. | [App frame and data display](./app-shell.md) |
@@ -105,7 +104,7 @@ npx shadcn@latest add @uiset/uiset
 
 ## UI SDK components
 
-Each of UI SDK's 55 components as its own item, styled by the skin, with UISet's defaults. Their API, parts and keys are UI SDK's: the linked page applies as it is.
+Each of UI SDK's 56 components as its own item, styled by the skin, with UISet's defaults. Their API, parts and keys are UI SDK's: the linked page applies as it is.
 
 | Item | What UISet adds | API and keys |
 | --- | --- | --- |
@@ -164,6 +163,7 @@ Each of UI SDK's 55 components as its own item, styled by the skin, with UISet's
 | `tree` | A hierarchy you expand and select. | [UI SDK](https://ui-sdk.dev/docs/components/tree) |
 | `trigger-menu` | Suggestions after @, / or # in a text field. | [UI SDK](https://ui-sdk.dev/docs/components/trigger-menu) |
 | `waterfall` | Spans on a time axis, like request timings or a trace. | [UI SDK](https://ui-sdk.dev/docs/components/waterfall) |
+| `stepper` | UI SDK's Stepper: the steps of a flow, the current one marked, from a list of steps or its parts. | [UI SDK](https://ui-sdk.dev/docs/components/stepper) |
 
 ## Templates
 
@@ -202,7 +202,7 @@ npx shadcn@latest add @uiset/uiset
 
 [UI SDK](https://ui-sdk.dev) moved the hard part of UI into reusable behaviors: arrow keys,
 focus, selection, dismissal, popups, drag and drop, and the ARIA that goes with them. Its
-55 components are built from those behaviors, and its agent bridge lets AI agents read a
+56 components are built from those behaviors, and its agent bridge lets AI agents read a
 page and work its controls without screenshots.
 
 Two things it leaves to you:
@@ -218,7 +218,7 @@ the same parts, the same names, the same keyboard and agent support.
 
 | What | How many | What it gives you |
 | ---- | -------- | ----------------- |
-| [Components](/components) | 55, plus 31 app parts | Every UI SDK component, styled; and the app frame, data display, form, list and motion parts (sidebar layout, page header, cards, tables, badges, stats, alerts, a stepper, code blocks, inline edit, a tag input, a phone input, input masks, uploads, a sortable list and tree, a number ticker, a text reveal, Thinking, a crossfade) |
+| [Components](/components) | 56, plus 30 app parts | Every UI SDK component, styled; and the app frame, data display, form, list and motion parts (sidebar layout, page header, cards, tables, badges, stats, alerts, a stepper, code blocks, inline edit, a tag input, a phone input, input masks, uploads, a sortable list and tree, a number ticker, a text reveal, Thinking, a crossfade) |
 | [Kits](/kits) | 12 | Chat, rich text, data grid, charts, board, scheduler, canvas, IDE, mobile, terminal, Studio and the Agent Console |
 | [Templates](/templates) | 10 | Whole pages: auth, dashboard, settings, admin, inbox, chat app, project board, calendar, pricing, IDE |
 | [Themes](/themes) | 5 skins | Base, Blueprint, Studio, Phosphor and Ink, plus a [generator](/themes/generator) for your own |
@@ -247,7 +247,7 @@ included (the kits and templates). See [Coming from shadcn/ui](./migrate-from-sh
 
 ## Status
 
-UI SDK is in public beta (`0.1.0-beta.20`), and UISet pins that exact version. Every item is
+UI SDK is in public beta (`0.1.0-beta.26`), and UISet pins that exact version. Every item is
 tested for accessibility in every skin and theme, for keyboard use, for agent use, and for
 a clean install into a new app. Expect API changes until UI SDK reaches 1.0; the
 [roadmap](./roadmap.md) says what's next.
@@ -374,7 +374,7 @@ pnpm resolves UI SDK's `latest` tag, which can be another beta than the one UISe
 name the versions there:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 ```html
@@ -643,7 +643,7 @@ npx shadcn@latest add @uiset/<item>
 | An input mask (cards, IBAN, currency)  | Formatted as typed with the caret kept, checked, any pattern        | [`input-mask`](./forms.md#input-mask) |
 | A rich text editor                     | Headings, lists, links, images, mentions, Markdown in and out       | [`rich-text`](./rich-text.md) |
 | Charts                                 | Line, bar, scatter, heatmap and more, explored by keyboard, with a table view | [charts](./charts.md) |
-| A stepper or wizard                    | Steps with the current one marked and later ones locked             | `stepper`                  |
+| A stepper or wizard                    | UI SDK's Stepper: the current step marked, later ones out of reach   | `stepper`                  |
 | A kanban board                         | Cards moved by drag or keyboard, column limits, filters             | [`board`](./board.md)      |
 | A sortable list                        | Drag to reorder or use the keyboard; move a selection together      | [`sortable-list`](./lists.md) |
 | A sortable tree                        | Drag rows to reorder and nest them, or use the keyboard             | [`sortable-tree`](./lists.md#sortable-tree) |
@@ -703,14 +703,14 @@ each, built only from the items above.
 
 # UISet for Web Components
 
-UISet's skins, tokens and base styles dress **UI SDK's own custom elements**, the same 55
+UISet's skins, tokens and base styles dress **UI SDK's own custom elements**, the same 56
 components the React registry wraps, because both carry the same `data-slot` attributes.
 So a page in plain HTML, Vue, Svelte or Solid gets UISet's look and themes from one
 stylesheet, and UISet's own primitives register as `<uiset-*>` elements. [Vue](./vue.md) and
 [Svelte](./svelte.md) have guides of their own, each tested in a real app.
 
 ```bash
-npm install @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+npm install @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 The package is one module (`@uiset/web`), one stylesheet (`@uiset/web/uiset.css`) and
@@ -1771,7 +1771,7 @@ components, which are already elements here (`ui-*`, dressed by `uiset.css`); UI
 pieces without behavior (badge, alert, card, item and description lists, breadcrumbs,
 skeleton, spinner, kbd) are classes in the same stylesheet.
 
-The three small parts with behavior of their own are elements too:
+The three small parts with behavior of their own are elements too (the stepper on UI SDK's):
 
 ```html
 <uiset-search-field label="Search mail" placeholder="Search mail…" shortcut="/"></uiset-search-field>
@@ -1786,9 +1786,12 @@ The three small parts with behavior of their own are elements too:
 - `<uiset-copy-button>` copies `value`, announces "Copied" and shows it for a moment, or
   "Couldn't copy" when the browser refuses. `full-label` is a fuller name where several share
   a page, like "Copy app.tsx"; start it with the visible label.
-- `<uiset-stepper>` takes `steps` (`{ value, label, description? }`) and `value`; choosing a
-  step sets `value` and fires `valuechange`. With `linear` (on unless `linear="false"`),
-  later steps wait until the current one is reached.
+- `<uiset-stepper>` draws `steps` (`{ value, label, description?, disabled?, completed? }`)
+  in UI SDK's `<ui-stepper>`: one tab stop, arrow keys between the steps, a check and
+  "(done)" on a done step. Choosing a step sets `value` and fires `valuechange`. With
+  `linear` (on unless `linear="false"`), people reach the steps before the current one and
+  the next one. To lay out the parts yourself, use `<ui-stepper>` and its parts: the skin
+  dresses them too.
 
 ## Tests
 
@@ -1827,12 +1830,12 @@ This page describes `@uiset/web` 0.3.0 or later.
 npm install @uiset/web @ui-sdk/web
 ```
 
-With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.20`, the exact
+With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.26`, the exact
 version UISet pins. pnpm takes UI SDK's `latest` tag, which can be another beta, so name the
 versions:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 `shiki` is optional: with it, code in chats is colored; without it the app still builds and
@@ -2267,7 +2270,7 @@ they render the same parts with the same `data-slot` and state attributes, and `
 styles those attributes. Install the version UISet pins:
 
 ```bash
-npm install @ui-sdk/vue@0.1.0-beta.20
+npm install @ui-sdk/vue@0.1.0-beta.26
 ```
 
 ```vue
@@ -2480,12 +2483,12 @@ This page describes `@uiset/web` 0.3.0 or later.
 npm install @uiset/web @ui-sdk/web
 ```
 
-With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.20`, the exact
+With npm this resolves `@ui-sdk/web` and `@ui-sdk/core` to `0.1.0-beta.26`, the exact
 version UISet pins. pnpm takes UI SDK's `latest` tag, which can be another beta, so name the
 versions:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 `shiki` is optional: with it, code in chats is colored; without it the app still builds and
@@ -2924,7 +2927,7 @@ stylesheet: they render the same parts with the same `data-slot` and state attri
 `uiset.css` styles those attributes. Install the version UISet pins:
 
 ```bash
-npm install @ui-sdk/svelte@0.1.0-beta.20
+npm install @ui-sdk/svelte@0.1.0-beta.26
 ```
 
 ```svelte
@@ -3130,7 +3133,7 @@ your app ([issues](https://github.com/superzero11/uiset/issues)). Solid 1 apps u
 
 - The `UISet` root, with the five skins, the key color, Base's light and dark, motion, sound
   and haptics.
-- UI SDK's 55 components, with UISet's defaults where React has them: a switch brings its
+- UI SDK's 56 components, with UISet's defaults where React has them: a switch brings its
   thumb, a select trigger its value, a number input its named step buttons, a slider a thumb
   for each value.
 - UISet's own parts: alert, avatar group, badge and count badge, breadcrumbs, card, confirm
@@ -3203,7 +3206,7 @@ npm init solid@latest
 Then add UISet, with UI SDK's Solid components and its core at the version UISet pins:
 
 ```bash
-npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 UISet pins UI SDK exactly, so install those two at that version. With Vite, leave
@@ -4174,7 +4177,7 @@ find go upstream with a test that shows them. Open now: [#905](https://github.co
 
 ## Shipped so far
 
-The root and five skins with sound and haptics; all 55 UI SDK components styled, plus app
+The root and five skins with sound and haptics; all 56 UI SDK components styled, plus app
 frame, data display and form parts, and the small ones from UI SDK's showcase (scroll edge
 fades, radio cards, rings, a textarea's count, password rules, a confirm button); the tag
 and phone inputs and input masks; a sortable list and a sortable tree, and files dragged
@@ -4436,8 +4439,8 @@ hairline column rules.
 The frame an app's pages sit in, and the small parts most pages show. `AppShell` is a
 sidebar layout that collapses to icons with Mod+B, remembers that, and moves into a drawer
 on narrow screens. Around it are a page header, breadcrumbs, cards, tables, badges, avatar
-groups, figures, lists, alerts, loading states, a stepper, a search field, code blocks and a
-copy button. Most are plain HTML in UISet's styles; the ones with behavior use UI SDK:
+groups, figures, lists, alerts, loading states, a search field, code blocks and a copy
+button. Most are plain HTML in UISet's styles; the ones with behavior use UI SDK:
 Drawer, Tooltip, Preferences and shortcuts for the shell, Input for search, `announce` for
 copy, Scroll area for tables and code, and Tabs for code tabs.
 
@@ -4446,7 +4449,7 @@ npx shadcn@latest add @uiset/app-shell @uiset/breadcrumbs \
   @uiset/page-header @uiset/card @uiset/badge \
   @uiset/stat @uiset/empty-state @uiset/skeleton \
   @uiset/description-list @uiset/item-list @uiset/alert \
-  @uiset/kbd @uiset/spinner @uiset/stepper \
+  @uiset/kbd @uiset/spinner \
   @uiset/search-field @uiset/copy-button @uiset/table \
   @uiset/avatar-group @uiset/code-block
 ```
@@ -4472,7 +4475,6 @@ ones with icons bring `shell/icons.tsx`.
 | `Alert`                                               | `alert`            | An inline message in four tones that names its tone            |
 | `Kbd`                                                 | `kbd`              | Keys the way this platform writes them: ⌘K or Ctrl+K           |
 | `Spinner`                                             | `spinner`          | A loading indicator that says what's loading                   |
-| `Stepper`                                             | `stepper`          | The steps of a flow, the current one marked, later ones locked |
 | `SearchField`                                         | `search-field`     | A search box with Clear and a key that focuses it from anywhere |
 | `CopyButton`                                          | `copy-button`      | Copies a value, then says Copied                               |
 | `Table` and its header, body, footer, rows, heads, cells and caption | `table` | A plain table that scrolls in its own region, keeps its headings and first column in view, and stacks on narrow screens |
@@ -4550,11 +4552,6 @@ import { Icon } from "@/components/ui/shell/icons"
   default), `className` and `children` only.
 - `EmptyState` takes `title`, `description`, `actions`, `icon` (a shell icon name,
   `inbox` by default, or `null`) and `level` (2, 3 or 4; `h2` by default).
-- `Stepper` takes `steps` (`{ value, label, description? }`), `value`, `onValueChange`,
-  `label` ("Progress") and `linear` (on). Steps before the current one show a check and
-  read "(done)"; the current one has `aria-current="step"`; with `linear`, later steps
-  are disabled. A `value` that isn't in `steps` marks the first one. The stepper doesn't
-  move by itself: your Back and Continue set `value`.
 
 ### Data display
 
@@ -4679,7 +4676,6 @@ import { Icon } from "@/components/ui/shell/icons"
 | Mod+B                    | anywhere     | Collapse the sidebar to icons, or expand it (wide screens only); an `AppShell` inside another leaves it to the outer one |
 | "/" (the `shortcut`)     | anywhere     | Focus the search field, except while typing in another field |
 | Escape                   | drawer       | Close the navigation drawer                                |
-| Tab, Enter, Space        | stepper      | Each step is a button; locked steps are skipped            |
 | Left, Right, Home, End   | code tabs    | Move between the tabs, which shows that tab's code         |
 | Arrows, Page Up, Page Down | a table or code that scrolls | Scroll it, once focus is on it            |
 
@@ -4700,9 +4696,6 @@ their rows and the agent picks one by ref.
   `badge`'s text runs into that name with no space ("Deployments3").
 - **SearchField:** one input named by `label`, with `setValue` and `clear`. Its Clear
   button is `data-agent-hidden`, so agents don't see a second control.
-- **Stepper:** each step is a button named by its text, "Account (done)" for a done step.
-  A description runs into the label ("DetailsName and region"). Locked steps are
-  disabled and have no actions.
 - **CopyButton:** a button named by its text, which reads `copiedLabel` for 1.6 seconds
   after a press.
 - **Alert:** Dismiss is a button named "Dismiss"; with two dismissible alerts on a page, a
@@ -4720,8 +4713,8 @@ actions you pass in, as on a Delete in a page header.
 ## Web Components
 
 `<uiset-app-shell>`, `<uiset-page-header>` and `<uiset-empty-state>` are in
-[App Shell](./web-components.md#app-shell). `<uiset-search-field>`, `<uiset-copy-button>`
-and `<uiset-stepper>` are in [React and the web](./web-components.md#react-and-the-web)
+[App Shell](./web-components.md#app-shell). `<uiset-search-field>` and `<uiset-copy-button>`
+are in [React and the web](./web-components.md#react-and-the-web)
 (there, `shortcut=""` turns the key off), and `<uiset-stat>` is with
 [Charts](./web-components.md#charts). Badge, alert, card, item and description lists,
 breadcrumbs, skeleton, spinner and kbd are classes in `uiset.css`. Table, avatar group,
@@ -7989,7 +7982,8 @@ agents can't see; the bridge always reports the whole page.
 Errors, which lower the score:
 
 - **`unnamed`**: a component the bridge lists has no name, so no step can find it. Give it a
-  label part or `aria-label`, or `aria-hidden="true"` if it's decoration.
+  label part or `aria-label`, or `aria-hidden="true"` if it's decoration. The bridge leaves
+  out an empty one, with no name, state or actions, like an unnamed avatar.
 - **`ambiguous`**: a name finds more than one component, so a step by that name fails. A name
   matches every name holding its words: "Region" finds "Revenue by region". Give each a name
   with a word the others lack. A closed tooltip, menu or dialog takes its trigger's name:

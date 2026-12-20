@@ -6,6 +6,7 @@ import { checkAgentReadiness, expectAgentReady, formatAgentReadiness } from "@/r
 import { Avatar, AvatarFallback } from "@/registry/uiset/ui/avatar"
 import { Button } from "@/registry/uiset/ui/button"
 import { Field, FieldLabel, Input } from "@/registry/uiset/ui/field"
+import { Progress } from "@/registry/uiset/ui/progress"
 import { Radio, RadioGroup } from "@/registry/uiset/ui/radio"
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "@/registry/uiset/ui/dialog"
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@/registry/uiset/ui/menu"
@@ -31,9 +32,9 @@ test("a page whose every control an agent can find by name scores 100", async ()
 test("finds unnamed components, names that find several, and controls agents can't see", async () => {
   render(
     <main>
-      <Avatar>
-        <AvatarFallback>AL</AvatarFallback>
-      </Avatar>
+      {/* Unnamed, with state: listed. An empty one, like an avatar with no name, isn't
+          (UI SDK 0.1.0-beta.26). */}
+      <Progress value={40} />
       {/* A closed tooltip takes its trigger's name, but a step by it presses the trigger and
           the snapshot leaves the tooltip out (vercel-labs/ui#604, UI SDK 0.1.0-beta.8). */}
       <Tooltip>
@@ -76,7 +77,7 @@ test("finds unnamed components, names that find several, and controls agents can
   const kinds = report.problems.map((problem) => problem.kind)
   expect(kinds.filter((kind) => kind === "unnamed")).toHaveLength(1)
   const unnamed = report.problems.find((problem) => problem.kind === "unnamed")!
-  expect(unnamed).toMatchObject({ component: "avatar" })
+  expect(unnamed).toMatchObject({ component: "progress" })
 
   const ambiguous = report.problems.filter((problem) => problem.kind === "ambiguous")
   expect(ambiguous.map((problem) => problem.kind === "ambiguous" && [problem.label, problem.components.sort()])).toEqual([
@@ -90,7 +91,7 @@ test("finds unnamed components, names that find several, and controls agents can
   const unconfirmed = report.problems.filter((problem) => problem.kind === "unconfirmed")
   expect(unconfirmed.map((problem) => problem.kind === "unconfirmed" && problem.label)).toEqual(["Delete project"])
 
-  // Listed: avatar, Account button, two fields, two Delete buttons (6); unseen: 2.
+  // Listed: progress, Account button, two fields, two Delete buttons (6); unseen: 2.
   // Ready: Account, Revenue by region and the two Delete buttons.
   expect(report).toMatchObject({ controls: 8, ready: 4, score: 50 })
   const text = formatAgentReadiness(report, "Settings")
@@ -157,9 +158,7 @@ test("past the snapshot's 100 components, it finds the rest through query and sa
           <Input />
         </Field>
       ))}
-      <Avatar>
-        <AvatarFallback>AL</AvatarFallback>
-      </Avatar>
+      <Progress value={40} />
     </main>,
   )
   const report = await checkAgentReadiness(fresh)

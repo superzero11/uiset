@@ -110,7 +110,7 @@ pnpm resolves UI SDK's `latest` tag, which can be another beta than the one UISe
 name the versions there:
 
 ```bash
-pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+pnpm add @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 ```html

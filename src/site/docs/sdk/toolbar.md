@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -54,14 +54,14 @@ The toolbar follows the [WAI-ARIA toolbar pattern](https://www.w3.org/WAI/ARIA/a
 
 The toolbar has one tab stop, a roving focus. Tab enters on the first enabled item, then returns to the item focused last. The next Tab leaves the toolbar.
 
-| Key                        | Action                                          |
-| -------------------------- | ----------------------------------------------- |
-| `ArrowRight` / `ArrowLeft` | Move focus in a horizontal toolbar              |
-| `ArrowDown` / `ArrowUp`    | Move focus in a vertical toolbar                |
-| `Home` / `End`             | Focus the first or last item, except in a field |
-| `Enter` / `Space`          | Activate a button or toggle, or open its popup  |
+| Key                        | Action                                                  |
+| -------------------------- | ------------------------------------------------------- |
+| `ArrowRight` / `ArrowLeft` | Move focus in a horizontal toolbar                      |
+| `ArrowDown` / `ArrowUp`    | Move focus in a vertical toolbar                        |
+| `Home` / `End`             | Focus the first or last item, except in a field         |
+| `Enter` / `Space`          | Activate a button, toggle or segment, or open its popup |
 
-Controls keep the keys they use: Down opens a menu, and Up and Down step a number input. Moving focus never presses a toggle. In right-to-left text, Left and Right swap.
+Controls keep the keys they use: Down opens a menu, and Up and Down step a number input. Moving focus never presses a toggle or checks a segmented control item. In right-to-left text, Left and Right swap.
 
 ### Tested Behavior
 
@@ -87,6 +87,9 @@ Every line below is an automated test.
 - With loop off, arrows stop at the ends.
 - A disabled toolbar keeps one tab stop, and every item says it's disabled.
 - A toolbar button that renders a toggle is one item and one tab stop.
+- A segmented control in the toolbar joins its tab stop, and arrows move without checking.
+- A segmented control in a disabled toolbar says it's disabled, and arrows still reach it.
+- A segmented control in a disabled group is disabled until the group is enabled.
 
 **Vertical**
 

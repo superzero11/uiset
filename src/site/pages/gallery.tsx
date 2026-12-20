@@ -12,7 +12,7 @@ function GalleryPage() {
   const [skin] = useSkin()
   usePageMeta({
     title: "Every UI SDK component, live",
-    description: "Every UISet example on one page, live in the skin you choose: the 55 UI SDK components and the app frame, data display and form parts.",
+    description: "Every UISet example on one page, live in the skin you choose: the 56 UI SDK components and the app frame, data display and form parts.",
     path: "/gallery",
   })
   return (

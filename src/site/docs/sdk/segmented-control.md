@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -88,6 +88,8 @@ A segmented control is a radio group, so it follows the [WAI-ARIA radio group pa
 | Space      | Checks the focused item                                                |
 | Enter      | Submits its form                                                       |
 
+Inside a toolbar, arrow keys move without checking, and Enter checks the focused item, as [Toolbar](#toolbar) describes.
+
 ### Tested Behavior
 
 Every line below is an automated test.
@@ -99,6 +101,7 @@ Every line below is an automated test.
 - Clicking a disabled item does nothing.
 - A change can be cancelled.
 - A controller checks an item.
+- A value set as the element upgrades replaces the server's checked state. Web components only.
 
 **Keyboard**
 

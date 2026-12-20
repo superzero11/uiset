@@ -1,10 +1,10 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
 ### Select
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the list is open. Pass it to control it.
 - `defaultOpen?` (`boolean`): Whether the list starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<SelectOpenChangeReason>) => void)`): Runs when the list wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -64,8 +64,10 @@ A trigger outside the select also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `alignItemWithTrigger?` (`boolean`): Whether the list overlaps the trigger so the selected item sits on it, like a native select on macOS. Falls back to opening below when there isn't room, and for touch.
+- `initialFocus?` (`SelectInitialFocus`): Where focus goes when the list opens. Opening with touch focuses the list itself so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
+- `finalFocus?` (`PopupFocusTarget`): Where focus goes when the list closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the list stays in the page, hidden, while closed. Its content keeps its state between opens.
 
 ### SelectItem
@@ -274,6 +276,7 @@ Set `virtualFocus` to keep focus on the trigger while the list is open, as on a 
 Every line below is an automated test.
 
 - With alignItemWithTrigger, the selected item sits over the trigger.
+- With alignItemWithTrigger, the list stays put while it closes after a new pick.
 - A controller opens the list.
 
 **Trigger**
@@ -290,6 +293,7 @@ Every line below is an automated test.
 **Keyboard in the list**
 
 - Arrow keys move focus through the items.
+- Focus stays in the list when its focused element is disabled.
 - Home and End move to the first and last items.
 - Arrow keys skip disabled items.
 - Typing focuses the next item that starts with the text.
@@ -314,6 +318,10 @@ Every line below is an automated test.
 - Enter opens the list after a drag chose an item.
 - Enter opens the list after pressing the open trigger and releasing elsewhere.
 
+**Android's back gesture**
+
+- Back closes the list and returns focus to the trigger.
+
 **Value**
 
 - A disabled value stays in the trigger, and the list opens on the first enabled item.
@@ -336,6 +344,7 @@ Every line below is an automated test.
 - The form submits the value under the select's name.
 - Enter in the form's one text field submits it, with no submit button.
 - A required select blocks submission until a value is chosen.
+- The form input adds no overflow to the scroller around a scroll area.
 - A disabled select can't be opened.
 - A read-only select doesn't change its value.
 - A disabled fieldset disables the select and leaves it out of the form.
@@ -387,6 +396,9 @@ Searching, with a search field in the list:
 - With multiple, choosing keeps the list open and focus in the field.
 - Tab closes the list and moves on from the trigger.
 - No axe violations while searching.
+- Results that arrive after typing get the first match highlighted.
+- Results that arrive after a search with no matches get the first match highlighted.
+- A highlight moved with the arrow keys stays when results arrive.
 - Typing on the closed trigger still selects by first letter.
 
 **Items shown while the search is empty**

@@ -3,8 +3,8 @@
 The frame an app's pages sit in, and the small parts most pages show. `AppShell` is a
 sidebar layout that collapses to icons with Mod+B, remembers that, and moves into a drawer
 on narrow screens. Around it are a page header, breadcrumbs, cards, tables, badges, avatar
-groups, figures, lists, alerts, loading states, a stepper, a search field, code blocks and a
-copy button. Most are plain HTML in UISet's styles; the ones with behavior use UI SDK:
+groups, figures, lists, alerts, loading states, a search field, code blocks and a copy
+button. Most are plain HTML in UISet's styles; the ones with behavior use UI SDK:
 Drawer, Tooltip, Preferences and shortcuts for the shell, Input for search, `announce` for
 copy, Scroll area for tables and code, and Tabs for code tabs.
 
@@ -13,7 +13,7 @@ npx shadcn@latest add @uiset/app-shell @uiset/breadcrumbs \
   @uiset/page-header @uiset/card @uiset/badge \
   @uiset/stat @uiset/empty-state @uiset/skeleton \
   @uiset/description-list @uiset/item-list @uiset/alert \
-  @uiset/kbd @uiset/spinner @uiset/stepper \
+  @uiset/kbd @uiset/spinner \
   @uiset/search-field @uiset/copy-button @uiset/table \
   @uiset/avatar-group @uiset/code-block
 ```
@@ -39,7 +39,6 @@ ones with icons bring `shell/icons.tsx`.
 | `Alert`                                               | `alert`            | An inline message in four tones that names its tone            |
 | `Kbd`                                                 | `kbd`              | Keys the way this platform writes them: ⌘K or Ctrl+K           |
 | `Spinner`                                             | `spinner`          | A loading indicator that says what's loading                   |
-| `Stepper`                                             | `stepper`          | The steps of a flow, the current one marked, later ones locked |
 | `SearchField`                                         | `search-field`     | A search box with Clear and a key that focuses it from anywhere |
 | `CopyButton`                                          | `copy-button`      | Copies a value, then says Copied                               |
 | `Table` and its header, body, footer, rows, heads, cells and caption | `table` | A plain table that scrolls in its own region, keeps its headings and first column in view, and stacks on narrow screens |
@@ -117,11 +116,6 @@ import { Icon } from "@/components/ui/shell/icons"
   default), `className` and `children` only.
 - `EmptyState` takes `title`, `description`, `actions`, `icon` (a shell icon name,
   `inbox` by default, or `null`) and `level` (2, 3 or 4; `h2` by default).
-- `Stepper` takes `steps` (`{ value, label, description? }`), `value`, `onValueChange`,
-  `label` ("Progress") and `linear` (on). Steps before the current one show a check and
-  read "(done)"; the current one has `aria-current="step"`; with `linear`, later steps
-  are disabled. A `value` that isn't in `steps` marks the first one. The stepper doesn't
-  move by itself: your Back and Continue set `value`.
 
 ### Data display
 
@@ -246,7 +240,6 @@ import { Icon } from "@/components/ui/shell/icons"
 | Mod+B                    | anywhere     | Collapse the sidebar to icons, or expand it (wide screens only); an `AppShell` inside another leaves it to the outer one |
 | "/" (the `shortcut`)     | anywhere     | Focus the search field, except while typing in another field |
 | Escape                   | drawer       | Close the navigation drawer                                |
-| Tab, Enter, Space        | stepper      | Each step is a button; locked steps are skipped            |
 | Left, Right, Home, End   | code tabs    | Move between the tabs, which shows that tab's code         |
 | Arrows, Page Up, Page Down | a table or code that scrolls | Scroll it, once focus is on it            |
 
@@ -267,9 +260,6 @@ their rows and the agent picks one by ref.
   `badge`'s text runs into that name with no space ("Deployments3").
 - **SearchField:** one input named by `label`, with `setValue` and `clear`. Its Clear
   button is `data-agent-hidden`, so agents don't see a second control.
-- **Stepper:** each step is a button named by its text, "Account (done)" for a done step.
-  A description runs into the label ("DetailsName and region"). Locked steps are
-  disabled and have no actions.
 - **CopyButton:** a button named by its text, which reads `copiedLabel` for 1.6 seconds
   after a press.
 - **Alert:** Dismiss is a button named "Dismiss"; with two dismissible alerts on a page, a
@@ -287,8 +277,8 @@ actions you pass in, as on a Delete in a page header.
 ## Web Components
 
 `<uiset-app-shell>`, `<uiset-page-header>` and `<uiset-empty-state>` are in
-[App Shell](./web-components.md#app-shell). `<uiset-search-field>`, `<uiset-copy-button>`
-and `<uiset-stepper>` are in [React and the web](./web-components.md#react-and-the-web)
+[App Shell](./web-components.md#app-shell). `<uiset-search-field>` and `<uiset-copy-button>`
+are in [React and the web](./web-components.md#react-and-the-web)
 (there, `shortcut=""` turns the key off), and `<uiset-stat>` is with
 [Charts](./web-components.md#charts). Badge, alert, card, item and description lists,
 breadcrumbs, skeleton, spinner and kbd are classes in `uiset.css`. Table, avatar group,

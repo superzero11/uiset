@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -7,7 +7,7 @@ Props and callbacks are the same as below, as React props.
 ### Drawer
 
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the dialog is open. Pass it to control the dialog.
 - `defaultOpen?` (`boolean`): Whether the dialog starts open, when uncontrolled. Focus moves into it once it's on the page.
 - `onOpenChangeComplete?` (`((open: boolean) => void)`): Runs once the dialog has finished opening or closing, after any animation.
@@ -48,7 +48,7 @@ Dims the page behind a modal drawer, which manages its opacity. Renders a `div`.
 
 ### DrawerContent
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `initialFocus?` (`DialogInitialFocus`): Where focus goes when the dialog opens. Opening with touch focuses the dialog itself, so no on-screen keyboard appears, unless this is set to something other than `"auto"`.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the dialog closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the dialog stays in the page, hidden, while closed. Its content keeps its state between opens.
@@ -211,6 +211,8 @@ It shares [Dialog’s focus behavior](/docs/components/dialog#focus): focus move
 
 ### Tested Behavior
 
+- Closing returns focus to the button that opened it, though a field took focus as it mounted.
+
 **Dialog**
 
 - The trigger advertises a dialog.
@@ -309,7 +311,7 @@ Also tested:
 - The content names its side, its snap point and whether it's at the largest.
 - A drawer resting at its own size reports the content snap point and is expanded.
 - Data-dragging is set while a drag moves it.
-- A drawer opened from inside another marks both, and the one beneath reads its depth from --drawer-stack.
+- A drawer opened from inside another… marks both, and the one beneath reads its depth from --drawer-stack.
 
 **Physics**
 
@@ -343,6 +345,8 @@ Also tested:
 - A swipe up from the handle snaps to the next snap point.
 - It comes to rest when the scroll ends before the page hears the finger lift.
 - A swipe down closes it once it leaves the screen.
+- A scroll no finger drove, like scrollIntoView, leaves it open where it rested.
+- Focus moving below the fold at a middle snap point grows it to show the focused element.
 - The handle moves it with a spring, like the pointer driver.
 
 Runs in React, Vue and web components.

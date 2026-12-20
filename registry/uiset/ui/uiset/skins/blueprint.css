@@ -143,7 +143,7 @@
         [data-slot="alert-dialog-close"],
         [data-slot="drawer-close"],
         [data-slot="popover-close"]
-      ):not([data-slot="menubar"] [data-slot="menu-trigger"], .stepper-step, .chat-thread-link, .ide-problem, .ide-status-item, .ide-palette-trigger, .chat-suggestions *, .sidebar-link, .mobile-action, .mobile-tab, .calendar-upcoming-item) {
+      ):not([data-slot="menubar"] [data-slot="menu-trigger"], .chat-thread-link, .ide-problem, .ide-status-item, .ide-palette-trigger, .chat-suggestions *, .sidebar-link, .mobile-action, .mobile-tab, .calendar-upcoming-item) {
       letter-spacing: 0.04em;
       text-transform: uppercase;
       font-weight: 600;
@@ -163,7 +163,7 @@
         [data-slot="alert-dialog-close"],
         [data-slot="drawer-close"],
         [data-slot="popover-close"]
-      ):not([data-variant="ghost"], [data-slot="menubar"] [data-slot="menu-trigger"], .stepper-step, .chat-thread-link, .ide-problem, .ide-status-item, .ide-palette-trigger, .chat-suggestions *, .sidebar-link, .mobile-action, .mobile-tab, .calendar-upcoming-item) {
+      ):not([data-variant="ghost"], [data-slot="menubar"] [data-slot="menu-trigger"], .chat-thread-link, .ide-problem, .ide-status-item, .ide-palette-trigger, .chat-suggestions *, .sidebar-link, .mobile-action, .mobile-tab, .calendar-upcoming-item) {
       border-width: 1.5px;
     }
 
@@ -182,7 +182,7 @@
           [data-slot="drawer-close"],
           [data-slot="popover-close"]
         ):not([data-variant], [data-slot="menubar"] [data-slot="menu-trigger"])
-      ):not(.stepper-step, .chat-thread-link, .ide-problem, .ide-status-item, .ide-palette-trigger, .chat-suggestions *, .sidebar-link, .mobile-action, .mobile-tab, .calendar-upcoming-item, .chat-thread-jump, .terminal-jump) {
+      ):not(.chat-thread-link, .ide-problem, .ide-status-item, .ide-palette-trigger, .chat-suggestions *, .sidebar-link, .mobile-action, .mobile-tab, .calendar-upcoming-item, .chat-thread-jump, .terminal-jump) {
       border-color: var(--blueprint-line);
       background: transparent;
       color: var(--blueprint-line);
@@ -347,7 +347,7 @@
       );
     }
 
-    & :is([data-slot="timeline-marker"][data-upcoming], .stepper li[data-state="upcoming"] .stepper-mark) {
+    & :is([data-slot="timeline-marker"][data-upcoming], [data-slot="stepper-indicator"][data-upcoming]) {
       border-color: oklch(0.96 0.02 230 / 0.45);
       color: oklch(0.86 0.05 235);
     }

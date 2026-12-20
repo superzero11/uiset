@@ -32,7 +32,7 @@ Rules for agents building with UISet:
 - [Phosphor skin](https://uiset.dev/docs/phosphor.md): The Phosphor skin's design and tokens
 - [Ink skin](https://uiset.dev/docs/ink.md): The Ink skin's design and tokens
 - [Root](https://uiset.dev/docs/theming.md): `uiset`
-- [App frame and data display](https://uiset.dev/docs/app-shell.md): `app-shell`, `breadcrumbs`, `page-header`, `card`, `badge`, `stat`, `empty-state`, `skeleton`, `description-list`, `item-list`, `alert`, `kbd`, `spinner`, `stepper`, `search-field`, `copy-button`, `table`, `avatar-group`, `code-block`
+- [App frame and data display](https://uiset.dev/docs/app-shell.md): `app-shell`, `breadcrumbs`, `page-header`, `card`, `badge`, `stat`, `empty-state`, `skeleton`, `description-list`, `item-list`, `alert`, `kbd`, `spinner`, `search-field`, `copy-button`, `table`, `avatar-group`, `code-block`
 - [Forms](https://uiset.dev/docs/forms.md): `schema-form`, `inline-edit`, `tag-input`, `phone-input`, `input-mask`, `upload`
 - [Lists and trees](https://uiset.dev/docs/lists.md): `sortable-list`, `sortable-tree`
 - [Payments](https://uiset.dev/docs/payments.md): `payments`
@@ -54,7 +54,7 @@ Rules for agents building with UISet:
 
 ## UI SDK components
 
-- [Every UI SDK component's API and keys](https://ui-sdk.dev/docs): UISet installs each as its own item (`button`, `switch`, `slider`, `segmented-control`, `select`, `field`, `dialog`, `tabs`, `accordion`, `alert-dialog`, `autocomplete`, `avatar`, `calendar`, `carousel`, `checkbox`, `collapsible`, `color-picker`, `combobox`, `command`, `date-input`, `date-picker`, `drawer`, `file-input`, `hover-card`, `image-cropper`, `input`, `label`, `listbox`, `menu`, `menubar`, `meter`, `navigation-menu`, `number-input`, `otp-input`, `pagination`, `password-input`, `popover`, `preferences`, `progress`, `radio`, `rating`, `resizable`, `scroll-area`, `separator`, `textarea`, `time-input`, `timeline`, `toast`, `toggle`, `token-input`, `toolbar`, `tooltip`, `tree`, `trigger-menu`, `waterfall`)
+- [Every UI SDK component's API and keys](https://ui-sdk.dev/docs): UISet installs each as its own item (`button`, `switch`, `slider`, `segmented-control`, `select`, `field`, `dialog`, `tabs`, `accordion`, `alert-dialog`, `autocomplete`, `avatar`, `calendar`, `carousel`, `checkbox`, `collapsible`, `color-picker`, `combobox`, `command`, `date-input`, `date-picker`, `drawer`, `file-input`, `hover-card`, `image-cropper`, `input`, `label`, `listbox`, `menu`, `menubar`, `meter`, `navigation-menu`, `number-input`, `otp-input`, `pagination`, `password-input`, `popover`, `preferences`, `progress`, `radio`, `rating`, `resizable`, `scroll-area`, `separator`, `textarea`, `time-input`, `timeline`, `toast`, `toggle`, `token-input`, `toolbar`, `tooltip`, `tree`, `trigger-menu`, `waterfall`, `stepper`)
 
 ## Optional
 

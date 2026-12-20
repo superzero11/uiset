@@ -779,76 +779,6 @@
     }
   }
 
-  .stepper {
-    container-type: inline-size;
-  }
-
-  .stepper ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  /* Marks line up across steps, whether a step has a description or not. */
-  .stepper-step {
-    align-items: flex-start;
-    gap: 0.625rem;
-    height: auto;
-    min-height: 2.75rem;
-    padding: 0.375rem 0.625rem 0.375rem 0.375rem;
-    text-align: start;
-  }
-
-  @container (max-width: 30rem) {
-    .stepper ol {
-      flex-direction: column;
-      flex-wrap: nowrap;
-    }
-  }
-
-  .stepper-mark {
-    box-sizing: border-box;
-    display: inline-grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    flex-shrink: 0;
-    border: 2px solid var(--ui-input);
-    border-radius: 50%;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .stepper li[data-state="current"] .stepper-mark {
-    border-color: var(--ui-primary);
-    color: var(--ui-primary);
-  }
-
-  .stepper li[data-state="complete"] .stepper-mark {
-    border-color: var(--ui-primary);
-    background: var(--ui-primary);
-    color: var(--ui-primary-foreground);
-  }
-
-  /* The label's first line centers on the mark, whatever the page's line height. */
-  .stepper-text {
-    display: grid;
-    padding-block-start: max(0px, calc((1.75rem - 1lh) / 2));
-  }
-
-  .stepper-label {
-    font-weight: 600;
-  }
-
-  .stepper-description {
-    font-size: 0.75rem;
-    color: var(--ui-muted-foreground);
-  }
-
   .search-field {
     position: relative;
     display: flex;
@@ -926,9 +856,5 @@
       outline: 2px solid Highlight;
     }
 
-    .stepper li[data-state="complete"] .stepper-mark {
-      background: Highlight;
-      color: HighlightText;
-    }
   }
 }

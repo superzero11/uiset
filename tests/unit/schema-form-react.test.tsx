@@ -178,6 +178,24 @@ test("steps: Next checks this step, the review shows every value, and reaching i
 })
 const form2 = () => screen.getByRole("form", { name: "New project" })
 
+// UI SDK's stepper (beta.26) lets a press reach the next step: it goes through Next, so the
+// step's problems show and it stays; earlier steps are free.
+test("steps: pressing the next step in the stepper checks this one first", async () => {
+  render(<SchemaForm form={steps} labels={{ submit: "Create project" }} />)
+  const stepper = () => screen.getByRole("group", { name: "Steps" })
+  await userEvent.click(within(stepper()).getByRole("button", { name: "Details" }))
+  await tick()
+  expect(screen.getByRole("textbox", { name: "Project name" }).getAttribute("aria-invalid")).toBe("true")
+  expect(within(stepper()).getByRole("button", { name: "Basics" }).getAttribute("aria-current")).toBe("step")
+  await userEvent.type(screen.getByRole("textbox", { name: "Project name" }), "Atlas")
+  await userEvent.click(within(stepper()).getByRole("button", { name: "Details" }))
+  await tick()
+  expect(within(stepper()).getByRole("button", { name: "Details" }).getAttribute("aria-current")).toBe("step")
+  await userEvent.click(within(stepper()).getByRole("button", { name: "Basics (done)" }))
+  await tick()
+  expect(within(stepper()).getByRole("button", { name: "Basics" }).getAttribute("aria-current")).toBe("step")
+})
+
 test("agents: the form is one component; fill sets fields by name or label and says what's wrong", async () => {
   const onValueChange = vi.fn()
   render(<SchemaForm form={contact} onValueChange={onValueChange} />)

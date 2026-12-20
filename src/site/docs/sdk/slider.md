@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -16,6 +16,7 @@ Props and callbacks are the same as below, as React props.
 - `largeStep?` (`number`): How far Page Up, Page Down and Shift with an arrow key move.
 - `minStepsBetweenThumbs?` (`number`): How many steps apart neighbouring thumbs stay. Thumbs never pass each other.
 - `orientation?` (`"horizontal" | "vertical"`): The slider's axis. Vertical sliders grow upward.
+- `thumbAlignment?` (`"center" | "edge"`): Where a thumb sits on its value. `center` centers it there, so at the ends half of it hangs past the track. `edge` keeps it inside: at `min` its start edge meets the track's start, at `max` its end edge meets the track's end, and its center moves evenly between.
 - `disabled?` (`boolean`): Disables it like a native control: thumbs can't be focused or moved, and nothing is submitted.
 - `readOnly?` (`boolean`): Keeps it focusable and submitted, but stops drags, keys and screen reader adjustments from changing it.
 - `required?` (`boolean`): Marks it required, with `data-required`. A slider always has a value, so it never blocks a form.
@@ -107,6 +108,7 @@ Focus a thumb to use these keys. Tab moves through the thumbs in order.
 | ArrowLeft or ArrowDown                     | One `step` down. In right to left, ArrowLeft moves up.                |
 | Page Up, Page Down, or Shift with an arrow | By `largeStep`, ten steps by default.                                 |
 | Home or End                                | To the minimum or maximum, or as far as a neighbouring thumb lets it. |
+| Escape during a drag                       | Back to where the drag started, with no commit.                       |
 
 ### Tested Behavior
 
@@ -153,6 +155,11 @@ Every line below is an automated test.
 - The bottom is the minimum.
 - Dragging up increases it.
 
+**Edge alignment**
+
+- Thumbs meet the ends of the track at min and max.
+- A press lands the thumb's center under the pointer.
+
 **Value and state**
 
 - The value part shows the value, and a range joined with a dash.
@@ -166,6 +173,7 @@ Runs in React, Vue and web components.
 Beyond the pattern:
 
 - A dragged range thumb stops at its neighbour, as the APG's multi-thumb slider says.
+- A thumb grabbed off its center still reaches both ends.
 - Each range thumb's own range ends at its neighbour.
 - A form reset returns every slider to its default.
 - Holding an arrow key commits once, when the key comes up.

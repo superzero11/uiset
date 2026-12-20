@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -18,7 +18,7 @@ Props and callbacks are the same as below, as React props.
 - `pageBy?` (`"month" | "page"`): Whether Previous, Next and keys turn one month, or all the months shown.
 - `locale?` (`string`): The language of the names and labels. Defaults to the page's `lang`, then the browser's.
 - `weekStartsOn?` (`number`): The first day of the week, 0 for Sunday. Defaults to the locale's.
-- `weekdayFormat?` (`"long" | "narrow" | "short"`): How weekday headers are written.
+- `weekdayFormat?` (`"long" | "narrow" | "short" | "two-letter"`): How weekday headers are written: "S", "Sun", "Sunday", or "Su" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.
 - `monthFormat?` (`"long" | "narrow" | "short"`): How month names are written, in the heading and the month select.
 - `fixedWeeks?` (`boolean`): Whether every month shows six weeks, so the calendar doesn't change height.
 - `showOutsideDays?` (`boolean`): Whether the days of the months before and after show at the edges.
@@ -27,7 +27,7 @@ Props and callbacks are the same as below, as React props.
 - `minDays?` (`number`): The fewest days a range can span, counting both ends.
 - `maxDays?` (`number`): The most days a range can span, counting both ends.
 - `allowUnavailable?` (`boolean`): Whether a range may hold unavailable dates, like a stay over a booked night.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `mode?` (`DatePickerMode`): How many dates it selects: one, or a range from a start to an end, with an input for each.
 - `value?` (`DatePickerValue`): The selected value: an ISO date, `[start, end]` in range mode, or `null`. Pass it to control the date picker.
 - `defaultValue?` (`DatePickerValue`): The value it starts with, when uncontrolled, and goes back to when its form resets.
@@ -73,7 +73,7 @@ Clears the value and focuses the input. Renders a `button`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the popup closes while focus is inside it.
 - `keepMounted?` (`boolean`): Whether the popup stays in the page, hidden, while closed. Its content keeps its state between opens.
 ### DatePickerPreset
@@ -97,7 +97,7 @@ What render functions, state-based class names and children functions receive, p
 
 `DatePickerInput`:
 
-- `invalid` (`boolean`): Whether its text isn't a date that can be picked, after Enter or blur.
+- `invalid` (`boolean`): Whether its text isn't a date that can be picked, after Enter or blur, or the date it holds can't be picked.
 - `disabled` (`boolean`): Whether it can't be used.
 - `readOnly` (`boolean`): Whether its text can't be changed.
 
@@ -221,6 +221,7 @@ Opening focuses the selected date, otherwise today, otherwise the first focusabl
 - Alt+ArrowDown in the input opens the calendar.
 - A typed date opens the calendar on its month.
 - A press outside closes the dialog.
+- Android's back gesture closes the dialog back to the trigger.
 - A preset selects its value and closes the dialog.
 - Clear empties the value and focuses the input.
 - A form reset puts the default value back.
@@ -234,5 +235,9 @@ Opening focuses the selected date, otherwise today, otherwise the first focusabl
 - Each end can be typed, and the value changes once both are set.
 - An end before the start is invalid.
 - An end that isn't a date blocks the form's submit until it's fixed.
+
+**Web.css**
+
+- The input ends where the date picker ends, with its buttons inside. Web components only.
 
 Runs in React, Vue and web components.

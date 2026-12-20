@@ -13,7 +13,7 @@ your app ([issues](https://github.com/superzero11/uiset/issues)). Solid 1 apps u
 
 - The `UISet` root, with the five skins, the key color, Base's light and dark, motion, sound
   and haptics.
-- UI SDK's 55 components, with UISet's defaults where React has them: a switch brings its
+- UI SDK's 56 components, with UISet's defaults where React has them: a switch brings its
   thumb, a select trigger its value, a number input its named step buttons, a slider a thumb
   for each value.
 - UISet's own parts: alert, avatar group, badge and count badge, breadcrumbs, card, confirm
@@ -86,7 +86,7 @@ npm init solid@latest
 Then add UISet, with UI SDK's Solid components and its core at the version UISet pins:
 
 ```bash
-npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 UISet pins UI SDK exactly, so install those two at that version. With Vite, leave

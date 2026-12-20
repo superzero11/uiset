@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -33,7 +33,7 @@ Props are the same as below, as React props.
 ### FileInputDropzone
 
 - `target?` (`FileInputDropzoneTarget`): Where it takes drops. `"document"` takes files dropped anywhere on the page, and the zone shows `data-dragging` while files are over the window, so it can be a full-page overlay.
-- `pasteTarget?` (`FileInputPasteTarget`): Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `"document"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone.
+- `pasteTarget?` (`FileInputPasteTarget`): Somewhere else to take pasted files from, on top of pastes while focus is inside the zone: `"document"`, an element, a CSS selector, or a function that returns an element, like a prompt's text area. Text pastes are left alone, even with a picture of the text beside it, like cells copied from a spreadsheet.
 
 ### FileInputList
 
@@ -118,6 +118,9 @@ Keep a trigger available alongside a drop zone for people using a keyboard or sc
 - Pasting files while focus is inside the zone reports them.
 - Pasting text is left alone.
 - Pasting files into the paste target reports them.
+- A paste into a text field of text with a picture of it is left to the field.
+- A paste into a text field of a copied image with HTML and no text takes the image.
+- A paste into a text field of a file with only its name as text takes the file.
 - A page-wide zone shows while files are over the window.
 - A page-wide zone takes files dropped anywhere.
 - A drop on a zone doesn't reach a page-wide zone.

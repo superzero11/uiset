@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -62,6 +62,7 @@ Handles:
 - `drag` (`PointerEvent`): A slider thumb or a resize handle was dragged, or an item was dragged to a new place in a list.
 - `step-key` (`KeyboardEvent`): Arrow, Page Up, Page Down, Home or End stepped a slider or a number input.
 - `collapse` (`MouseEvent | KeyboardEvent`): Enter or a double-click on a resize handle collapsed the panel beside it, or restored it.
+- `handle-reset` (`MouseEvent`): A double-click on a resize handle with no collapsible panel beside it put the handle back where the layout started.
 - `resize` (`none`): The group changed size, so panels with sizes in pixels moved to stay within their bounds.
 - `imperative` (`none`): A controller or `api` call.
 
@@ -133,6 +134,8 @@ Every line below is an automated test.
 - A drag stops at the panels' bounds.
 - Escape during a drag puts the panels back where they started.
 - A double-click on a handle collapses its panel, and another restores it.
+- A double-click on a handle with no collapsible panel beside it puts the handle back where it started.
+- A double-click on a later handle puts it back where it sat, after an earlier handle moved.
 - A press just beside the thin handle drags it.
 - A press farther from the handle doesn't drag.
 - Where two handles meet, one drag moves both.
@@ -152,6 +155,8 @@ Every line below is an automated test.
 
 - A layer above a handle keeps its presses.
 - A press beside a handle doesn't click what's under it.
+- A still press beside a handle clicks the handle, not what's under it.
+- A drag that starts beside a handle doesn't click it.
 - Only the main button drags.
 - An iframe under the pointer doesn't stop a drag.
 - At a limit, the cursor points the only way a handle can go.

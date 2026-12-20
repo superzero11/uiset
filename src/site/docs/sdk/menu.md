@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,7 +6,7 @@ Props and callbacks are the same as below, as React props.
 
 ### Menu
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `open?` (`boolean`): Whether the menu is open. Pass it to control the menu.
 - `defaultOpen?` (`boolean`): Whether the menu starts open, when uncontrolled.
 - `onOpenChange?` (`((open: boolean, details: ChangeDetails<MenuOpenChangeReason>) => void)`): Runs when the menu wants to open or close. `details.reason` says why, and `details.cancel()` stops it.
@@ -52,7 +52,7 @@ A trigger outside the menu also takes `controller`.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `finalFocus?` (`PopupFocusTarget`): Where focus goes when the menu closes while focus is inside it. `"trigger"` returns it to the trigger and `"none"` leaves it. A CSS selector, an element or a function picks a specific element.
 - `keepMounted?` (`boolean`): Whether the menu stays in the page, hidden, while closed. Its content keeps its state between opens.
 
@@ -64,7 +64,7 @@ A trigger outside the menu also takes `controller`.
 - `destructive?` (`boolean`): Styles the item as dangerous, like Delete. Sets `data-destructive`.
 - `shortcut?` (`string`): A keyboard shortcut like `"mod+n"`. Shows `⌘N` on Apple platforms and `Ctrl+N` elsewhere, and sets `aria-keyshortcuts`.
 - `closeOnSelect?` (`boolean`): Whether running the item closes the menu.
-- `onSelect?` (`((event: Event) => unknown)`): Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `onAction`. Return a Promise to mark the item pending until it settles, like `onAction`.
+- `onSelect?` (`((event: Event, details: ActionDetails) => unknown)`): Runs when the item is selected, by pointer or keyboard, with the event that selected it, or a new `select` Event when no DOM event did. Call `event.preventDefault()` to keep the menu open and skip `onAction`. Return a Promise to mark the item pending until it settles, like `onAction`. `details.source` says how it was chosen, like `"agent"`.
 
 ### MenuCheckboxItem
 
@@ -97,6 +97,10 @@ A trigger outside the menu also takes `controller`.
 ### MenuItemIcon
 
 - `mirror?` (`boolean`): Flips the icon horizontally in right-to-left text, for icons that point a way, like arrows and chevrons. Icons that picture a thing, like a clock or a check, stay as they are.
+
+### MenuArrow
+
+Points at the trigger from the side the menu landed on. Renders a `div`.
 
 ### MenuSub
 
@@ -163,6 +167,10 @@ What render functions, state-based class names and slots receive, per part.
 
 - `mirror` (`boolean`): Whether it flips in right-to-left text.
 
+`MenuArrow`:
+
+- `open` (`boolean`): Whether the menu is open. False as soon as it starts closing, while it still animates out.
+
 ### Reasons
 
 `details.reason` says why the menu or a submenu opened or closed.
@@ -227,18 +235,18 @@ Every write method takes an optional `{ reason, event }`, passed to `onOpenChang
 
 Callbacks get the new state first, then the details.
 
-| Prop                   | On                 | Receives                                                                       |
-| ---------------------- | ------------------ | ------------------------------------------------------------------------------ |
-| `onOpenChange`         | `Menu`             | `(open, details)`: the new state, and the [reason](#reasons)                   |
-| `onOpenChangeComplete` | `Menu`             | `(open)`, after the animation                                                  |
-| `onPayloadChange`      | `Menu`             | `(payload, details)`: the content's new payload, and the [reason](#reasons)    |
-| `onAction`             | `Menu`             | `(value, { event })` for every plain item, including items in submenus         |
-| `onCheckedChange`      | `Menu`             | `(checked, details)`, with the item's value in `details.value`. For data menus |
-| `onValueChange`        | `Menu`             | `(value, details)`, with the group's name in `details.group`. For data menus   |
-| `onDismissAttempt`     | `Menu`             | `({ reason, event })`, when a dismissal was refused                            |
-| `onSelect`             | `MenuItem`         | `(event)`, before the menu closes. `event.preventDefault()` keeps it open      |
-| `onCheckedChange`      | `MenuCheckboxItem` | `(checked, details)`, before the menu's                                        |
-| `onValueChange`        | `MenuRadioGroup`   | `(value, details)`, before the menu's                                          |
+| Prop                   | On                 | Receives                                                                                                                        |
+| ---------------------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
+| `onOpenChange`         | `Menu`             | `(open, details)`: the new state, and the [reason](#reasons)                                                                    |
+| `onOpenChangeComplete` | `Menu`             | `(open)`, after the animation                                                                                                   |
+| `onPayloadChange`      | `Menu`             | `(payload, details)`: the content's new payload, and the [reason](#reasons)                                                     |
+| `onAction`             | `Menu`             | `(value, { event, source })` for every plain item, including items in submenus. `source` says how it was chosen, like `"agent"` |
+| `onCheckedChange`      | `Menu`             | `(checked, details)`, with the item's value in `details.value`. For data menus                                                  |
+| `onValueChange`        | `Menu`             | `(value, details)`, with the group's name in `details.group`. For data menus                                                    |
+| `onDismissAttempt`     | `Menu`             | `({ reason, event })`, when a dismissal was refused                                                                             |
+| `onSelect`             | `MenuItem`         | `(event, { source })`, before the menu closes. `event.preventDefault()` keeps it open                                           |
+| `onCheckedChange`      | `MenuCheckboxItem` | `(checked, details)`, before the menu's                                                                                         |
+| `onValueChange`        | `MenuRadioGroup`   | `(value, details)`, before the menu's                                                                                           |
 
 ## Accessibility
 
@@ -252,6 +260,7 @@ Every line below is an automated test.
 
 - Advertises its menu and reflects the open state.
 - Click opens the menu and moves focus into it.
+- Focus stays in the menu when its focused element leaves the page.
 - Click on the open trigger closes the menu.
 - Enter opens the menu and focuses the first item.
 - Space opens the menu and focuses the first item.
@@ -275,6 +284,7 @@ Every line below is an automated test.
 **Activation**
 
 - Enter on an item runs it, closes the menu and returns focus.
+- Enter and Space click the item once, as a pointer does.
 - Clicking an item runs it and closes the menu.
 - Disabled items do nothing.
 - Checkbox items toggle and keep the menu open.
@@ -285,6 +295,7 @@ Every line below is an automated test.
 
 - Escape closes the menu and returns focus to the trigger.
 - Clicking outside closes the menu.
+- A press on empty space returns focus to the trigger.
 - Escape while an input method is composing text leaves the menu open.
 - Pressing a scrollbar outside the menu leaves it open.
 - Tab closes the menu.
@@ -295,6 +306,7 @@ Every line below is an automated test.
 - ArrowRight opens the submenu and focuses its first item.
 - Enter opens the submenu and focuses its first item.
 - Space opens the submenu and focuses its first item.
+- Focus stays in the submenu when its focused element leaves the page.
 - ArrowLeft closes the submenu and returns focus to its trigger.
 - Nested submenus open and run their items.
 - Submenu keyboard navigation stays inside the submenu.

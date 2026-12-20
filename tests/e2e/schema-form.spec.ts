@@ -84,7 +84,7 @@ test("a problem the server sends back shows on its step, with focus on the field
   const email = form(page).getByRole("textbox", { name: "Email" })
   await expect(email).toBeFocused()
   await expect(form(page)).toContainText("Ada is already in this workspace.")
-  await expect(form(page).getByRole("navigation", { name: "Steps" }).locator("[aria-current=step]")).toContainText("Who")
+  await expect(form(page).getByRole("group", { name: "Steps" }).locator('[data-slot="stepper-item"][data-current]')).toContainText("Who")
 })
 
 test("the form fits a phone's width, and its review stacks", { tag: "@engine" }, async ({ page }) => {

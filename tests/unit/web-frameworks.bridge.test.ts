@@ -225,7 +225,7 @@ test("under data-uiset-hydrating, elements take their data but draw only once it
 
   app.removeAttribute("data-uiset-hydrating")
   await waitFor(() => expect(app.querySelector("#shell .app-content #content")).not.toBeNull())
-  await waitFor(() => expect(in$("stepper").querySelector("[aria-current=step]")?.textContent).toContain("Details"))
+  await waitFor(() => expect(in$("stepper").querySelector('[data-slot="stepper-item"][data-current]')?.textContent).toContain("Details"))
   await waitFor(() => within(in$("grid")).getByRole("gridcell", { name: "Ada" }))
   await waitFor(() => expect(in$("bay").querySelectorAll("svg path")).toHaveLength(1))
 })

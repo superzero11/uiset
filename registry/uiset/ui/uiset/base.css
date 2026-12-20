@@ -1174,6 +1174,152 @@
   color: var(--ui-muted-foreground);
 }
 
+/* UI SDK's stylesheet leaves the Stepper unstyled too. A step is its mark (the trigger, the
+   one part that takes a press: UI SDK lets a press go when it ends outside the button) with
+   its title and description beside it. The steps run in a row that wraps, or a column in a
+   narrow box or a vertical stepper. */
+[data-uiset] [data-slot="stepper"] {
+  container-type: inline-size;
+}
+
+[data-uiset] [data-slot="stepper-list"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[data-orientation="vertical"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}
+
+@container (max-width: 30rem) {
+  [data-uiset] [data-slot="stepper-list"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+}
+
+[data-uiset] [data-slot="stepper-item"] {
+  display: grid;
+  grid-template-columns: 1.75rem auto auto;
+  column-gap: 0.625rem;
+  align-items: start;
+  align-content: start;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+  padding: 0.375rem 0.625rem 0.375rem 0.375rem;
+
+  & > :not([data-slot="stepper-trigger"], ui-stepper-trigger, [data-slot="stepper-separator"]) {
+    grid-column: 2;
+  }
+}
+
+[data-uiset] [data-slot="stepper-trigger"] {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+
+  &:hover:not([data-disabled]) [data-slot="stepper-indicator"]:not([data-complete]) {
+    background: var(--ui-accent);
+  }
+
+  &[data-disabled] {
+    cursor: default;
+  }
+}
+
+/* In web components the button sits inside <ui-stepper-trigger>, which lays out like it. */
+[data-uiset] ui-stepper-trigger {
+  display: contents;
+}
+
+[data-uiset] [data-slot="stepper-indicator"] {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--ui-input);
+  border-radius: 50%;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+
+  & .uiset-icon {
+    display: none;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  &[data-current] {
+    border-color: var(--ui-primary);
+    color: var(--ui-primary);
+  }
+
+  &[data-complete] {
+    border-color: var(--ui-primary);
+    background: var(--ui-primary);
+    color: var(--ui-primary-foreground);
+
+    &:has(.uiset-icon) > .stepper-number {
+      display: none;
+    }
+
+    & .uiset-icon {
+      display: block;
+    }
+  }
+}
+
+/* The title's first line centers on the mark, whatever the page's line height. */
+[data-uiset] [data-slot="stepper-title"] {
+  grid-row: 1;
+  padding-block-start: max(0px, calc((1.75rem - 1lh) / 2));
+  font-weight: 600;
+}
+
+[data-uiset] [data-slot="stepper-description"] {
+  grid-row: 2;
+  font-size: 0.75rem;
+  color: var(--ui-muted-foreground);
+}
+
+/* The line to the next step: across in a row, down under the mark in a column. */
+[data-uiset] [data-slot="stepper-separator"] {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: center;
+  width: 1.5rem;
+  height: 2px;
+  margin-block-start: 0;
+  background: var(--ui-border);
+
+  &[data-complete] {
+    background: var(--ui-primary);
+  }
+
+  &[data-orientation="vertical"] {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    width: 2px;
+    height: auto;
+    min-height: 1rem;
+  }
+}
+
 [data-uiset] [data-slot="timeline-time"] {
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
@@ -1221,8 +1367,17 @@
 
 @media (forced-colors: active) {
   [data-uiset]
-    :is([data-slot="waterfall-bar"], [data-slot="timeline-marker"][data-complete]) {
+    :is(
+      [data-slot="waterfall-bar"],
+      [data-slot="timeline-marker"][data-complete],
+      [data-slot="stepper-separator"][data-complete]
+    ) {
     background: Highlight;
+  }
+
+  [data-uiset] [data-slot="stepper-indicator"][data-complete] {
+    background: Highlight;
+    color: HighlightText;
   }
 
   [data-uiset] [data-slot="timeline-connector"] {

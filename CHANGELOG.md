@@ -8,6 +8,32 @@ Registry items are source code copied into your app. To take a release, add the 
 again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 `@uiset/web` is a package: update it like any other.
 
+## Unreleased
+
+On UI SDK `0.1.0-beta.26`.
+
+### Changed
+
+- **UI SDK `0.1.0-beta.26`** (from beta.20). Every item now pins `@ui-sdk/core`,
+  `@ui-sdk/react`, `@ui-sdk/web` and `@ui-sdk/solid` at `0.1.0-beta.26`, and `@uiset/web` and
+  `@uiset/solid` have the new peer versions. To take it, add your items again and update the
+  `@ui-sdk/*` versions in your package.json. Six betas of fixes come with it. The agent
+  snapshot leaves out an empty component, with no name, state or actions, like an unnamed
+  avatar, so agent-check no longer reports one as `unnamed`. On Solid 2.0.5, UISet's Solid
+  components no longer log `RUN_WITH_ANCESTOR_OWNER` in development.
+- **The stepper is UI SDK's Stepper.** UI SDK added one in beta.26, so `stepper` is now one of
+  UI SDK's components, styled by the skin, with all its parts exported (`StepperList`,
+  `StepperItem`, `StepperTrigger`, `StepperIndicator`, `StepperTitle`, `StepperDescription`,
+  `StepperSeparator`, `StepperPanel`, `StepperPrevious`, `StepperNext`,
+  `createStepperController`). `steps`, `value`, `onValueChange` and `label` still draw the
+  list as before, and a step takes `disabled` and `completed`. What changes: the steps are one
+  tab stop with arrow keys between them; a step is named by its title and described by its
+  description; the stepper is a `group`, not a `navigation`; a linear stepper reaches the next
+  step too, and a step out of reach is `aria-disabled` and stays focusable; `onValueChange`
+  gets UI SDK's `details` second, with `cancel()`. An agent sees the stepper as one component
+  with `setValue`. `<uiset-stepper>` draws the same on `<ui-stepper>`. The schema form's next
+  step, pressed in the stepper, goes through Next, which shows what's missing.
+
 ## 0.8.0 (2026-12-01)
 
 On UI SDK `0.1.0-beta.20`.

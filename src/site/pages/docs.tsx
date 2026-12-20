@@ -324,6 +324,14 @@ const sdkExtras: Record<string, ReactNode> = {
       <code>&lt;uiset-textarea-count&gt;</code>.
     </li>
   ),
+  stepper: (
+    <li>
+      <code>steps</code>: give <code>Stepper</code> its steps (<code>{"{ value, label, description? }"}</code>, and <code>disabled</code> or <code>completed</code>) and it
+      draws them: each mark shows its number, or a check once the step is done, and a done step&rsquo;s name ends in &ldquo;(done)&rdquo;. <code>label</code> names it
+      (&ldquo;Progress&rdquo; by default). Leave <code>steps</code> out to compose UI SDK&rsquo;s parts yourself; both take the skin. Web Components:{" "}
+      <code>&lt;uiset-stepper&gt;</code>, with <code>steps</code> and <code>value</code>, firing <code>valuechange</code>.
+    </li>
+  ),
   "scroll-area": (
     <>
       <li>
@@ -397,7 +405,7 @@ function DocsPage() {
   usePageMeta(
     page
       ? {
-          title: page.section === "Components" ? `${page.title}: UI SDK component, styled` : page.title,
+          title: page.section === "Components" ? `${page.title}: ${page.part ? "a UISet part on UI SDK" : "UI SDK component, styled"}` : page.title,
           description: page.description,
           path: page.path,
           type: "article",

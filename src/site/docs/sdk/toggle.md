@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,8 +6,8 @@ Props and callbacks are the same as below, as React props.
 
 ### Toggle
 
-- `pressed?` (`boolean`): Whether it's pressed. Pass it to control the toggle. Inside a group, the group's value decides.
-- `defaultPressed?` (`boolean`): Whether it's pressed at first, when uncontrolled.
+- `pressed?` (`TogglePressedState`): Whether it's pressed. Pass it to control the toggle. `"mixed"` shows it as partly pressed, like Bold over text that's only partly bold, and a press asks for `true`. Inside a group, the group's value decides.
+- `defaultPressed?` (`TogglePressedState`): Whether it's pressed at first, when uncontrolled.
 - `onPressedChange?` (`((pressed: boolean, details: ChangeDetails<TogglePressedChangeReason>) => void)`): Runs when a press wants to change it. `details.reason` says why, and `details.cancel()` stops it. Inside a group, it runs before the group's `onValueChange`, and canceling it cancels the group's change too.
 - `value?` (`string`): Identifies the toggle inside a group, whose value lists the pressed toggles' values. Defaults to a generated id.
 - `disabled?` (`boolean`): Stops presses. Alone, the toggle is natively disabled, unless `focusableWhenDisabled` is set. Inside a group or a toolbar, it stays focusable with `aria-disabled`, so arrow keys still reach it.
@@ -25,7 +25,7 @@ Props and callbacks are the same as below, as React props.
 - `defaultValue?` (`T[]`): The toggles pressed at first, when uncontrolled.
 - `onValueChange?` (`((value: T[], details: ChangeDetails<ToggleGroupValueChangeReason>) => void)`): Runs when a toggle wants to be pressed or unpressed. `details.reason` says why, and `details.cancel()` stops it.
 - `multiple?` (`boolean`): Whether several toggles can be pressed at once. Otherwise pressing one unpresses the others.
-- `deselectable?` (`boolean`): Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is. Ignored with `multiple`.
+- `deselectable?` (`boolean`): Whether the pressed toggle can be unpressed when only one may be pressed. With `false`, one toggle stays pressed once any is, though `setValue([])` still clears it. Ignored with `multiple`.
 - `disabled?` (`boolean`): Stops every toggle from being pressed. They stay focusable with `aria-disabled`, so the group keeps its tab stop and stays discoverable.
 - `orientation?` (`ToggleGroupOrientation`): Which arrow keys move between toggles: left and right, or up and down.
 - `loop?` (`boolean`): Whether arrow keys wrap from the last toggle to the first.
@@ -36,7 +36,8 @@ Props and callbacks are the same as below, as React props.
 
 What render functions, state-based class names and slots receive.
 
-- `pressed` (`boolean`): Whether it's pressed. Inside a group, it follows the group's value.
+- `pressed` (`boolean`): Whether it's pressed. False while mixed. Inside a group, it follows the group's value.
+- `mixed` (`boolean`): Whether it's `"mixed"`, partly pressed. A press makes it pressed.
 - `disabled` (`boolean`): Whether it's disabled, by itself, its group or a fieldset around it.
 
 In a group, a toggle's `disabled` includes the group's. The group:

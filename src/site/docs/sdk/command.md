@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -38,7 +38,7 @@ Describes loading and failures. Renders a `div` with the status role.
 
 ### CommandEmpty
 
-Shows while no command matches. Renders a `div`.
+Shows while no command matches, and screen readers read it when it appears. Renders a `div` with the status role.
 
 ### CommandList
 
@@ -65,7 +65,7 @@ Names its group. Renders a `div`.
 - `shortcut?` (`string`): A keyboard shortcut that runs the command while it's in the page, like `"mod+p"`. Sets `aria-keyshortcuts`, and a `CommandShortcut` inside shows it.
 - `page?` (`string`): The page choosing this command opens, by the `value` of a `CommandPage`.
 - `index?` (`number`): The command's position among all visible commands, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.
-- `onSelect?` (`((event: Event) => unknown)`): Runs when the command runs, before `onAction`, with the click or key press that ran it, or a new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to skip `onAction` and the page. Return a Promise to mark the command pending until it settles, like `onAction`.
+- `onSelect?` (`((event: Event, details: ActionDetails) => unknown)`): Runs when the command runs, before `onAction`, with the click or key press that ran it, or a new `select` Event for a shortcut or a controller's `run()`. Call `event.preventDefault()` to skip `onAction` and the page. Return a Promise to mark the command pending until it settles, like `onAction`. `details.source` says how it was chosen, like `"agent"`.
 
 ### CommandItemIcon
 
@@ -194,14 +194,14 @@ Create one with `createCommandController()` and pass it as `controller`.
 
 Callbacks get the new state first, then the details.
 
-| Prop            | On            | Receives                                                                                    |
-| --------------- | ------------- | ------------------------------------------------------------------------------------------- |
-| `onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](#reasons) and its `index`         |
-| `onQueryChange` | `Command`     | `(query, details)`: the new text, the [reason](#reasons) and whether it's still `composing` |
-| `onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](#reasons)                               |
-| `onAction`      | `Command`     | `(value, { event })`: the command that ran. Return a Promise to mark it pending             |
-| `onLoadMore`    | `Command`     | `()`, when the last command is reached                                                      |
-| `onSelect`      | `CommandItem` | `(event)`: before `onAction`. `preventDefault()` skips it. A Promise marks it pending       |
+| Prop            | On            | Receives                                                                                                                       |
+| --------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `onValueChange` | `Command`     | `(value, details)`: the highlighted command, the [reason](#reasons) and its `index`                                            |
+| `onQueryChange` | `Command`     | `(query, details)`: the new text, the [reason](#reasons) and whether it's still `composing`                                    |
+| `onPagesChange` | `Command`     | `(pages, details)`: the new stack, and the [reason](#reasons)                                                                  |
+| `onAction`      | `Command`     | `(value, { event, source })`: the command that ran, and how it was chosen, like `"agent"`. Return a Promise to mark it pending |
+| `onLoadMore`    | `Command`     | `()`, when the last command is reached                                                                                         |
+| `onSelect`      | `CommandItem` | `(event, { source })`: before `onAction`. `preventDefault()` skips it. A Promise marks it pending                              |
 
 ## Accessibility
 
@@ -241,6 +241,7 @@ The first available command is highlighted by default. Set `autoHighlight` to `f
 **Keyboard**
 
 - Arrow keys move the highlight while focus stays in the field.
+- The page follows the highlight past the window's edge.
 - Home and End stay in the field for the caret.
 - The highlighted option has the id aria-activedescendant names.
 - Enter runs the highlighted command.

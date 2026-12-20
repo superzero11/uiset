@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,7 +6,7 @@ Props and callbacks are the same as below, as React props.
 
 ### Combobox
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `query?` (`string`): The input's text, which filters the list. Pass it to control it. Choosing an item sets it to the item's label, or empties it with `multiple`.
 - `defaultQuery?` (`string`): The input's text at first, when uncontrolled. Defaults to the selected item's label.
 - `onQueryChange?` (`((query: string, details: TextChangeDetails<ComboboxQueryChangeReason>) => void)`): Runs when the input's text wants to change: typing, choosing an item, or closing with text that wasn't chosen. While an input method composes, `details.composing` is `true`; search once it's `false`.
@@ -98,7 +98,7 @@ Shows the selected item's icon beside the input. It takes no props of its own, a
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `keepMounted?` (`boolean`): Whether the list stays in the page, hidden, while closed.
 
 ### ComboboxArrow
@@ -111,7 +111,7 @@ Announces loading, errors and result counts. Renders a `div` with the status rol
 
 ### ComboboxEmpty
 
-Shows while no option matches. Renders a `div`.
+Shows while no option matches, and screen readers read it when it appears. Renders a `div` with the status role.
 
 ### ComboboxList
 
@@ -410,6 +410,10 @@ The combobox follows the [WAI-ARIA combobox pattern with list autocomplete](http
 - Leaving after deleting the text keeps the value empty.
 - Clicking outside closes the list.
 - Tab closes the list and moves on.
+
+**Android's back gesture**
+
+- Back closes the list and keeps focus in the input.
 
 **Trigger and clear**
 

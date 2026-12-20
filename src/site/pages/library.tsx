@@ -15,7 +15,7 @@ const tabs = [
     meta: {
       title: "UI SDK components, styled",
       description:
-        "All 55 of Vercel's UI SDK components, styled by UISet and installable one by one with the shadcn CLI. Keyboard, focus and screen reader support come from UI SDK.",
+        "All 56 of Vercel's UI SDK components, styled by UISet and installable one by one with the shadcn CLI. Keyboard, focus and screen reader support come from UI SDK.",
     },
   },
   {

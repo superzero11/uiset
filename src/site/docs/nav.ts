@@ -27,7 +27,6 @@ const appParts: Record<string, string> = {
   breadcrumbs: "/docs/kits/app-shell#page-parts",
   "page-header": "/docs/kits/app-shell#page-parts",
   card: "/docs/kits/app-shell#page-parts",
-  stepper: "/docs/kits/app-shell#page-parts",
   "search-field": "/docs/kits/app-shell#page-parts",
   badge: "/docs/kits/app-shell#data-display",
   stat: "/docs/kits/app-shell#data-display",

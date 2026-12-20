@@ -27,14 +27,17 @@ afterEach(() => {
   document.body.innerHTML = ""
 })
 
-test("the stepper: the current step is marked, later steps wait, earlier ones can be chosen", async () => {
+// On UI SDK's <ui-stepper> (beta.26): a linear stepper reaches back and one step on.
+test("the stepper: the current step is marked, the next is in reach, earlier ones can be chosen", async () => {
   const bridge = await openWebPage("index.html", "demo.ts")
-  const step = (name: RegExp) => within(screen.getByRole("navigation", { name: "Setup progress" })).getByRole("button", { name }) as HTMLButtonElement
-  expect(step(/Details/).getAttribute("aria-current")).toBe("step")
-  expect(step(/Review/).disabled).toBe(true)
-  expect(step(/Account/).textContent).toContain("(done)")
-  await bridge.press("Account (done)")
-  expect(step(/Account/).getAttribute("aria-current")).toBe("step")
+  const step = (name: string) => within(screen.getByRole("group", { name: "Setup progress" })).getByRole("button", { name }) as HTMLButtonElement
+  expect(step("Details").getAttribute("aria-current")).toBe("step")
+  expect(step("Review").getAttribute("aria-disabled")).toBeNull()
+  // An agent sees the stepper as one component, its steps listed by their titles.
+  expect(bridge.entry("Setup progress").items?.map((item) => item.label)).toEqual(["Account (done)", "Details", "Review"])
+  await bridge.run("Setup progress", "setValue", "Account (done)")
+  expect(step("Account").getAttribute("aria-current")).toBe("step")
   expect(document.getElementById("stepper")!.getAttribute("value")).toBe("account")
-  expect(step(/Details/).disabled).toBe(true)
+  expect(step("Details").getAttribute("aria-disabled")).toBeNull()
+  expect(step("Review").getAttribute("aria-disabled")).toBe("true")
 })

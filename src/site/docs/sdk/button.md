@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -86,5 +86,9 @@ The following behaviors are covered by automated tests:
 - While pending, it says it's unavailable with aria-disabled and keeps focus.
 - Still pending after a second, it tells screen readers it's loading.
 - A rejected Promise ends the pending state.
+
+**Web.css**
+
+- A button's own hover transition starts at once, and pending dims after 150ms. Web components only.
 
 Runs in React, Vue and web components.

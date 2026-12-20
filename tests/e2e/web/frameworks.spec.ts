@@ -145,7 +145,7 @@ test("v-model: each element takes `value` and fires `input` once a change is in"
   const last = async (id: string) => (await heard(id)).at(-1)
 
   // Written in: each element shows the state it was given, and hearing it fired nothing.
-  await expect(page.locator("#probe #stepper [aria-current=step]")).toContainText("Details")
+  await expect(page.locator('#probe #stepper [data-slot="stepper-item"][data-current]')).toContainText("Details")
   await expect(page.locator("#probe #knob")).toHaveAttribute("aria-valuenow", "40")
   await expect(page.locator("#probe #threads [aria-current=page]")).toContainText("First chat")
   await expect(page.getByRole("textbox", { name: "Code" })).toHaveValue("let a = 1")

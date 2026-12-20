@@ -34,31 +34,37 @@ test("the current page isn't a link even when it has an address", () => {
   expect(screen.getByRole("navigation", { name: "Path" }).querySelectorAll(".breadcrumbs-separator")).toHaveLength(1)
 })
 
-test("a linear stepper marks the current step and locks the ones ahead, following its value", async () => {
+// UI SDK's Stepper (beta.26) under UISet's `steps`: a step is named by its title and described
+// by its description, and a linear one reaches back and one step on.
+test("a linear stepper marks the current step, reaches the next one and locks the ones after, following its value", async () => {
   const onValueChange = vi.fn()
   const [value, setValue] = createSignal("b")
   render(() => (
     <Stepper
+      label="Setup"
       steps={[
         { value: "a", label: "Account" },
         { value: "b", label: "Details", description: "Name and region" },
         { value: "c", label: "Review" },
+        { value: "d", label: "Publish" },
       ]}
       value={value()}
       onValueChange={onValueChange}
     />
   ))
   await tick()
-  expect(screen.getByRole("button", { name: /Details/ }).getAttribute("aria-current")).toBe("step")
-  expect(screen.getByRole("button", { name: /Details/ }).textContent).toContain("Details, Name and region")
-  expect(screen.getByRole("button", { name: /Account/ }).textContent).toContain("(done)")
-  expect(screen.getByRole("button", { name: /Review/ }).hasAttribute("disabled")).toBe(true)
-  await userEvent.click(screen.getByRole("button", { name: /Account/ }))
-  expect(onValueChange).toHaveBeenCalledWith("a")
+  expect(screen.getByRole("group", { name: "Setup" })).toBeTruthy()
+  expect(screen.getByRole("button", { name: "Details", description: "Name and region" }).getAttribute("aria-current")).toBe("step")
+  expect(screen.getByRole("button", { name: "Account (done)" })).toBeTruthy()
+  expect(screen.getByRole("button", { name: "Review" }).getAttribute("aria-disabled")).toBeNull()
+  expect(screen.getByRole("button", { name: "Publish" }).getAttribute("aria-disabled")).toBe("true")
+  await userEvent.click(screen.getByRole("button", { name: "Account (done)" }))
+  expect(onValueChange).toHaveBeenCalledWith("a", expect.objectContaining({ reason: "item-press" }))
   setValue("c")
   flush()
-  expect(screen.getByRole("button", { name: /Review/ }).getAttribute("aria-current")).toBe("step")
-  expect(screen.getByRole("button", { name: /Review/ }).hasAttribute("disabled")).toBe(false)
+  await tick()
+  expect(screen.getByRole("button", { name: /^Review/ }).getAttribute("aria-current")).toBe("step")
+  expect(screen.getByRole("button", { name: "Publish" }).getAttribute("aria-disabled")).toBeNull()
 })
 
 test("search focuses with / and clears with its button", async () => {

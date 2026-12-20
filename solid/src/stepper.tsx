@@ -1,60 +1,81 @@
-import { For, Show } from "solid-js"
-import { Button } from "./button"
+import type { ComponentProps, JSX } from "@solidjs/web"
+import { Stepper as StepperRoot, StepperDescription, StepperIndicator, StepperItem, StepperList, StepperTitle, StepperTrigger } from "@ui-sdk/solid/stepper"
+import { For, Show, omit } from "solid-js"
 import { Icon } from "./shell/icons"
 import "../../registry/uiset/ui/shell/shell.css"
 
-type Step = { value: string; label: string; description?: string }
+export {
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperList,
+  StepperNext,
+  StepperPanel,
+  StepperPrevious,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+  createStepperController,
+} from "@ui-sdk/solid/stepper"
 
-// Steps are buttons with aria-current="step". In a linear flow, steps ahead of the
-// current one can't be chosen until it's reached.
-function Stepper(props: { steps: Step[]; value: string; onValueChange: (value: string) => void; label?: string; linear?: boolean }) {
-  const current = () =>
-    Math.max(
-      0,
-      props.steps.findIndex((step) => step.value === props.value),
-    )
+type Step = { value: string; label: string; description?: string; disabled?: boolean; completed?: boolean }
+
+type RootProps = ComponentProps<typeof StepperRoot>
+type ChangeDetails = Parameters<NonNullable<RootProps["onValueChange"]>>[1]
+
+type StepperProps = Omit<RootProps, "children" | "onValueChange"> & {
+  children?: JSX.Element
+  /** Runs when a step asks to be current: `details.cancel()` keeps the one there. */
+  onValueChange?: (value: string, details: ChangeDetails) => void
+  /** The steps, drawn as a list of numbered marks. Leave it out to compose the parts yourself. */
+  steps?: Step[]
+  /** The stepper's name, unless `aria-label` gives one. */
+  label?: string
+}
+
+// UI SDK's Stepper. With `steps`, it draws the list itself: each step's mark shows its number,
+// or a check once done, and a done step's name says so. The number is hidden from assistive
+// tech: the title names the step, and an agent lists the steps by their titles, not 1, 2, 3.
+function Stepper(props: StepperProps) {
+  const rest = omit(props, "steps", "label", "children", "onValueChange")
   return (
-    <nav aria-label={props.label ?? "Progress"} class="stepper">
-      <ol>
-        <For each={props.steps}>
-          {(step, index) => {
-            const state = () => (index() < current() ? "complete" : index() === current() ? "current" : "upcoming")
-            return (
-              <li data-state={state()}>
-                <Button
-                  variant="ghost"
-                  class="stepper-step"
-                  aria-current={state() === "current" ? "step" : undefined}
-                  disabled={props.linear !== false && index() > current()}
-                  onClick={() => props.onValueChange(step.value)}
-                >
-                  <span class="stepper-mark" aria-hidden="true">
-                    {state() === "complete" ? <Icon name="check" /> : index() + 1}
-                  </span>
-                  <span class="stepper-text">
-                    <span class="stepper-label">{step.label}</span>
-                    {/* Read as "Details, Name and region", not run together. */}
-                    <Show when={step.description}>
-                      {(description) => (
-                        <>
-                          <span class="uiset-visually-hidden">, </span>
-                          <span class="stepper-description">{description()}</span>
-                        </>
-                      )}
-                    </Show>
-                  </span>
-                  <Show when={state() === "complete"}>
-                    <span class="uiset-visually-hidden"> (done)</span>
-                  </Show>
-                </Button>
-              </li>
-            )
-          }}
-        </For>
-      </ol>
-    </nav>
+    <StepperRoot aria-label={props.label ?? "Progress"} {...rest} onValueChange={(value, details) => value !== null && props.onValueChange?.(value, details)}>
+      <Show when={props.steps}>
+        {(steps) => (
+          <StepperList>
+            <For each={steps()}>
+              {(step, index) => (
+                <StepperItem value={step.value} disabled={step.disabled} completed={step.completed}>
+                  <StepperTrigger>
+                    <StepperIndicator>
+                      <span class="stepper-number" aria-hidden="true">
+                        {index() + 1}
+                      </span>
+                      <Icon name="check" />
+                    </StepperIndicator>
+                  </StepperTrigger>
+                  <StepperTitle>
+                    {(state) => (
+                      <>
+                        {step.label}
+                        <Show when={state.status === "complete"}>
+                          {" "}
+                          <span class="uiset-visually-hidden">(done)</span>
+                        </Show>
+                      </>
+                    )}
+                  </StepperTitle>
+                  <Show when={step.description}>{(description) => <StepperDescription>{description()}</StepperDescription>}</Show>
+                </StepperItem>
+              )}
+            </For>
+          </StepperList>
+        )}
+      </Show>
+      {props.children}
+    </StepperRoot>
   )
 }
 
 export { Stepper }
-export type { Step as StepperStep }
+export type { Step as StepperStep, StepperProps }

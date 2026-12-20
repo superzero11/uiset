@@ -1,9 +1,9 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
 Props and callbacks are the same as below, as React props. `id`, `autoFocus`, `aria-label`,
-`aria-labelledby`, `aria-describedby` and `aria-invalid` go to the input.
+`aria-labelledby`, `aria-describedby`, `aria-invalid`, `aria-busy`, `aria-required`, `aria-errormessage` and `aria-details` go to the input.
 
 ### OTPInput
 

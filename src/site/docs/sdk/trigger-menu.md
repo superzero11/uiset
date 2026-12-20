@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,7 +6,7 @@ Props and callbacks are the same as below, as React props.
 
 ### TriggerMenu
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `triggers` (`TriggerDefinition<T>[]`): The texts that open the menu, and what each one lists.
 - `editor?` (`TextEditorAdapter`): The editor the menu reads and writes, for editors without a part of their own, like Tiptap. TriggerMenuInput and a surrounding TokenInput set it for you.
 - `open?` (`boolean`): Whether the menu is open. Pass it to control it; it shows only while there's a match.
@@ -17,6 +17,7 @@ Props and callbacks are the same as below, as React props.
 - `pendingAnnouncement?` (`string`): What screen readers hear once an `onSelect` Promise has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
 - `status?` (`AsyncOptionsStatus`): Whether items that come from outside are loading or failed, for the status and empty parts. Loaders report their own.
 - `autoHighlight?` (`boolean`): Whether the first match is highlighted so Enter and Tab choose it. Visual only: screen readers hear about it once an arrow key moves the highlight, so typed characters keep being echoed.
+- `onHighlight?` (`((value: T | null, details: ListHighlightDetails) => void)`): Runs when the highlight moves, with the item's index among the visible items, so a virtualized list can scroll to it.
 - `loop?` (`boolean`): Whether arrow keys wrap from the last item to the first.
 - `shortcut?` (`string`): Reopens a match dismissed with Escape, with the caret in it.
 - `controller?` (`object`): Opens, closes and inserts from anywhere. Create one with `createTriggerMenuController()`.
@@ -34,6 +35,7 @@ Props and callbacks are the same as below, as React props.
 - `type?` (`string`): The kind of token choosing an item inserts, where the editor takes tokens.
 - `items?` (`TriggerItemsLoader<T> | TriggerMenuData<T>`): Suggestions as data, or a loader given the query and an AbortSignal. Without them, the composed items show.
 - `filter?` (`ListFilter<T>`): How typing narrows data items. Loaded items aren't filtered.
+- `maxVisible?` (`number`): How many data items show at most, after filtering, like 10 for a mention list.
 - `insert?` (`((item: TriggerMenuDataItem<T>, details: { match: TriggerMatch; arguments: Record<string, string>; }) => string | TokenInsert)`): What replaces the trigger and query. Defaults to a token where the editor takes tokens, else the trigger, the label and a space.
 
 ### Items as Data
@@ -70,7 +72,7 @@ A polite status that says the count and the keys once typing pauses. Pass a func
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `keepMounted?` (`boolean`): Whether the list stays in the page, hidden, while closed.
 
 ### TriggerMenuEmpty
@@ -87,6 +89,7 @@ The listbox. Without children, it renders the current trigger's items. Renders a
 - `label?` (`string`): The text inserted and matched, when the content isn't plain text.
 - `keywords?` (`string[]`): More words filtering matches.
 - `disabled?` (`boolean`): Keeps the item from being chosen. It can still be highlighted, as the listbox pattern asks.
+- `index?` (`number`): The item's position among all items, for virtualized lists that render only some. Sets `aria-posinset` and `aria-setsize`.
 - `onSelect?` (`((value: T, details: TriggerMenuSelectDetails<T>) => void | Promise<void | Partial<TokenInsert>>)`): Runs before the menu's `onSelect`. `details.preventDefault()` skips the default insertion.
 
 ### TriggerMenuItemIcon
@@ -188,7 +191,8 @@ Create one with `createTriggerMenuController()` and pass it as `controller`.
 - `close(options?)` (`(options?: TriggerMenuChangeOptions<TriggerMenuOpenChangeReason> | undefined) => boolean`): Closes the menu. The match isn't dismissed, so typing in it opens it again. Returns false when the close was canceled or it was already closed.
 - `getQuery()` (`() => string`): The text after the trigger, or after the current argument's start. Empty while closed.
 - `getMatch()` (`() => TriggerMatch | null`): The current match, or null.
-- `insert(content)` (`(content: string | Token) => void`): Replaces the current match with text or a token, or inserts at the caret without one.
+- `insert(content)` (`(content: string | Token) => boolean`): Replaces the current match with text or a token, or inserts at the caret without one. An editor with no caret gets focus first. Returns false when it still has none.
+- `choose(value)` (`(value: string) => boolean`): Chooses an item of the open menu by its value, as Enter on it does: the item's `onSelect`, the menu's, then the insertion. Returns false when the menu is closed or the item is missing or disabled.
 - `focus()` (`() => void`): Moves focus to the editor.
 
 ### Events
@@ -199,6 +203,7 @@ Callbacks get the new state first, then the details.
 | ---------------------- | -------------------------------- | -------------------------------------------------------------------------------- |
 | `onOpenChange`         | `TriggerMenu`                    | `(open, details)`: the new state, the [reason](#reasons) and the `trigger`       |
 | `onOpenChangeComplete` | `TriggerMenu`                    | `(open)`, after the animation                                                    |
+| `onHighlight`          | `TriggerMenu`                    | `(value, { index, event })`: the highlighted item and its row                    |
 | `onQueryChange`        | `TriggerMenu`                    | `(query, details)`: the text after the trigger, and the `argument` being typed   |
 | `onDismissAttempt`     | `TriggerMenu`                    | `({ reason, event })`, when a dismissal was refused                              |
 | `onSelect`             | `TriggerMenu`, `TriggerMenuItem` | `(value, details)`: the item, its `arguments`, `insert()` and `preventDefault()` |

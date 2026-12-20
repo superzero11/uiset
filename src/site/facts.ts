@@ -3,9 +3,9 @@
 
 const facts = {
   /** UI SDK's own components, each a UISet item. */
-  sdkComponents: 55,
+  sdkComponents: 56,
   /** UISet's own parts: the app frame, data display, forms, lists and motion pieces (app shell, badge, inline edit, sortable list and tree, number ticker…). */
-  appParts: 31,
+  appParts: 30,
   kits: ["Chat", "Rich text", "Data grid", "Charts", "Board", "Scheduler", "Canvas", "IDE", "Mobile", "Terminal", "Studio", "Agent Console", "Payments", "Address"],
   templates: 12,
   skins: 5,

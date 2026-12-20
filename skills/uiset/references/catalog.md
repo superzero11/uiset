@@ -23,7 +23,6 @@ Install any item with `npx shadcn@latest add @uiset/<item>`. Docs: https://uiset
 - `alert`: An inline message in four tones that names its tone, interrupts only when urgent, and can be dismissed.
 - `kbd`: Keys written the way this platform writes them.
 - `spinner`: A loading indicator that says what's loading.
-- `stepper`: Steps of a flow with the current one marked and later ones locked.
 - `search-field`: A search box with a clear button and a key that focuses it from anywhere.
 - `copy-button`: Copies a value and says so.
 - `table`: A plain HTML table in a scroll area: sticky headings, a sticky first column, and rows that stack into labelled blocks on narrow screens.
@@ -183,6 +182,7 @@ Install any item with `npx shadcn@latest add @uiset/<item>`. Docs: https://uiset
 - `tree`: A hierarchy you expand and select.
 - `trigger-menu`: Suggestions after @, / or # in a text field.
 - `waterfall`: Spans on a time axis, like request timings or a trace.
+- `stepper`: UI SDK's Stepper: the steps of a flow, the current one marked, from a list of steps or its parts.
 
 ## Templates (docs/templates.md)
 

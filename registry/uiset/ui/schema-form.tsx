@@ -309,7 +309,8 @@ function FormBody({
           label={labels.steps}
           steps={[...steps.map((s, index) => ({ value: String(index), label: s.title, description: s.description })), { value: String(steps.length), label: labels.review }]}
           value={String(step)}
-          onValueChange={(next) => api.goTo(Number(next))}
+          // The next step goes through Next, which shows what's missing; earlier ones are free.
+          onValueChange={(value) => (Number(value) === step + 1 ? api.next() : api.goTo(Number(value)))}
         />
       )}
       {review ? (

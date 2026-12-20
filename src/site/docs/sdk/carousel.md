@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -67,6 +67,8 @@ What render functions, state-based class names and slots receive, per part.
 - `pageCount` (`number | null`): How many pages there are, or null before the slides are measured, like on the server.
 - `playing` (`boolean`): Whether it rotates on its own.
 - `orientation` (`CarouselOrientation`): Which way the slides scroll.
+- `canPrevious` (`boolean`): Whether there's a previous page, always with `loop`.
+- `canNext` (`boolean`): Whether there's a next page, always with `loop`.
 
 `CarouselViewport`:
 
@@ -136,11 +138,12 @@ Every write method takes an optional `{ reason, event }`, passed to the change c
 
 - `getPage()` (`() => number`): The current page, from 1.
 - `getPageCount()` (`() => number | null`): How many pages there are, or null before the carousel has measured its slides.
-- `setPage(page, options?)` (`(page: number, options?: CarouselPageOptions | undefined) => boolean`): Goes to a page, from 1, clamped to the pages there are. Returns false when canceled or already there.
+- `setPage(page, options?)` (`(page: number, options?: CarouselPageOptions | undefined) => boolean`): Goes to a page, from 1, clamped to the pages there are. Returns false when canceled, already there, or not a whole number.
 - `next(options?)` (`(options?: CarouselPageOptions | undefined) => boolean`): Goes to the next page, or the first one after the last with `loop`. Returns false at the end.
 - `previous(options?)` (`(options?: CarouselPageOptions | undefined) => boolean`): Goes to the previous page, or the last one before the first with `loop`. Returns false at the start.
 - `canNext()` (`() => boolean`): Whether there's a next page, always with `loop`.
 - `canPrevious()` (`() => boolean`): Whether there's a previous page, always with `loop`.
+- `subscribe(listener)` (`(listener: () => void) => () => void`): Calls `listener` whenever the carousel's state changes, and when a carousel attaches or leaves, so a framework can read the methods above as state. Returns a function that stops it.
 - `getProgress()` (`() => number`): How far the slides have scrolled, from 0 at the first page to 1 at the last, or round the loop. Also `--carousel-progress` on the root.
 - `isPlaying()` (`() => boolean`): Whether it rotates on its own.
 - `setPlaying(playing, options?)` (`(playing: boolean, options?: CarouselPlayingOptions | undefined) => boolean`): Starts or stops rotation. Returns false when canceled or unchanged.
@@ -216,11 +219,13 @@ Fields and widgets inside slides keep their arrow keys: a text field's caret mov
 - Next on the last slide shows the first.
 - Previous on the first slide shows the last.
 - Previous and Next are never disabled.
+- Centered slides under half the viewport wide start on the first slide.
 - Next on the last slide carries on the same way to the first.
 - Pressing Next quickly keeps going forward, round past the last slide.
 - A loop with too few slides to go round says so in development.
 - Next pressed faster than the slides land never scrolls back.
 - A mouse drag back from the first slide shows the last.
+- A long mouse drag keeps slides coming before it lets go.
 - With three slides to a view, the last slide shows before the first.
 - A vertical carousel drags down from the first slide to the last.
 
@@ -238,6 +243,13 @@ Fields and widgets inside slides keep their arrow keys: a text field's caret mov
 - Pressing keys with no waits lands on the right slide.
 - A fast flick moves one page, not more.
 - The current slide stays in view when the slides change size.
+- Slides moved to a new order are counted in it.
+
+**Hidden slides**
+
+- A hidden slide isn't paged or counted.
+- A slide hidden while it loops shows again in its own place.
+- A looping carousel hidden mid-move keeps its page, and shows it again.
 
 Runs in React, Vue and web components.
 
@@ -273,6 +285,7 @@ Beyond the baseline:
 - A horizontal wheel scrolls to the next slide.
 - With loop, a wheel back from the first slide scrolls natively to the last.
 - --carousel-progress on the root follows the slides, for progress bars in CSS.
+- --carousel-page-height on the root follows the current page's tallest slide.
 - With loop, --carousel-progress goes round, whatever the track's rotation.
 - Disabled, it's no carousel until it's turned back on, like at a breakpoint.
 - Turned off while a finger is down, it rotates again once it's back on.
@@ -293,6 +306,7 @@ Beyond the baseline:
 - The slides are a live region only while not rotating.
 - It doesn't start rotating when the user prefers reduced motion.
 - Reduced motion pages without animating.
+- A loop with reduced motion keeps its slide through a resize.
 
 **Pages**
 

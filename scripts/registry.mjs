@@ -363,9 +363,9 @@ const components = [
   [
     "stepper",
     "Stepper",
-    "Steps of a flow with the current one marked and later ones locked.",
+    "UI SDK's Stepper: the steps of a flow, the current one marked, from a list of steps or its parts.",
     ["shell/shell.css", "shell/icons.tsx", "shell/icon-paths.ts"],
-    ["button"],
+    [],
   ],
   [
     "search-field",

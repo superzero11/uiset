@@ -27,7 +27,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-3655cd"></a>
-  <a href="https://ui-sdk.dev"><img alt="Built on UI SDK 0.1.0-beta.20" src="https://img.shields.io/badge/built%20on-UI%20SDK%200.1.0--beta.20-1f2328"></a>
+  <a href="https://ui-sdk.dev"><img alt="Built on UI SDK 0.1.0-beta.26" src="https://img.shields.io/badge/built%20on-UI%20SDK%200.1.0--beta.26-1f2328"></a>
   <a href="https://uiset.dev/docs/installation"><img alt="A shadcn registry" src="https://img.shields.io/badge/shadcn-registry-1f2328"></a>
   <a href="https://www.npmjs.com/package/@uiset/web"><img alt="@uiset/web on npm" src="https://img.shields.io/npm/v/@uiset/web?label=%40uiset%2Fweb&color=1f2328"></a>
   <a href="CONTRIBUTING.md"><img alt="Tested in Chrome, Safari and Firefox" src="https://img.shields.io/badge/tested%20in-Chrome%2C%20Safari%2C%20Firefox-2e7d32"></a>
@@ -49,7 +49,7 @@ where UISet starts.
     <td valign="top">
       <ul>
         <li><b>Looks:</b> five skins, a theme generator, sound and haptics</li>
-        <li><b>55 styled components</b> and 31 app parts</li>
+        <li><b>56 styled components</b> and 30 app parts</li>
         <li><b>14 kits:</b> chat, rich text, data grid, charts, payments, addresses and more</li>
         <li><b>12 page templates</b> to start from</li>
         <li><b>Web Components</b> for Vue, Svelte, Solid and HTML</li>
@@ -59,7 +59,7 @@ where UISet starts.
     <td valign="top">
       <ul>
         <li><b>Behaviors:</b> keyboard, focus, selection, popups, drag and drop</li>
-        <li><b>55 components</b>, unstyled</li>
+        <li><b>56 components</b>, unstyled</li>
         <li><b>The agent bridge</b> and WebMCP</li>
         <li><b>Five frameworks:</b> React, Vue, Svelte, Solid, Web Components</li>
       </ul>
@@ -105,7 +105,7 @@ mix in a second UI library.
 
 <table>
   <tr>
-    <td width="24%" valign="top"><a href="https://uiset.dev/components"><b>55 + 16 components</b></a></td>
+    <td width="24%" valign="top"><a href="https://uiset.dev/components"><b>56 + 30 components</b></a></td>
     <td valign="top">Every UI SDK component, styled, plus the app frame and data display parts: sidebar layout, page header, cards, badges, stats, alerts.</td>
   </tr>
   <tr>
@@ -253,7 +253,7 @@ The docs are also on [Context7](https://context7.com/superzero11/uiset) as
   <a href="https://uiset.dev/docs/components/select"><img src=".github/assets/docs-page.webp" alt="A component's docs page: a live example with a skin picker, Preview and Code tabs, and the install command." width="100%"></a>
 </p>
 
-Each of the 55 components has a page with a live example in every skin, its code, the install
+Each of the 56 components has a page with a live example in every skin, its code, the install
 command, UI SDK's API reference and keyboard behavior, and what an agent reads from it. Each
 kit and skin has a guide. Every page is also plain Markdown, for agents and for reading here:
 start at [the introduction](https://uiset.dev/docs), or browse [docs/](docs/README.md).
@@ -288,7 +288,7 @@ Solid 2 has its own package, written in Solid and rendered on the server too:
 ([Solid guide](https://uiset.dev/docs/solid)).
 
 ```bash
-npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+npm install @uiset/solid @ui-sdk/solid@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 ```html
@@ -345,7 +345,7 @@ privately ([SECURITY.md](SECURITY.md)). Everyone taking part follows the
 ## Versioning
 
 UISet follows UI SDK's beta. Each release pins exact `@ui-sdk/*` versions (now
-`0.1.0-beta.20`), moves to a new beta once the tests for what it changes pass, and runs the
+`0.1.0-beta.26`), moves to a new beta once the tests for what it changes pass, and runs the
 whole suite on it before a release. Until UI SDK 1.0, a minor release of UISet may change an
 API, and the [changelog](CHANGELOG.md) says what to do. Registry items are source in your
 app: to take a release, add them again and review the diff.

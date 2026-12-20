@@ -47,7 +47,6 @@ npx shadcn@latest add @uiset/uiset
 | `alert` | An inline message in four tones that names its tone, interrupts only when urgent, and can be dismissed. | [App frame and data display](./app-shell.md) |
 | `kbd` | Keys written the way this platform writes them. | [App frame and data display](./app-shell.md) |
 | `spinner` | A loading indicator that says what's loading. | [App frame and data display](./app-shell.md) |
-| `stepper` | Steps of a flow with the current one marked and later ones locked. | [App frame and data display](./app-shell.md) |
 | `search-field` | A search box with a clear button and a key that focuses it from anywhere. | [App frame and data display](./app-shell.md) |
 | `copy-button` | Copies a value and says so. | [App frame and data display](./app-shell.md) |
 | `table` | A plain HTML table in a scroll area: sticky headings, a sticky first column, and rows that stack into labelled blocks on narrow screens. | [App frame and data display](./app-shell.md) |
@@ -98,7 +97,7 @@ npx shadcn@latest add @uiset/uiset
 
 ## UI SDK components
 
-Each of UI SDK's 55 components as its own item, styled by the skin, with UISet's defaults. Their API, parts and keys are UI SDK's: the linked page applies as it is.
+Each of UI SDK's 56 components as its own item, styled by the skin, with UISet's defaults. Their API, parts and keys are UI SDK's: the linked page applies as it is.
 
 | Item | What UISet adds | API and keys |
 | --- | --- | --- |
@@ -157,6 +156,7 @@ Each of UI SDK's 55 components as its own item, styled by the skin, with UISet's
 | `tree` | A hierarchy you expand and select. | [UI SDK](https://ui-sdk.dev/docs/components/tree) |
 | `trigger-menu` | Suggestions after @, / or # in a text field. | [UI SDK](https://ui-sdk.dev/docs/components/trigger-menu) |
 | `waterfall` | Spans on a time axis, like request timings or a trace. | [UI SDK](https://ui-sdk.dev/docs/components/waterfall) |
+| `stepper` | UI SDK's Stepper: the steps of a flow, the current one marked, from a list of steps or its parts. | [UI SDK](https://ui-sdk.dev/docs/components/stepper) |
 
 ## Templates
 

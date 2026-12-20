@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -79,5 +79,9 @@ Give the input a visible field label or an `aria-label`, and give the clear butt
 - Escape empties a filled field first, and a dialog around it hears the next one.
 - Pressing the group's text focuses its field.
 - The clear button hides while its field is disabled.
+
+**Web.css**
+
+- A disabled field in a group dims once, like the group's text. Web components only.
 
 Runs in React, Vue and web components.

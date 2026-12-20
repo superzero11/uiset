@@ -1,67 +1,79 @@
 "use client"
 
-import { Button } from "./button"
+import { Stepper as StepperRoot, StepperDescription, StepperIndicator, StepperItem, StepperList, StepperTitle, StepperTrigger } from "@ui-sdk/react/stepper"
+import type { ComponentProps, ReactNode } from "react"
 import { Icon } from "./shell/icons"
 import "./shell/shell.css"
 
-type Step = { value: string; label: string; description?: string }
+export {
+  StepperDescription,
+  StepperIndicator,
+  StepperItem,
+  StepperList,
+  StepperNext,
+  StepperPanel,
+  StepperPrevious,
+  StepperSeparator,
+  StepperTitle,
+  StepperTrigger,
+  createStepperController,
+} from "@ui-sdk/react/stepper"
 
-// Steps are buttons with aria-current="step". In a linear flow, steps ahead of the
-// current one can't be chosen until it's reached.
-function Stepper({
-  steps,
-  value,
-  onValueChange,
-  label = "Progress",
-  linear = true,
-}: {
-  steps: Step[]
-  value: string
-  onValueChange: (value: string) => void
+type Step = { value: string; label: string; description?: string; disabled?: boolean; completed?: boolean }
+
+type RootProps = ComponentProps<typeof StepperRoot>
+type ChangeDetails = Parameters<NonNullable<RootProps["onValueChange"]>>[1]
+
+type StepperProps = Omit<RootProps, "children" | "onValueChange"> & {
+  children?: ReactNode
+  /** Runs when a step asks to be current: `details.cancel()` keeps the one there. */
+  onValueChange?: (value: string, details: ChangeDetails) => void
+  /** The steps, drawn as a list of numbered marks. Leave it out to compose the parts yourself. */
+  steps?: Step[]
+  /** The stepper's name, unless `aria-label` gives one. */
   label?: string
-  linear?: boolean
-}) {
-  const current = Math.max(
-    0,
-    steps.findIndex((step) => step.value === value),
-  )
+}
+
+// UI SDK's Stepper. With `steps`, it draws the list itself: each step's mark shows its number,
+// or a check once done, and a done step's name says so. The number is hidden from assistive
+// tech: the title names the step, and an agent lists the steps by their titles, not 1, 2, 3.
+function Stepper({ steps, label = "Progress", children, onValueChange, ...props }: StepperProps) {
   return (
-    <nav aria-label={label} className="stepper">
-      <ol>
-        {steps.map((step, index) => {
-          const state =
-            index < current ? "complete" : index === current ? "current" : "upcoming"
-          return (
-            <li key={step.value} data-state={state}>
-              <Button
-                variant="ghost"
-                className="stepper-step"
-                aria-current={state === "current" ? "step" : undefined}
-                disabled={linear && index > current}
-                onClick={() => onValueChange(step.value)}
-              >
-                <span className="stepper-mark" aria-hidden="true">
-                  {state === "complete" ? <Icon name="check" /> : index + 1}
-                </span>
-                <span className="stepper-text">
-                  <span className="stepper-label">{step.label}</span>
-                  {/* Read as "Details, Name and region", not run together. */}
-                  {step.description && <span className="uiset-visually-hidden">, </span>}
-                  {step.description && (
-                    <span className="stepper-description">{step.description}</span>
-                  )}
-                </span>
-                {state === "complete" && (
-                  <span className="uiset-visually-hidden"> (done)</span>
+    <StepperRoot aria-label={label} {...props} onValueChange={(value, details) => value !== null && onValueChange?.(value, details)}>
+      {steps && (
+        <StepperList>
+          {steps.map((step, index) => (
+            <StepperItem key={step.value} value={step.value} disabled={step.disabled} completed={step.completed}>
+              <StepperTrigger>
+                <StepperIndicator>
+                  <span className="stepper-number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <Icon name="check" />
+                </StepperIndicator>
+              </StepperTrigger>
+              <StepperTitle>
+                {(state) => (
+                  <>
+                    {step.label}
+                    {state.status === "complete" && (
+                      <>
+                        {" "}
+                        <span className="uiset-visually-hidden">(done)</span>
+                      </>
+                    )}
+                  </>
                 )}
-              </Button>
-            </li>
-          )
-        })}
-      </ol>
-    </nav>
+              </StepperTitle>
+              {step.description && <StepperDescription>{step.description}</StepperDescription>}
+            </StepperItem>
+          ))}
+        </StepperList>
+      )}
+      {children}
+    </StepperRoot>
   )
 }
 
 export { Stepper }
-export type { Step as StepperStep }
+export type { Step as StepperStep, StepperProps }

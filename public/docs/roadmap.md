@@ -93,7 +93,7 @@ find go upstream with a test that shows them. Open now: [#905](https://github.co
 
 ## Shipped so far
 
-The root and five skins with sound and haptics; all 55 UI SDK components styled, plus app
+The root and five skins with sound and haptics; all 56 UI SDK components styled, plus app
 frame, data display and form parts, and the small ones from UI SDK's showcase (scroll edge
 fades, radio cards, rings, a textarea's count, password rules, a confirm button); the tag
 and phone inputs and input masks; a sortable list and a sortable tree, and files dragged

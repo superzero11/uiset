@@ -34,6 +34,21 @@ afterEach(() => {
   document.body.innerHTML = ""
 })
 
+// UI SDK's stepper (beta.26) lets a press reach the next step: it goes through Next, so the
+// step's problems show and it stays.
+test("pressing the next step in the stepper checks this one first", async () => {
+  const bridge = await openWebPage("content.html", "content-demo.ts")
+  const stepper = () => within(form()).getByRole("group", { name: "Steps" })
+  within(stepper()).getByRole("button", { name: "Access" }).click()
+  await settle()
+  expect(within(form()).getByRole("textbox", { name: "Email" }).getAttribute("aria-invalid")).toBe("true")
+  expect(within(stepper()).getByRole("button", { name: "Who" }).getAttribute("aria-current")).toBe("step")
+  await on(bridge, "input", "Email", "setValue", "grace@example.com")
+  within(stepper()).getByRole("button", { name: "Access" }).click()
+  await settle()
+  expect(within(stepper()).getByRole("button", { name: "Access" }).getAttribute("aria-current")).toBe("step")
+})
+
 test("each control sets its field: a radio, the number's buttons, a date, a text area and a switch", async () => {
   const bridge = await openWebPage("content.html", "content-demo.ts")
   await on(bridge, "input", "Email", "setValue", "grace@example.com")

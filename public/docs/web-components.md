@@ -1,13 +1,13 @@
 # UISet for Web Components
 
-UISet's skins, tokens and base styles dress **UI SDK's own custom elements**, the same 55
+UISet's skins, tokens and base styles dress **UI SDK's own custom elements**, the same 56
 components the React registry wraps, because both carry the same `data-slot` attributes.
 So a page in plain HTML, Vue, Svelte or Solid gets UISet's look and themes from one
 stylesheet, and UISet's own primitives register as `<uiset-*>` elements. [Vue](./vue.md) and
 [Svelte](./svelte.md) have guides of their own, each tested in a real app.
 
 ```bash
-npm install @uiset/web @ui-sdk/web@0.1.0-beta.20 @ui-sdk/core@0.1.0-beta.20
+npm install @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 The package is one module (`@uiset/web`), one stylesheet (`@uiset/web/uiset.css`) and
@@ -1068,7 +1068,7 @@ components, which are already elements here (`ui-*`, dressed by `uiset.css`); UI
 pieces without behavior (badge, alert, card, item and description lists, breadcrumbs,
 skeleton, spinner, kbd) are classes in the same stylesheet.
 
-The three small parts with behavior of their own are elements too:
+The three small parts with behavior of their own are elements too (the stepper on UI SDK's):
 
 ```html
 <uiset-search-field label="Search mail" placeholder="Search mail…" shortcut="/"></uiset-search-field>
@@ -1083,9 +1083,12 @@ The three small parts with behavior of their own are elements too:
 - `<uiset-copy-button>` copies `value`, announces "Copied" and shows it for a moment, or
   "Couldn't copy" when the browser refuses. `full-label` is a fuller name where several share
   a page, like "Copy app.tsx"; start it with the visible label.
-- `<uiset-stepper>` takes `steps` (`{ value, label, description? }`) and `value`; choosing a
-  step sets `value` and fires `valuechange`. With `linear` (on unless `linear="false"`),
-  later steps wait until the current one is reached.
+- `<uiset-stepper>` draws `steps` (`{ value, label, description?, disabled?, completed? }`)
+  in UI SDK's `<ui-stepper>`: one tab stop, arrow keys between the steps, a check and
+  "(done)" on a done step. Choosing a step sets `value` and fires `valuechange`. With
+  `linear` (on unless `linear="false"`), people reach the steps before the current one and
+  the next one. To lay out the parts yourself, use `<ui-stepper>` and its parts: the skin
+  dresses them too.
 
 ## Tests
 

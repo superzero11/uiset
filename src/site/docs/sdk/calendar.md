@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -25,7 +25,7 @@ Props and callbacks are the same as below, as React props.
 - `pageBy?` (`"month" | "page"`): Whether Previous, Next and keys turn one month, or all the months shown.
 - `locale?` (`string`): The language of the names and labels. Defaults to the page's `lang`, then the browser's.
 - `weekStartsOn?` (`number`): The first day of the week, 0 for Sunday. Defaults to the locale's.
-- `weekdayFormat?` (`"long" | "narrow" | "short"`): How weekday headers are written.
+- `weekdayFormat?` (`"long" | "narrow" | "short" | "two-letter"`): How weekday headers are written: "S", "Sun", "Sunday", or "Su" with `two-letter`. Where two letters would repeat, like when every short name starts the same, `two-letter` shows the short names.
 - `monthFormat?` (`"long" | "narrow" | "short"`): How month names are written, in the heading and the month select.
 - `fixedWeeks?` (`boolean`): Whether every month shows six weeks, so the calendar doesn't change height.
 - `showOutsideDays?` (`boolean`): Whether the days of the months before and after show at the edges.
@@ -222,6 +222,7 @@ The grid has one Tab stop: the selected date when visible, otherwise today, othe
 - Unavailable dates can be focused but not selected.
 - In multiple mode, presses toggle dates.
 - In range mode, two presses pick a range, previewed in between.
+- In range mode, the preview goes back to the focused day once the pointer leaves the days.
 - In range mode, keys preview the end and Escape drops the start.
 - A range keeps to its fewest and most days, and keeps its start.
 - Two months show side by side, and focus moves between them without turning.
@@ -238,6 +239,10 @@ The grid has one Tab stop: the selected date when visible, otherwise today, othe
 - They show the first month shown and turn the calendar, with the select-change reason.
 - Years run from min to max, and months past them are disabled.
 - They follow the page's language.
+
+**Web.css**
+
+- A header wrapped around Previous, the heading and Next keeps them in one row, with …. Web components only.
 
 Runs in React, Vue and web components.
 

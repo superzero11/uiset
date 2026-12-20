@@ -2,9 +2,9 @@ import type { JSX } from "@solidjs/web"
 import { announce } from "@ui-sdk/core"
 import { Avatar, AvatarFallback, AvatarImage } from "@ui-sdk/solid/avatar"
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/solid/collapsible"
-import { Toggle, ToggleGroup, createToggleGroupController } from "@ui-sdk/solid/toggle"
+import { Toggle, ToggleGroup } from "@ui-sdk/solid/toggle"
 import { Toolbar, ToolbarButton } from "@ui-sdk/solid/toolbar"
-import { createEffect, createSignal, For, onSettled, Show, untrack } from "solid-js"
+import { createSignal, For, onSettled, Show } from "solid-js"
 import { Button } from "./button"
 import { createScrollAreaController, ScrollBox } from "./scroll-area"
 import { actionName } from "../../registry/uiset/ui/chat/opening"
@@ -137,27 +137,6 @@ function ChatMessageActions(props: {
     return () => watch.disconnect()
   })
   const named = (action: string) => actionName(action, props.text ?? shown())
-  // UI SDK's Solid ToggleGroup tears (EFFECT_RELAY_TEAR, vercel-labs/ui#1672) when its `value`
-  // is controlled and a toggle's props read the same signal, as these labels read their
-  // message (still on beta.23, 2026-12-01). So the group keeps its own value and the page's
-  // `feedback` reaches it through its controller, only when the two differ.
-  const group = createToggleGroupController<string>()
-  // A change the page made isn't reported back to it.
-  let applying = false
-  createEffect(
-    () => props.feedback ?? null,
-    (feedback) => {
-      // Untracked: this follows the page's value, not the group's own.
-      untrack(() => {
-        // No group on the page (no onFeedbackChange) has nothing to show.
-        const now = group.getValue() as string[] | undefined
-        if (!now || (now[0] ?? null) === feedback) return
-        applying = true
-        group.setValue(feedback ? [feedback] : [])
-        applying = false
-      })
-    },
-  )
   return (
     <Toolbar ref={(el: HTMLDivElement) => (toolbar = el)} aria-label={props.label ?? named("Actions")} class="chat-actions">
       <Show when={props.text !== undefined}>
@@ -183,11 +162,8 @@ function ChatMessageActions(props: {
         {(change) => (
           <ToggleGroup
             aria-label={named("Feedback")}
-            controller={group}
-            defaultValue={props.feedback ? [props.feedback] : []}
-            onValueChange={(value) => {
-              if (!applying) change()((value[0] as Feedback) ?? null)
-            }}
+            value={props.feedback ? [props.feedback] : []}
+            onValueChange={(value) => change()((value[0] as Feedback) ?? null)}
           >
             <Toggle value="good" aria-label={named("Good response")}>
               <Icon path={icons.up} />

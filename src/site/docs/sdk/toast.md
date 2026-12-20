@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -12,7 +12,7 @@
 - `priority?` (`"assertive" | "polite"`): How screen readers announce it: `"polite"` waits for a pause, `"assertive"` interrupts.
 - `action?` (`ToastAction<Content>`): A button that does something, like Undo.
 - `cancel?` (`ToastCancel<Content>`): A button that dismisses it, like Cancel.
-- `dismissible?` (`boolean`): Whether the user can dismiss it: swiping, Escape and Close parts. Timers and `dismiss()` still close it.
+- `dismissible?` (`boolean`): Whether the user can dismiss it by swiping or pressing Escape. Its Close parts, timers and `dismiss()` still close it.
 - `data?` (`unknown`): Anything else, for your own rendering, like an avatar.
 - `onDismiss?` (`((details: ToastDismissDetails) => void)`): Runs when it closes, with why. Calling `details.cancel()` keeps it.
 
@@ -34,8 +34,10 @@
 - `side?` (`"bottom" | "top"`): The edge of the viewport it sits on. Swiping toward it dismisses a toast.
 - `align?` (`"center" | "end" | "start"`): Where along that edge. `"start"` and `"end"` follow the writing direction, and swiping toward them dismisses too.
 - `maxVisible?` (`number`): How many toasts show at once. Older ones wait, with their timers stopped, until there's room.
-- `expanded?` (`boolean`): Whether the stack is always expanded. Otherwise it expands while the pointer or focus is in it.
+- `expanded?` (`boolean`): Whether the stack is always expanded. Otherwise it expands while the pointer or keyboard focus is in it.
 - `shortcut?` (`string | null`): The key that moves focus into the region and back, like `"F6"` or `"alt+t"`. `null` turns it off.
+- `pauseOnHover?` (`boolean`): Whether the pointer resting on the region pauses its toasts' timers. Focus in the region always does.
+- `pauseOnWindowBlur?` (`boolean`): Whether the window losing focus, like to another app, pauses the timers. A hidden page always does.
 - `pendingAnnouncement?` (`string`): What screen readers hear once a toast's action or close button has been pending for a second, so a slow action doesn't pass in silence. Set it in the page's language. An empty string says nothing.
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
 
@@ -47,6 +49,10 @@
 ### ToastClose
 
 - `action?` (`((event: Event | undefined, details: ToastActionDetails) => unknown)`): Runs before the toast closes. A returned Promise keeps it open and the button pending until it settles. `details.source` says how it was pressed, for changes made after an `await`.
+
+### ToastProgress
+
+Runs out with the toast's timer. Renders a `div`, and nothing for a toast that stays until it's dismissed.
 
 ### Confirm
 
@@ -70,12 +76,17 @@
 - `index` (`number`): Its place in the stack, 0 for the newest.
 - `front` (`boolean`): Whether it's the newest, on top of a collapsed stack. A closing toast keeps it.
 - `expanded` (`boolean`): Whether the stack is expanded.
+- `paused` (`boolean`): Whether its timer is paused: the pointer or keyboard focus is in the region, the page or its window is away, it's being swiped, or one of its actions is pending. Never for a toast that stays until it's dismissed.
 - `leaving` (`boolean`): Whether it's animating out.
 
 `ToastAction` and `ToastClose`:
 
 - `pending` (`boolean`): Whether a Promise its handler returned is still running.
 - `error` (`unknown`): Why its handler failed, until it's pressed again.
+
+`ToastProgress`:
+
+- `paused` (`boolean`): Whether the bar stands still: the toast's timer is paused, or the toast is closing.
 
 ### Reasons
 
@@ -117,16 +128,19 @@ Every line below is an automated test.
 - The action runs and closes it.
 - Escape on a focused toast closes it.
 - A closing toast stays while it animates out.
+- A closing toast doesn't wait for a paused animation inside it.
 - A toast that can't be dismissed ignores Escape.
 
 **Timers**
 
 - Hovering the region pauses its timers, and leaving resumes them.
+- With pauseOnHover off, hovering the region doesn't pause its timers.
 - Focus in the region pauses its timers.
 
 **Keyboard**
 
 - F6 moves focus to the newest toast, and again back where it was.
+- F6 from nowhere moves focus to the newest toast, and again back to the page.
 - The shortcut is configurable.
 - The region names its shortcut.
 - When the focused toast closes, focus goes to the next one, then back where it was.
@@ -163,6 +177,7 @@ Every line below is an automated test.
 **More pausing and keys**
 
 - The window losing focus pauses timers, and getting it back resumes them.
+- With pauseOnWindowBlur off, the window losing focus doesn't pause timers.
 - F6 does nothing while there are no toasts, so the browser keeps it.
 - A toast on the top edge swipes up, and a swipe down snaps back.
 
@@ -180,6 +195,10 @@ Also tested:
 
 **Pausing**
 
+- --toast-duration on a toast is how long it shows, and one that stays has none.
+- An update gives a toast its new --toast-duration.
+- An update that stops a toast being dismissed keeps its --toast-duration.
+- A toast has data-paused while focus is in the region, and one that stays never has.
 - A hidden page pauses timers.
 - Pause reasons hold separately: getting the window back doesn't resume while focus is in the region.
 

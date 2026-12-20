@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -104,6 +104,9 @@ Runs in React, Vue and web components.
 In a form:
 
 - The form submits every checked control's name and value.
+- Hidden form inputs add no overflow to the scroller around a scroll area.
+- Right-to-left hidden form inputs add no overflow to a left-to-right scroller around a scroll area.
+- Hidden form inputs stay inside their containing block.
 - Unchecked controls submit nothing.
 - A checkbox outside the form joins it with the form attribute.
 - Required controls block submission.

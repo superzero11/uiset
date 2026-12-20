@@ -41,7 +41,8 @@ agents can't see; the bridge always reports the whole page.
 Errors, which lower the score:
 
 - **`unnamed`**: a component the bridge lists has no name, so no step can find it. Give it a
-  label part or `aria-label`, or `aria-hidden="true"` if it's decoration.
+  label part or `aria-label`, or `aria-hidden="true"` if it's decoration. The bridge leaves
+  out an empty one, with no name, state or actions, like an unnamed avatar.
 - **`ambiguous`**: a name finds more than one component, so a step by that name fails. A name
   matches every name holding its words: "Region" finds "Revenue by region". Give each a name
   with a word the others lack. A closed tooltip, menu or dialog takes its trigger's name:

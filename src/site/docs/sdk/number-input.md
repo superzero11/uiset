@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -154,6 +154,10 @@ Every line below is an automated test.
 - A canceled change keeps the value.
 - A controlled field follows its value.
 - Reads and writes the locale's format.
+
+**Web.css**
+
+- A field without step buttons fills its group, and one with them stays a stepper. Web components only.
 
 Runs in React, Vue and web components.
 

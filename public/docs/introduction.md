@@ -13,7 +13,7 @@ npx shadcn@latest add @uiset/uiset
 
 [UI SDK](https://ui-sdk.dev) moved the hard part of UI into reusable behaviors: arrow keys,
 focus, selection, dismissal, popups, drag and drop, and the ARIA that goes with them. Its
-55 components are built from those behaviors, and its agent bridge lets AI agents read a
+56 components are built from those behaviors, and its agent bridge lets AI agents read a
 page and work its controls without screenshots.
 
 Two things it leaves to you:
@@ -29,7 +29,7 @@ the same parts, the same names, the same keyboard and agent support.
 
 | What | How many | What it gives you |
 | ---- | -------- | ----------------- |
-| [Components](/components) | 55, plus 31 app parts | Every UI SDK component, styled; and the app frame, data display, form, list and motion parts (sidebar layout, page header, cards, tables, badges, stats, alerts, a stepper, code blocks, inline edit, a tag input, a phone input, input masks, uploads, a sortable list and tree, a number ticker, a text reveal, Thinking, a crossfade) |
+| [Components](/components) | 56, plus 30 app parts | Every UI SDK component, styled; and the app frame, data display, form, list and motion parts (sidebar layout, page header, cards, tables, badges, stats, alerts, a stepper, code blocks, inline edit, a tag input, a phone input, input masks, uploads, a sortable list and tree, a number ticker, a text reveal, Thinking, a crossfade) |
 | [Kits](/kits) | 12 | Chat, rich text, data grid, charts, board, scheduler, canvas, IDE, mobile, terminal, Studio and the Agent Console |
 | [Templates](/templates) | 10 | Whole pages: auth, dashboard, settings, admin, inbox, chat app, project board, calendar, pricing, IDE |
 | [Themes](/themes) | 5 skins | Base, Blueprint, Studio, Phosphor and Ink, plus a [generator](/themes/generator) for your own |
@@ -58,7 +58,7 @@ included (the kits and templates). See [Coming from shadcn/ui](./migrate-from-sh
 
 ## Status
 
-UI SDK is in public beta (`0.1.0-beta.20`), and UISet pins that exact version. Every item is
+UI SDK is in public beta (`0.1.0-beta.26`), and UISet pins that exact version. Every item is
 tested for accessibility in every skin and theme, for keyboard use, for agent use, and for
 a clean install into a new app. Expect API changes until UI SDK reaches 1.0; the
 [roadmap](./roadmap.md) says what's next.

@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -6,7 +6,7 @@ Props and callbacks are the same as below, as React props.
 
 ### NavigationMenu
 
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `value?` (`T | null`): The open item's value. Pass it to control the menu. `null` closes every panel.
 - `defaultValue?` (`T | null`): The item open at first, when uncontrolled.
 - `onValueChange?` (`((value: T | null, details: ChangeDetails<NavigationMenuValueChangeReason>) => void)`): Runs when an item wants to open or the open one to close. `details.reason` says why, and `details.cancel()` stops it.
@@ -36,7 +36,7 @@ Props and callbacks are the same as below, as React props.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 - `keepMounted?` (`boolean`): Whether the content stays in the page, hidden, while its item is closed, so crawlers and the server's HTML have it. Closed content stays in its item; it moves into the viewport when it opens.
 - `hiddenUntilFound?` (`boolean`): Whether closed content stays findable with `hidden="until-found"`, so find in page opens its item. Implies `keepMounted`.
 
@@ -58,7 +58,7 @@ Props and callbacks are the same as below, as React props.
 - `collisionPadding?` (`number`): Space to keep from the viewport edges, in pixels.
 - `arrowPadding?` (`number`): Space to keep between the arrow and the popup's corners, in pixels.
 - `anchor?` (`string | Anchor | null`): Positions the popup against this instead of its trigger: an element, a CSS selector, a point like `{ x, y }`, or anything with `getBoundingClientRect()`. It's read on every check, so it can move. A controller's `open({ anchor })` wins for that open.
-- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups stay inside their parent.
+- `container?` (`DocumentFragment | Element | null`): Renders the popup into this element instead of in place, like a container inside a shadow root or an iframe. On web components, a CSS selector. Nested popups render into it too, unless they set their own.
 
 `NavigationMenuList` takes no props of its own.
 
@@ -174,7 +174,7 @@ Every line below is an automated test.
 - Moving to another trigger while a panel is open switches at once.
 - Moving along the bar to another trigger switches before the pointer rests.
 - Crossing another trigger on the way to the open panel keeps the panel.
-- Resting on another trigger on the way to the open panel switches to it.
+- Resting on another trigger on the way to the open panel switches to it after 100ms.
 - Moving the pointer away closes the panel after its close delay.
 - Moving the pointer into the panel keeps it open.
 - Opening on hover leaves focus where it was.
@@ -270,6 +270,7 @@ Beyond the pattern's baseline:
 
 - Each panel opens as its own popup below its trigger.
 - Panels switch, close on Escape and return focus like with one.
+- Moving the pointer to another trigger leaves focus on the page.
 
 **Motion**
 

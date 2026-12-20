@@ -351,8 +351,12 @@ function viewOf(el: HTMLElement, instance: Instance): View {
     // A step on the way has problems: they show, and the steps show where the form is.
     const stay = () => (stepper.value = String(view.instance.get().step))
     try {
-      const moved = view.instance.api.goTo(Number((event as CustomEvent<{ value: string }>).detail.value), event)
-      if (moved instanceof Promise) moved.catch(stay)
+      // The next step goes through Next, which shows what's missing; earlier ones are free.
+      const target = Number((event as CustomEvent<{ value: string }>).detail.value)
+      const api = view.instance.api
+      const moved = target === view.instance.get().step + 1 ? api.next(event) : api.goTo(target, event)
+      if (moved instanceof Promise) moved.then((ok) => ok || stay(), stay)
+      else if (!moved) stay()
     } catch {
       stay()
     }

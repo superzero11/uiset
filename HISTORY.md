@@ -3429,3 +3429,30 @@ vercel-labs/ui#905 (2026-11-19).
   the shadcn base check; Next takes rich text tables, a lightbox and gallery, and a
   notification center and activity feed from the ideas backlog (three signals each), after
   the data grid's filters.
+- 2026-12-20 — **UI SDK beta.26, and the stepper on UI SDK's Stepper** (the move, first part).
+  Pins at beta.26 in package.json, `@uiset/web`'s peers (and so `@uiset/solid`'s), the docs
+  and the README badge. Typecheck clean; six unit tests failed and were fixed: jsdom has no
+  `Element.scrollTo` (beta.26 popups call it) or `matchMedia` (stubbed in tests/unit/setup.ts);
+  the agent snapshot now leaves out an empty component (186f748), so agent-check's `unnamed`
+  test uses an unnamed Progress instead of an avatar, and the docs say so; and UI SDK's new
+  Stepper made `stepper` one of its components. Workarounds: the Solid chat's ToggleGroup
+  controller is gone (#1672 fixed in beta.24; no `EFFECT_RELAY_TEAR` pressing it in Chrome);
+  `shell/rearm-end.ts` stays (#927 was closed unfixed, pending a failing spec). The stepper is
+  UI SDK's parts now, styled in base.css by `data-slot` (moved from shell.css), its parts
+  exported, with UISet's `steps` shorthand kept in React, Solid and `<uiset-stepper>` (now on
+  `<ui-stepper>`): a done step's title says "(done)", and the mark's number is `aria-hidden`
+  so an agent lists the steps by title (with the number showing, UI SDK's agent labels them
+  "1", "2", "3", as its own demo would: worth an upstream note). Two things found in the
+  browser: UI SDK drops a press released outside the trigger's box, so a hit area stretched
+  over the title only focused (the mark alone takes the press, as in UI SDK's design); and a
+  linear stepper reaches the next step, where the schema form's forward `goTo` throws, so a
+  press on the next step goes through `next()` and shows what's missing; `<uiset-stepper>`
+  cancels UI SDK's change (it fires `valuechange` before applying it) when the page puts its
+  step back. Counts: 56 UI SDK components and 30 app parts. A part's page title no longer
+  says "UI SDK component, styled". Checked: 1,665 unit tests, both typechecks, lint; in Chrome
+  the schema form specs (11), the web schema form, frameworks and built specs (20) and the
+  control sweep of the changed pages; axe on the stepper in ten looks in React, Web
+  Components and Solid, no violations; screenshots of all thirty. Mutations: the number shown
+  (the agent test fails), `goTo` for the next step (an unhandled error fails the run), the web
+  cancel removed (the web test fails). Left in the move: UI SDK's new toast progress, dialog
+  viewport, menu arrow and select scroll arrows in every skin, and the behaviour checks.

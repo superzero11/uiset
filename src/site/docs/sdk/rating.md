@@ -1,4 +1,4 @@
-<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.20, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
+<!-- From UI SDK's docs (@ui-sdk/react 0.1.0-beta.26, Apache-2.0). Written by scripts/docs.mjs; don't edit. -->
 
 ## API Reference
 
@@ -18,6 +18,7 @@ Props and callbacks are the same as below, as React props.
 - `name?` (`string`): The name the score submits under. Without one, the rating submits nothing.
 - `form?` (`string`): The id of a form to belong to, when the rating isn't inside that form.
 - `loop?` (`boolean`): Whether arrow keys wrap from the last star to the first.
+- `previewOnHover?` (`boolean`): Whether a pointer over the stars previews the score it would pick.
 - `getValueLabel?` (`((value: number, max: number) => string)`): Names a score, for each star's radio and for a read-only rating.
 - `controller?` (`{ getValue: () => number | null; setValue: (value: number | null, details?: RatingChangeOptions) => boolean; focus: () => void; }`): Sets the score from anywhere. Create one with `createRatingController()`.
 - `debug?` (`boolean`): Logs every state change with its reason to the console, in development builds.
@@ -56,7 +57,7 @@ Create one with `createRatingController()` and pass it as `controller`.
 Every write method takes an optional `{ reason, event }`, runs the change callback like a press, and returns `false` when the change is canceled.
 
 - `getValue()` (`() => number | null`): The score, or `null` before anyone rates.
-- `setValue(value, details?)` (`(value: number | null, details?: RatingChangeOptions | undefined) => boolean`): Sets the score, as a user would. Disabled and read-only ratings ignore it.
+- `setValue(value, details?)` (`(value: number | null, details?: RatingChangeOptions | undefined) => boolean`): Sets the score, as a user would. Disabled and read-only ratings ignore it, and it returns false for a score no star has.
 - `focus()` (`() => void`): Moves focus to the checked star, or the first one.
 
 ### Events
@@ -107,6 +108,10 @@ Every line below is an automated test.
 
 - A read-only rating is one image, named by its label, that shows any score.
 - A read-only rating holds nothing focusable, as an image must.
+
+**In a field**
+
+- A read-only rating in a field is named by the field's label.
 
 **Forms**
 

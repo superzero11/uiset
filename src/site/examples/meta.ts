@@ -419,7 +419,7 @@ const groups: [string, ExampleMeta[]][] = [
       {
         slug: "stepper",
         title: "Stepper",
-        parts: "Stepper (Button, aria-current=step)",
+        parts: "Stepper, StepperList, StepperItem, StepperTrigger, StepperTitle",
         items: ["stepper"],
       },
       {

@@ -686,8 +686,8 @@
   },
   "peerDependencies": {
     "@solidjs/web": "^2.0.0",
-    "@ui-sdk/core": "0.1.0-beta.20",
-    "@ui-sdk/solid": "0.1.0-beta.20",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/solid": "0.1.0-beta.26",
     "shiki": "^4.6.0",
     "solid-js": "^2.0.0"
   },
@@ -706,8 +706,8 @@
   },
   "devDependencies": {
     "@solidjs/web": "2.0.3",
-    "@ui-sdk/core": "0.1.0-beta.20",
-    "@ui-sdk/solid": "0.1.0-beta.20",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/solid": "0.1.0-beta.26",
     "shiki": "4.6.0",
     "solid-js": "2.0.3"
   },

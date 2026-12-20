@@ -37,8 +37,8 @@
     "prepublishOnly": "cd .. && pnpm web:build"
   },
   "peerDependencies": {
-    "@ui-sdk/core": "0.1.0-beta.20",
-    "@ui-sdk/web": "0.1.0-beta.20",
+    "@ui-sdk/core": "0.1.0-beta.26",
+    "@ui-sdk/web": "0.1.0-beta.26",
     "shiki": "^4.6.0"
   },
   "peerDependenciesMeta": {
