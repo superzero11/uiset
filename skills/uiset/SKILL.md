@@ -40,9 +40,9 @@ import { UISet } from "@/components/ui/uiset"
   there with `--overwrite`. Add `"registries": { "@uiset": "https://uiset.dev/r/beside/{name}.json" }`
   to `components.json` instead: the same commands then put every UISet file in
   `components/uiset/`, imported as `@/components/uiset/<item>` (docs/installation.md, "Beside
-  shadcn/ui's components"). There, wrap only the parts made of UISet in `<UISet>`: inside a
-  root, UISet styles every UI SDK component, shadcn/ui's too, and their looks mix (Base turns
-  shadcn/ui's outline button text white). A page can have many roots.
+  shadcn/ui's components"). Wrapping the whole app is fine: inside a root shadcn/ui's
+  components keep their look, with UI SDK's defaults where their classes leave gaps; wrap only
+  UISet's parts to keep them exact. UISet's styles never reach outside its roots.
 
 - `skin`: `base` (adopts the page's shadcn theme, or `keyColor={{ l, c, h }}`),
   `blueprint`, `studio`, `phosphor` or `ink`. Themed skins name fonts to load (see

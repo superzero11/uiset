@@ -2,10 +2,14 @@ import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { expect, test } from "vitest"
 import { noImportant } from "../../scripts/lint/rules/code.ts"
+import { SDK_CSS } from "../../scripts/sdk-css.ts"
 
+// UISet's own CSS: sdk.css is UI SDK's web.css, copied by scripts/sdk-css.ts, and base.css
+// overrides what these rules forbid in it.
 const cssFiles = (dir: string): string[] =>
   readdirSync(dir).flatMap((name) => {
     const path = join(dir, name)
+    if (path === SDK_CSS) return []
     return statSync(path).isDirectory() ? cssFiles(path) : path.endsWith(".css") ? [path] : []
   })
 

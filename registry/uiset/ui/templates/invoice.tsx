@@ -66,7 +66,7 @@ function InvoiceTemplate({ invoice: given, locale = "en-IE", now = new Date(), p
         </div>
         <div className="invoice-actions">
           {open && payHref && (
-            <a href={payHref} className="invoice-pay-link" data-slot="button">
+            <a href={payHref} className="invoice-pay-link" data-slot="button" data-variant="solid">
               Pay {money.format(totals.total)} by card
             </a>
           )}

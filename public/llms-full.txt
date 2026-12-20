@@ -309,8 +309,9 @@ export function App() {
 }
 ```
 
-With a shadcn/ui theme on the page, the base skin uses its colors and radius. Without one,
-it's black and white; for a color, pass `keyColor={{ l: 0.5, c: 0.19, h: 268 }}` or make a theme in the
+Every UISet and UI SDK component inside a root takes the skin, and nothing outside it does:
+UISet's styles, UI SDK's default look included, stay in its roots. With a shadcn/ui theme
+on the page, the base skin uses its colors and radius. Without one, it's black and white; for a color, pass `keyColor={{ l: 0.5, c: 0.19, h: 268 }}` or make a theme in the
 [theme generator](/themes/generator).
 
 ### With Tailwind CSS
@@ -379,11 +380,12 @@ import { UISet } from "@/components/uiset/uiset"
 import { DataGrid } from "@/components/uiset/data-grid"
 ```
 
-Wrap the parts made of UISet in `<UISet>`, not the whole app. Inside a root, UISet styles
-every UI SDK component, and shadcn/ui's are UI SDK components too: the two looks mix, and in
-Base shadcn/ui's outline button loses its text color. A page can have as many roots as it
-needs. With shadcn/ui's theme on the page, the base skin takes its colors and radius, so the
-two still look like one app.
+You can wrap the whole app. shadcn/ui's components are UI SDK components too, and inside a
+root they keep their own look: UISet leaves a button that brings its own classes alone, and
+where their classes leave something unset, UI SDK's defaults fill it (a pointer cursor, a
+slider's height, tab spacing). To keep them exactly as shadcn/ui draws them, wrap only the
+parts made of UISet; a page can have as many roots as it needs. With shadcn/ui's theme on the
+page, the base skin takes its colors and radius, so the two look like one app.
 
 ```tsx
 <header>
@@ -768,7 +770,8 @@ The package is one module (`@uiset/web`), one stylesheet (`@uiset/web/uiset.css`
 their type declarations. In this repo, `pnpm web:build` makes all three in `web/dist/`.
 
 UI SDK is a peer: import the UI SDK components you use from `@ui-sdk/web/<component>`.
-`uiset.css` already includes UI SDK's `web.css`. `uiset.js` is about 126 KB gzipped with
+`uiset.css` already includes UI SDK's `web.css`, kept inside `<uiset-root>` like the rest of
+it: nothing outside a root takes UI SDK's look. `uiset.js` is about 126 KB gzipped with
 every kit and `uiset.css` 40 KB; the chat's markdown parser (53 KB) loads only when a chat
 first draws an answer. The page templates aren't in the build: they're pages to copy, each
 with its own small script. Install `shiki` too for colored code in chats; without it, code
@@ -4158,10 +4161,10 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
 viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 
-**Beside shadcn/ui's components: done (2026-12-20).** shadcn/ui ships UI SDK as a base, and
-41 of UISet's items share a file name with its components. A second address puts UISet in
-`components/uiset/` beside them, checked in a fresh `shadcn init --base ui-sdk` app with
-every item of both. Ten items no longer fail a Vite app's strict typecheck. M
+**Beside shadcn/ui's components: done (2026-12-20).** A second address puts UISet in
+`components/uiset/`, clear of shadcn/ui's 41 same-named files, checked in a fresh `shadcn init
+--base ui-sdk` app. UISet's styles stay in its roots and leave shadcn/ui's buttons alone, and
+ten items pass a Vite app's strict typecheck. M
 
 **Tests through the agent bridge, in place.** 1,666 behavior tests through UI SDK's bridge;
 Chrome 1,396 in the 0.9.0 run; in 0.8.0's, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M

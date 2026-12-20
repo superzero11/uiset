@@ -7,7 +7,8 @@ import { facts } from "../../src/site/facts.ts"
 import pkg from "../../package.json"
 
 const pinned = pkg.dependencies["@ui-sdk/react"]
-import { currentUiSdk, installVersions, kitInstall, kitLive, skinSchemes, statedCounts, whatsNewCurrent } from "../../scripts/lint/rules/facts.ts"
+import { currentUiSdk, installVersions, kitInstall, kitLive, sdkCssFresh, skinSchemes, statedCounts, whatsNewCurrent } from "../../scripts/lint/rules/facts.ts"
+import { scopedSdkCss } from "../../scripts/sdk-css.ts"
 import { landingRecorded, roadmapFresh, roadmapShape, singlePlan } from "../../scripts/lint/rules/plan.ts"
 import { docsAheadOfNpm } from "../../scripts/lint/rules/release.ts"
 import { solidPackage, solidParity } from "../../scripts/lint/rules/solid.ts"
@@ -169,6 +170,14 @@ describe("code rules", () => {
     expect(currentUiSdk.checkRepo(stale)).toEqual([expect.objectContaining({ path: "src/site/pages/home.tsx", line: 1 })])
     const fresh = repo({ "package.json": pkg, "src/site/pages/home.tsx": `title: "On UI SDK beta.10"`, "docs/installation.md": "@ui-sdk/web@0.1.0-beta.5" })
     expect(currentUiSdk.checkRepo(fresh)).toEqual([])
+  })
+  test("content/sdk-css catches a scoped copy of UI SDK's web.css that no longer matches the pinned one", () => {
+    const web = `@layer ui-sdk {\n  :where(:root, :host) {\n    --ui-radius: 0;\n  }\n  [data-slot] {\n    cursor: pointer;\n  }\n}\n`
+    const files = { "package.json": "{}", "node_modules/@ui-sdk/core/package.json": `{ "version": "0.1.0-beta.27" }`, "node_modules/@ui-sdk/core/dist/web.css": web }
+    const stale = repo({ ...files, "registry/uiset/ui/uiset/sdk.css": "/* beta.26's copy */" })
+    expect(sdkCssFresh.checkRepo(stale)).toEqual([expect.objectContaining({ path: "registry/uiset/ui/uiset/sdk.css", rule: "content/sdk-css" })])
+    const fresh = repo({ ...files, "registry/uiset/ui/uiset/sdk.css": scopedSdkCss(web, "0.1.0-beta.27") })
+    expect(sdkCssFresh.checkRepo(fresh)).toEqual([])
   })
   test("content/skin-schemes catches a blanket light-and-dark claim, a wrong Scheme cell and a theme doc that leaves a skin out", () => {
     const skins = {

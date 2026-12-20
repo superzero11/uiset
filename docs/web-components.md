@@ -14,7 +14,8 @@ The package is one module (`@uiset/web`), one stylesheet (`@uiset/web/uiset.css`
 their type declarations. In this repo, `pnpm web:build` makes all three in `web/dist/`.
 
 UI SDK is a peer: import the UI SDK components you use from `@ui-sdk/web/<component>`.
-`uiset.css` already includes UI SDK's `web.css`. `uiset.js` is about 126 KB gzipped with
+`uiset.css` already includes UI SDK's `web.css`, kept inside `<uiset-root>` like the rest of
+it: nothing outside a root takes UI SDK's look. `uiset.js` is about 126 KB gzipped with
 every kit and `uiset.css` 40 KB; the chat's markdown parser (53 KB) loads only when a chat
 first draws an answer. The page templates aren't in the build: they're pages to copy, each
 with its own small script. Install `shiki` too for colored code in chats; without it, code

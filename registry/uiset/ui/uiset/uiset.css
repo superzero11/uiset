@@ -2,8 +2,9 @@
 
 /* UI SDK's own styles, under UISet's base rules. Nested here rather than in the page-wide
    ui-sdk layer, which UI SDK puts first in the page, so a reset like Tailwind's can't outrank
-   them (see layers.ts). */
-@import "@ui-sdk/core/web.css" layer(uiset.base.sdk);
+   them (see layers.ts). sdk.css is UI SDK's web.css scoped to UISet's roots, so it leaves the
+   rest of the page alone: shadcn/ui's components beside UISet, the app's own links. */
+@import "./sdk.css" layer(uiset.base.sdk);
 @import "./tokens.css" layer(uiset.tokens);
 @import "./base.css" layer(uiset.base);
 @import "./skins/base.css" layer(uiset.skin);

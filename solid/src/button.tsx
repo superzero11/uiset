@@ -9,7 +9,9 @@ type ButtonProps = ComponentProps<typeof ButtonRoot> & {
 }
 
 function Button(props: ButtonProps) {
-  return <ButtonRoot data-variant={props.variant && props.variant !== "solid" ? props.variant : undefined} {...omit(props, "variant")} />
+  // base.css leaves a button with a class and no variant alone: that's someone else's, like
+  // shadcn/ui's beside UISet. So a solid one of ours names its variant when it has a class.
+  return <ButtonRoot data-variant={props.variant && props.variant !== "solid" ? props.variant : props.class ? "solid" : undefined} {...omit(props, "variant")} />
 }
 
 type ButtonClick = NonNullable<ComponentProps<typeof ButtonRoot>["onClick"]>

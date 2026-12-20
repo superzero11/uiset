@@ -10,8 +10,10 @@ type ButtonProps = React.ComponentProps<typeof ButtonRoot> & {
 }
 
 function Button({ variant = "solid", ...props }: ButtonProps) {
+  // base.css leaves a button with a class and no variant alone: that's someone else's, like
+  // shadcn/ui's beside UISet. So a solid one of ours names its variant when it has a class.
   return (
-    <ButtonRoot data-variant={variant === "solid" ? undefined : variant} {...props} />
+    <ButtonRoot data-variant={variant !== "solid" ? variant : props.className ? "solid" : undefined} {...props} />
   )
 }
 

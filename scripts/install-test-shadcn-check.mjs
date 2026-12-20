@@ -43,12 +43,27 @@ await check("UISet's base skin takes shadcn/ui's theme: the same color and radiu
   expect(theirs === ours, `shadcn/ui's button is ${theirs}, UISet's is ${ours}`)
 })
 await check("shadcn/ui's outline button, outside the root, keeps its own text color", async () => {
-  // Inside a root, UISet's solid-button rule turns it white on white (docs/installation.md).
   const [text, fill] = await shadcn
     .getByRole("button", { name: "Open shadcn/ui's dialog" })
     .evaluate((el) => [getComputedStyle(el).color, getComputedStyle(el).backgroundColor])
   const body = await page.evaluate(() => getComputedStyle(document.body).color)
   expect(text === body && text !== fill, `its text is ${text} on ${fill}; the page's text is ${body}`)
+})
+await check("the app's own link, outside the root, keeps the page's look (UI SDK's styles stay in UISet's roots)", async () => {
+  const line = await shadcn.getByRole("link", { name: "Docs" }).evaluate((el) => getComputedStyle(el).textDecorationLine)
+  expect(line === "none", `it's ${line}: UI SDK's web.css reached outside the root`)
+})
+await check("shadcn/ui's outline and ghost buttons inside the root aren't painted solid", async () => {
+  // Where shadcn/ui's classes leave something unset, UI SDK's defaults may fill it (a ghost's
+  // background): the docs say so. UISet's solid fill and its light text must not reach them.
+  const look = (button) => button.evaluate((el) => ({ text: getComputedStyle(el).color, fill: getComputedStyle(el).backgroundColor }))
+  const inside = page.getByRole("group", { name: "shadcn/ui inside UISet" })
+  const outline = await look(inside.getByRole("button", { name: "Export" }))
+  const ghost = await look(inside.getByRole("button", { name: "More" }))
+  const theirs = await look(shadcn.getByRole("button", { name: "Open shadcn/ui's dialog" }))
+  const solid = await look(uiset.getByRole("button", { name: "Publish" }))
+  expect(outline.text === theirs.text && outline.fill === theirs.fill, `outline inside is ${outline.text} on ${outline.fill}; outside it's ${theirs.text} on ${theirs.fill}`)
+  expect(ghost.text === theirs.text && ghost.fill !== solid.fill, `ghost inside is ${ghost.text} on ${ghost.fill}; UISet's solid is ${solid.text} on ${solid.fill}`)
 })
 await check("shadcn/ui's dialog opens and closes", async () => {
   await shadcn.getByRole("button", { name: "Open shadcn/ui's dialog" }).click()

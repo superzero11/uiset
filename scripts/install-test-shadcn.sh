@@ -4,7 +4,8 @@
 # the beside copy of the registry (scripts/registry-beside.ts), which puts them in
 # components/uiset/. Checks that no file of the app or of shadcn/ui's changed and that every
 # UISet file arrived, typechecks and builds with the template's own config, and checks a page
-# that uses both in Chrome (scripts/install-test-shadcn-check.mjs).
+# that uses both in Chrome (scripts/install-test-shadcn-check.mjs), shadcn/ui's buttons inside a
+# UISet root included.
 #
 #   scripts/install-test-shadcn.sh [workdir]
 set -euo pipefail
@@ -121,6 +122,7 @@ export default function App() {
   return (
     <main className="flex min-h-svh flex-col gap-6 p-6" data-items={allItems.length}>
       <section aria-label="shadcn/ui" className="flex gap-2">
+        <a href="#docs">Docs</a>
         <Button>Save</Button>
         <Dialog>
           <DialogTrigger render={<Button variant="outline" />}>Open shadcn/ui's dialog</DialogTrigger>
@@ -139,6 +141,10 @@ export default function App() {
                 <UISetDialogTitle>From UISet</UISetDialogTitle>
               </UISetDialogContent>
             </UISetDialog>
+          </div>
+          <div role="group" aria-label="shadcn/ui inside UISet" className="flex gap-2">
+            <Button variant="outline">Export</Button>
+            <Button variant="ghost">More</Button>
           </div>
           <Stepper label="Setup" steps={[{ value: "account", label: "Account" }, { value: "plan", label: "Plan" }]} defaultValue="account" />
           <DataGrid label="Orders" rows={orders} columns={columns} getRowId={(o) => o.id} height="12rem" />

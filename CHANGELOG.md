@@ -21,6 +21,25 @@ again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
   components without touching them. Checked in a fresh `shadcn init --base ui-sdk` app with
   every shadcn/ui component and every UISet item (`scripts/install-test-shadcn.sh`).
 
+### Changed
+
+- **UISet's styles stay in its roots, UI SDK's default look included.** `uiset.css` imported
+  `@ui-sdk/core/web.css`, which styles every UI SDK part on the page and plain links, `code`,
+  `hr` and `kbd`: next to UISet, shadcn/ui's components and an app's own links changed (a
+  slider 4px to 20px tall, a tooltip trigger drawn as a button, links underlined). The root now
+  ships `uiset/sdk.css`, that file scoped to `[data-uiset]`, generated from the pinned
+  `@ui-sdk/core`. UI SDK components outside a `<UISet>` are no longer styled by UISet; import
+  `@ui-sdk/core/web.css` yourself if you want UI SDK's look there. Add the root again to take
+  it, and again when you move UI SDK.
+- **A button that brings its own classes keeps its own look inside a root.** UISet painted any
+  button without a `data-variant` solid, so inside a root shadcn/ui's outline buttons lost
+  their text (white on white) and its ghost and link buttons turned solid. A `<button>` or
+  `<a>` with a class and no `data-variant` is now left alone, unless it's inside UI SDK's
+  `<ui-button>`. UISet's `Button` names its variant whenever it has a class, so nothing of
+  UISet's changes; an element you mark `data-slot="button"` yourself, with a class, needs
+  `data-variant="solid"` for the solid look. Wrapping a whole app that has shadcn/ui's
+  components in `<UISet>` is fine now.
+
 ### Fixed
 
 - **Items pass a Vite app's own typecheck.** Vite's React template (`npm create vite`) adds

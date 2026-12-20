@@ -28,7 +28,7 @@ npm install @uiset/web @ui-sdk/web@0.1.0-beta.26 @ui-sdk/core@0.1.0-beta.26
 ```
 
 With a bundler, import the stylesheet as `@uiset/web/uiset.css`. It already includes UI
-SDK's `web.css`, and styles nothing outside `<uiset-root>`. Import the UI SDK elements you
+SDK's `web.css`, and styles nothing outside `<uiset-root>`, UI SDK's look included. Import the UI SDK elements you
 use from `@ui-sdk/web/<component>`. Add `shiki` for colored code blocks in chats; without
 it they're plain.
 

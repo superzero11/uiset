@@ -625,7 +625,14 @@
   }
 }
 
-[data-uiset] :is([data-slot="button"]:not([data-variant]), [data-variant="solid"]) {
+/* A button with no variant is solid, unless it's a <button> or <a> with a class and no
+   <ui-button> around it: that one brings its own look (shadcn/ui's, beside UISet). UISet's
+   Button names its variant whenever it has a class. :where keeps the old specificity. */
+[data-uiset]
+  :is(
+    [data-slot="button"]:not([data-variant]):not(:where(:is(button, a)[class]:not(ui-button > *))),
+    [data-variant="solid"]
+  ) {
   border-color: var(--uiset-solid-border);
   background: var(--uiset-solid-bg);
   color: var(--uiset-solid-fg);

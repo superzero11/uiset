@@ -70,7 +70,7 @@ function InvoiceTemplate(props: InvoiceTemplateProps) {
         <div class="invoice-actions">
           <Show when={open() && props.payHref}>
             {(href) => (
-              <a href={href()} class="invoice-pay-link" data-slot="button">
+              <a href={href()} class="invoice-pay-link" data-slot="button" data-variant="solid">
                 Pay {money().format(totals().total)} by card
               </a>
             )}

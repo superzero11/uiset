@@ -43,8 +43,9 @@ export function App() {
 }
 ```
 
-With a shadcn/ui theme on the page, the base skin uses its colors and radius. Without one,
-it's black and white; for a color, pass `keyColor={{ l: 0.5, c: 0.19, h: 268 }}` or make a theme in the
+Every UISet and UI SDK component inside a root takes the skin, and nothing outside it does:
+UISet's styles, UI SDK's default look included, stay in its roots. With a shadcn/ui theme
+on the page, the base skin uses its colors and radius. Without one, it's black and white; for a color, pass `keyColor={{ l: 0.5, c: 0.19, h: 268 }}` or make a theme in the
 [theme generator](/themes/generator).
 
 ### With Tailwind CSS
@@ -113,11 +114,12 @@ import { UISet } from "@/components/uiset/uiset"
 import { DataGrid } from "@/components/uiset/data-grid"
 ```
 
-Wrap the parts made of UISet in `<UISet>`, not the whole app. Inside a root, UISet styles
-every UI SDK component, and shadcn/ui's are UI SDK components too: the two looks mix, and in
-Base shadcn/ui's outline button loses its text color. A page can have as many roots as it
-needs. With shadcn/ui's theme on the page, the base skin takes its colors and radius, so the
-two still look like one app.
+You can wrap the whole app. shadcn/ui's components are UI SDK components too, and inside a
+root they keep their own look: UISet leaves a button that brings its own classes alone, and
+where their classes leave something unset, UI SDK's defaults fill it (a pointer cursor, a
+slider's height, tab spacing). To keep them exactly as shadcn/ui draws them, wrap only the
+parts made of UISet; a page can have as many roots as it needs. With shadcn/ui's theme on the
+page, the base skin takes its colors and radius, so the two look like one app.
 
 ```tsx
 <header>

@@ -3549,3 +3549,36 @@ vercel-labs/ui#905 (2026-11-19).
     either answer is fine; the test passes `--overwrite` and catches a real clash by checksums.
   - The home page's FAQ said "shadcn/ui styles Radix UI"; since 2026-12-03 it styles UI SDK
     too. The FAQ and the introduction now say so, and lead with what UISet adds.
+- 2026-12-20 — **UISet's styles stay in its roots, and leave shadcn/ui's buttons alone** (the
+  owner: "Fix both", after research/shadcn-beside-styles.md measured 463 shadcn/ui parts in and
+  out of a root). Two causes, two fixes:
+  - **UI SDK's web.css was global.** `uiset.css` imported it for UISet's parts, and it styles
+    every `[data-slot]` and plain `a`, `hr`, `code`, `kbd`: on a page with UISet, 31 kinds of
+    shadcn/ui element changed outside any root, and an app's links were underlined.
+    `scripts/sdk-css.ts` writes `uiset/sdk.css` from the pinned `@ui-sdk/core`: the token
+    rule stays on `:root` (custom properties and `color-scheme` only, checked), the one
+    `@keyframes` stays global, every other rule sits in `@scope ([data-uiset])`. It refuses a
+    web.css whose shape it doesn't know. `registry:build` runs it; lint `content/sdk-css`
+    refuses a stale copy (samples in the lint tests). Measured: 1 of 890 elements changes
+    outside a root (a skeleton mid-pulse).
+  - **The solid-button rule took any button without a `data-variant`.** In Base, 97 of
+    shadcn/ui's 160 buttons changed inside a root and axe found 50 new contrast failures
+    (outline white on white, ghost and link solid). The rule now skips a `<button>` or `<a>`
+    with a class and no variant unless `<ui-button>` wraps it (Web Components' native buttons
+    sit inside one: the first version, without that, cleared the Pay and Sign in buttons, and
+    the pixel diff caught it), inside `:where()` so its specificity is as before. UISet's
+    Button writes `data-variant="solid"` when it has a class (React and Solid); the invoice
+    pay link names its variant. Measured: no button changes, 0 new contrast failures.
+  - **Checked by pixels:** 109 full pages before and after (the site's kits, templates,
+    gallery and home in Base, five in Phosphor, Studio, Blueprint and Ink; every Web
+    Components and Solid page), against a second unchanged run for noise. Everything left is
+    noise (seven pages re-shot under the new code match the old pixel for pixel) or the
+    anti-aliasing of a few rounded corners: inline code chips, Blueprint's skeleton bars, a
+    Solid checkout input, the same on every re-shoot and invisible at 1x.
+  - The shadcn/ui install check now also keeps shadcn/ui's outline button as it is inside a
+    root and its ghost button unpainted (UI SDK's default background fills what the ghost's
+    classes leave unset; the first version of the check wanted it transparent and failed), and
+    an app's own link outside a root un-underlined. Mutations: the old button rule fails the
+    first and axe; web.css for the whole page fails the second. The docs say wrapping
+    the whole app is fine (UI SDK's defaults fill what shadcn/ui's classes leave unset), the
+    Web Components README's "styles nothing outside `<uiset-root>`" is true now.
