@@ -39,7 +39,7 @@ test.describe("the Agents page demo", () => {
   test("finds the three mistakes in the form, and nothing once they're out", async ({ page }) => {
     const problems = demo(page).locator(".readiness-problems li")
     await expect(problems).toHaveCount(3)
-    await expect(problems.nth(0)).toContainText(/^Error\s*avatar c\d+ has no name/)
+    await expect(problems.nth(0)).toContainText(/^Error\s*segmented-control c\d+ has no name/)
     await expect(problems.nth(1)).toContainText('"Country" names 2 components')
     await expect(problems.nth(2)).toContainText('button "Export CSV" (in "Revenue report") isn\'t a UI SDK component')
     await demo(page).getByRole("switch", { name: "Put mistakes in the form" }).click()

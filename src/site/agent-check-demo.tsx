@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react"
 import { showAgentReadiness } from "@/registry/uiset/ui/agent-check/overlay"
 import { checkAgentReadiness, type AgentReadinessReport, type ReadinessSummary } from "@/registry/uiset/ui/agent-check/check"
-import { Avatar, AvatarFallback } from "@/registry/uiset/ui/avatar"
 import { Badge } from "@/registry/uiset/ui/badge"
 import { Button } from "@/registry/uiset/ui/button"
 import { CopyButton } from "@/registry/uiset/ui/copy-button"
 import { Field, FieldLabel, Input } from "@/registry/uiset/ui/field"
 import { Meter } from "@/registry/uiset/ui/meter"
+import { SegmentedControl, SegmentedControlItem } from "@/registry/uiset/ui/segmented-control"
 import { Icon } from "@/registry/uiset/ui/shell/icons"
 import { Switch } from "@/registry/uiset/ui/switch"
 import { UISet } from "@/registry/uiset/ui/uiset"
@@ -18,18 +18,20 @@ import { useSiteTheme } from "./shell/layout"
 // mistakes, and the real check run through the site's own agent bridge.
 
 /**
- * The form, with or without its mistakes. Each is one an agent meets and a person doesn't: an
- * avatar that reads its initials to a person but has no name for the bridge, a name inside
- * another, and a plain button the bridge doesn't list.
+ * The form, with or without its mistakes. Each is one an agent meets and a person doesn't: a
+ * period switch whose options a person reads beside the title but that has no name for the
+ * bridge, a name inside another, and a plain button the bridge doesn't list.
  */
 function RevenueReport({ mistakes }: { mistakes: boolean }) {
   return (
     <div className="readiness-form">
       <div className="readiness-heading">
         <h3>Revenue report</h3>
-        <Avatar key={mistakes ? "owner-nameless" : "owner"} {...(mistakes ? {} : { role: "img", "aria-label": "Owner: Ada Lovelace" })}>
-          <AvatarFallback>AL</AvatarFallback>
-        </Avatar>
+        <SegmentedControl key={mistakes ? "period-nameless" : "period"} defaultValue="quarter" {...(mistakes ? {} : { "aria-label": "Period" })}>
+          <SegmentedControlItem value="month">Month</SegmentedControlItem>
+          <SegmentedControlItem value="quarter">Quarter</SegmentedControlItem>
+          <SegmentedControlItem value="year">Year</SegmentedControlItem>
+        </SegmentedControl>
       </div>
       <div className="readiness-fields">
         <Field name="country">

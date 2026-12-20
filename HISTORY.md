@@ -3471,3 +3471,11 @@ vercel-labs/ui#905 (2026-11-19).
   Checked: 1,666 unit tests (the toast bar in React and Solid, with a mutation: no bar, the
   test fails), both typechecks, lint, the control sweep of the touched pages, the bar in ten
   looks (React) and on a web page.
+- 2026-12-20 — **The Agents page demo's first mistake is a nameless period switch.** The full
+  Chrome run found it: the demo planted an unnamed avatar, which beta.26's bridge no longer
+  lists (an empty component), so the check found two mistakes, not three. The form's heading
+  now has a Month, Quarter, Year segmented control, named "Period" without the mistakes and
+  nameless with them: a person reads its options beside the title, an agent has nothing to
+  call it, and axe doesn't ask a radio group for a name, so the page still passes it. The
+  heading wraps on a phone. The first run stopped after two minutes (memory pressure at warn
+  for two minutes, with six Vite servers up); the projects now run one at a time.
