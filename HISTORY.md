@@ -3415,3 +3415,17 @@ vercel-labs/ui#905 (2026-11-19).
   No earlier issue matched; #582 was the same relay in `Command`. The chat keeps its
   controller workaround until it's fixed. [#1570](https://github.com/vercel-labs/ui/issues/1570)
   was closed upstream on 2026-11-29 (PR #1571).
+- 2026-12-20 — **Plan: UI SDK beta.26 as 0.9.0, then shadcn's UI SDK base** (the owner:
+  "Start beta.26", after three weeks of the daily watch). UISet's own community was quiet
+  (11 stars, no outside issues since 11-24, `@uiset/web` about 160 downloads a week,
+  `@uiset/solid` 393 in its first month; new listings on shadcntemplates.com and UI SDK
+  Hub). Upstream moved: UI SDK went from beta.20 to beta.26 (`latest` since 12-19) and fixed
+  #1570, #1672, #780 and #928; shadcn/ui shipped UI SDK as a fourth base (shadcn-ui/ui#12942,
+  2026-12-03), so UISet's plain components now sit beside shadcn's and its kits, skins,
+  agents and templates are the difference. While UISet pins beta.20, a fresh install gets
+  beta.26 beside code tested on beta.20, and Solid 2.0.5 logs `RUN_WITH_ANCESTOR_OWNER` from
+  every `@uiset/solid` component (fixed upstream in #2008). The roadmap's Now takes the move
+  (new parts styled in every skin, UISet's stepper onto UI SDK's, fixed workarounds out) and
+  the shadcn base check; Next takes rich text tables, a lightbox and gallery, and a
+  notification center and activity feed from the ideas backlog (three signals each), after
+  the data grid's filters.
