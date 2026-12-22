@@ -4143,7 +4143,7 @@ Then hand it back to the person to review the branch.
 
 # Roadmap
 
-Updated 2026-12-20. What we're building, what comes next, and what we won't do. What
+Updated 2026-12-22. What we're building, what comes next, and what we won't do. What
 shipped is in the [changelog](https://github.com/superzero11/uiset/blob/main/CHANGELOG.md), and
 the decisions behind it in [HISTORY.md](https://github.com/superzero11/uiset/blob/main/HISTORY.md).
 Sizes: S small, M medium, L large.
@@ -4161,13 +4161,13 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
 viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 
-**Beside shadcn/ui's components: done (2026-12-20).** A second address puts UISet in
+**Beside shadcn/ui's components: ready for 0.10.0 (2026-12-22).** A second address puts UISet in
 `components/uiset/`, clear of shadcn/ui's 41 same-named files, checked in a fresh `shadcn init
 --base ui-sdk` app. UISet's styles stay in its roots and leave shadcn/ui's buttons alone, and
 ten items pass a Vite app's strict typecheck. M
 
-**Tests through the agent bridge, in place.** 1,666 behavior tests through UI SDK's bridge;
-Chrome 1,396 in the 0.9.0 run; in 0.8.0's, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M
+**Tests through the agent bridge, in place.** 1,675 behavior tests through UI SDK's bridge;
+Chrome 1,396 in the 0.10.0 run; in 0.8.0's, WebKit 1,142, Firefox 1,067 but 39 axe scans that crash it. M
 
 ## Next, in order
 

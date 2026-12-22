@@ -3,12 +3,6 @@
 // adds something adds its entry here (lint: content/whats-new).
 export const whatsNew = [
   {
-    date: "2026-11-28",
-    title: "Checkout and invoice",
-    href: "/templates/checkout",
-    what: "A checkout an agent fills and a person pays, and an invoice that writes each address as its country does, says when it's due and prints without its buttons. React and Web Components.",
-  },
-  {
     date: "2026-12-01",
     title: "UISet for Solid 2",
     href: "/docs/solid",
@@ -19,5 +13,11 @@ export const whatsNew = [
     title: "Toast timers and steppers",
     href: "/docs/components/toast",
     what: "A toast draws a bar that runs out with its timer and pauses under the pointer. The stepper is UI SDK's own now: one tab stop, with arrow keys between the steps. On UI SDK beta.26, in React, Web Components and Solid.",
+  },
+  {
+    date: "2026-12-22",
+    title: "Beside shadcn/ui's components",
+    href: "/docs/installation#beside-shadcnuis-components",
+    what: "One line in components.json puts UISet in components/uiset, clear of shadcn/ui's files. UISet's styles now stay inside its roots, so shadcn/ui's components and your own links keep their look. Checked in a fresh app on shadcn/ui's UI SDK base.",
   },
 ]

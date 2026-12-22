@@ -3582,3 +3582,16 @@ vercel-labs/ui#905 (2026-11-19).
     first and axe; web.css for the whole page fails the second. The docs say wrapping
     the whole app is fine (UI SDK's defaults fill what shadcn/ui's classes leave unset), the
     Web Components README's "styles nothing outside `<uiset-root>`" is true now.
+- 2026-12-22 — **Release 0.10.0, prepared** (the owner: "Suite, then 0.9.1", then 0.10.0 when told
+  the CHANGELOG keeps patch releases for fixes: this one adds the beside address and changes
+  where UISet's styles reach). Both packages at 0.10.0 on UI SDK beta.26, CHANGELOG dated
+  2026-12-22, What's new's "Beside shadcn/ui's components" (Checkout and invoice steps off), the
+  roadmap ready until npm has both. The full suite passes in Chrome: React 597, Web
+  Components 372, Solid 427; 1,675 unit tests. WebKit and Firefox didn't run. The run took
+  two days of pieces: the memory guard stopped it twelve times, first blamed on the test
+  browser, but the owner's Chrome held 8.5 GB and a voice job in another project 5.2 GB, and
+  swap reached 11.9 GB. What finished it: one spec file at a time, each waiting for normal
+  pressure, flat swap and no voice job. Two tests timed out at 30 s under that pressure (the
+  count badge, inline edit by keyboard) and pass in their reruns. The unit suite timed out the
+  same way (24 tests, at a load average of 63, during a video render) and passed in four
+  parts, each run when the Mac was quieter. No time limit was raised.

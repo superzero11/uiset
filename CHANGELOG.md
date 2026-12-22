@@ -8,7 +8,9 @@ Registry items are source code copied into your app. To take a release, add the 
 again (`npx shadcn@latest add @uiset/<item>`) and review the diff.
 `@uiset/web` is a package: update it like any other.
 
-## Unreleased
+## 0.10.0 (2026-12-22)
+
+On UI SDK `0.1.0-beta.26`.
 
 ### Added
 
