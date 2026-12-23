@@ -3595,3 +3595,7 @@ vercel-labs/ui#905 (2026-11-19).
   count badge, inline edit by keyboard) and pass in their reruns. The unit suite timed out the
   same way (24 tests, at a load average of 63, during a video render) and passed in four
   parts, each run when the Mac was quieter. No time limit was raised.
+- 2026-12-23 — **0.10.0 published: @uiset/web and @uiset/solid.** Both went up today, so the
+  CHANGELOG, What's new and the roadmap take that date. `@uiset/solid` took three tries: its
+  first browser approval expired unused (E404 on npm's `/-/v1/done`), and the second ran a
+  command with a placeholder one-time code in it (E400). Nothing was uploaded by either.

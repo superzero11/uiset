@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-22. What we're building, what comes next, and what we won't do. What
+Updated 2026-12-23. What we're building, what comes next, and what we won't do. What
 shipped is in the [changelog](https://github.com/superzero11/uiset/blob/main/CHANGELOG.md), and
 the decisions behind it in [HISTORY.md](https://github.com/superzero11/uiset/blob/main/HISTORY.md).
 Sizes: S small, M medium, L large.
@@ -18,7 +18,7 @@ version: a kit around it, agents, five skins, sound and motion, and tests in all
 UI SDK's new one and a toast shows its time left, both styled in every skin; the dialog
 viewport and the menu and select arrows are exported. The workarounds for what it fixed go. M
 
-**Beside shadcn/ui's components: ready for 0.10.0 (2026-12-22).** A second address puts UISet in
+**Beside shadcn/ui's components: shipped in 0.10.0 (2026-12-23).** A second address puts UISet in
 `components/uiset/`, clear of shadcn/ui's 41 same-named files, checked in a fresh `shadcn init
 --base ui-sdk` app. UISet's styles stay in its roots and leave shadcn/ui's buttons alone, and
 ten items pass a Vite app's strict typecheck. M
